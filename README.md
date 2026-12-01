@@ -144,6 +144,17 @@ preencher:
 Se encontrar um portal, copie a URL para a coluna `portal_url` de `dados/universo.csv`: na próxima rodada a
 descoberta testa primeiro o endereço informado.
 
+## Cobertura de campos canônicos
+
+`src/cobertura_canonica.py` recalcula a cobertura das coleções de cursos, docentes e discentes a partir dos nomes de
+coluna já auditados, com um conjunto mínimo de atributos por coleção (regras em `SCHEMA`). A correspondência nome a
+nome fica em `dados/mapa_colunas.csv`: para revisá-la, preencha `campo_revisado` (o campo correto, ou `-` se a coluna
+não corresponde a nenhum) e rode de novo; as revisões têm prioridade sobre as regras e são preservadas.
+
+```bash
+python src/cobertura_canonica.py --rodada resultados/2026-12-01-r2   # grava cobertura_canonica.md na rodada
+```
+
 ## Validação da classificação e do universo (tarefas C e G)
 
 `docs/tarefas_C_G.xlsx` e `docs/guia_tarefas_C_G.docx` (também em [`.md`](docs/guia_tarefas_C_G.md)): a tarefa C
