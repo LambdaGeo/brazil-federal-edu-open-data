@@ -116,3 +116,25 @@ Para cada uma, preencher:
 
 Depois da verificação, copie as URLs encontradas para a coluna `portal_url` de `dados/universo.csv` e rode
 uma nova rodada: a descoberta passa a testar primeiro o endereço informado.
+
+## Portal Brasileiro de Dados Abertos (dados.gov.br)
+
+Instituições sem portal próprio podem publicar só no dados.gov.br. A API do portal exige uma chave pessoal:
+entre em dados.gov.br com a conta gov.br, abra **Minha Conta** e copie a chave da API. Passe-a por variável de
+ambiente (nunca grave a chave em arquivo do repositório):
+
+```bash
+export DADOS_GOV_BR_CHAVE='sua-chave'
+python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir resultados/<data>/dados_gov_br
+```
+
+Com a variável definida, o `coletar.sh` inclui essa etapa automaticamente, e o `diagnostico.py` cruza
+portal próprio com dados.gov.br. Revise `correspondencia.csv`: as linhas marcadas `revisar` ou
+`sem_correspondencia` indicam casamento incerto entre a instituição e a organização do portal.
+
+## Planos de Dados Abertos (painel da CGU)
+
+O Painel de Monitoramento de Dados Abertos da CGU (centralpaineis.cgu.gov.br/visualizar/dadosabertos) não
+oferece exportação aberta. A situação do PDA de cada instituição é registrada manualmente em
+`dados/pda_cgu.csv`: `situacao_pda` (publicado, vencido, em elaboração, sem PDA), `vigencia_pda`, `url_pda`,
+`data_consulta` (AAAA-MM-DD) e `observacao`.

@@ -27,10 +27,19 @@ echo "[3/4] Auditoria dos recursos descobertos"
 python src/auditar_dados_abertos.py --alvos "$OUT/descoberta/alvos.json" \
   --saida "$OUT/auditoria_novas_$DATA.csv" 2>&1 | tee "$OUT/logs/audit_novas.log"
 
+if [ -n "${DADOS_GOV_BR_CHAVE:-}" ]; then
+  echo "[extra] Portal Brasileiro de Dados Abertos (dados.gov.br)"
+  python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir "$OUT/dados_gov_br" 2>&1 \
+    | tee "$OUT/logs/dados_gov_br.log"
+else
+  echo "[extra] dados.gov.br ignorado: defina DADOS_GOV_BR_CHAVE para incluir"
+fi
+
 echo "[4/4] Tabelas do artigo"
 python src/gerar_resultados.py --auditoria "$OUT/auditoria_$DATA.csv" \
   --novas "$OUT/auditoria_novas_$DATA.csv" --resumo "$OUT/descoberta/resumo.csv" \
   --saida "$OUT/tabelas_artigo.md" > /dev/null
+python src/diagnostico.py --rodada "$OUT" --saida "$OUT/diagnostico" --referencia "$DATA" > /dev/null
 
 echo "fim_utc: $(date -u +%FT%TZ)" >> "$OUT/ambiente.txt"
 echo "Concluído: $OUT"

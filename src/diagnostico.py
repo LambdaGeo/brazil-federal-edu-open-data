@@ -90,6 +90,20 @@ def main():
     t = pd.crosstab(func.tipo, func.status_descoberta, margins=True, margins_name="Total")
     out += ["## 1. Ponto de publicação localizado", md(t)]
 
+    # 1b. Portal próprio x dados.gov.br
+    dg = rod / "dados_gov_br/resumo.csv"
+    if dg.exists():
+        g = pd.read_csv(dg)
+        g = g[g.sigla.isin(sig_func)].set_index("sigla")
+        f2 = func.set_index("sigla")
+        proprio = f2.status_descoberta.isin(["ckan", "pagina_com_links"]).map({True: "portal com dados", False: "sem portal com dados"})
+        gov = (g.n_conjuntos.reindex(f2.index).fillna(0) > 0).map({True: "com conjuntos no dados.gov.br",
+                                                                 False: "sem conjuntos no dados.gov.br"})
+        out += ["## 1b. Portal próprio x dados.gov.br",
+                md(pd.crosstab(proprio, gov, margins=True, margins_name="Total")),
+                f"Conjuntos no dados.gov.br: {int(g.n_conjuntos.sum())}; marcados como atualizados pelo portal: "
+                f"{int(g.n_atualizados.sum())}."]
+
     # 2. Volume (portais CKAN catalogados)
     ck = c[c.fonte == "ckan"]
     conj = ck.groupby("sigla").pacote_id.nunique()
