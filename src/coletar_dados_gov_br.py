@@ -37,6 +37,20 @@ BASE = "https://dados.gov.br/dados/api/publico"
 HEADERS = {"User-Agent": "auditoria-dados-abertos-ifes/1.0 (pesquisa academica)"}
 
 
+def carregar_env(caminho=".env"):
+    """Lê variáveis de um arquivo .env (linhas CHAVE=valor) sem sobrescrever as já definidas."""
+    p = Path(caminho)
+    if not p.exists():
+        return
+    for linha in p.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith("#") or "=" not in linha:
+            continue
+        chave, valor = linha.split("=", 1)
+        chave = chave.strip().removeprefix("export ").strip()
+        os.environ.setdefault(chave, valor.strip().strip("'\""))
+
+
 def sem_acento(s):
     s = unicodedata.normalize("NFKD", str(s or ""))
     return re.sub(r"\s+", " ", "".join(c for c in s if not unicodedata.combining(c)).lower()).strip()
@@ -116,9 +130,10 @@ def main():
     ap.add_argument("--saida-dir", required=True)
     a = ap.parse_args()
 
+    carregar_env()
     chave = os.environ.get("DADOS_GOV_BR_CHAVE", "").strip()
     if not chave:
-        sys.exit("Defina DADOS_GOV_BR_CHAVE com a sua chave da API (dados.gov.br > Minha Conta).")
+        sys.exit("Defina DADOS_GOV_BR_CHAVE no arquivo .env ou no terminal (token em dados.gov.br > Minha Conta).")
     out = Path(a.saida_dir)
     out.mkdir(parents=True, exist_ok=True)
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")

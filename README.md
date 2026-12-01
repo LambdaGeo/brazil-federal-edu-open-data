@@ -134,6 +134,16 @@ Instituições sem portal próprio podem publicar só no dados.gov.br. A API do 
 entre em dados.gov.br com a conta gov.br, abra **Minha Conta** e copie a chave da API. Passe-a por variável de
 ambiente (nunca grave a chave em arquivo do repositório):
 
+O mais simples é guardar o token num arquivo `.env` na raiz do repositório (ele está no `.gitignore` e nunca
+vai para o GitHub):
+
+```bash
+cp .env.exemplo .env      # e edite o .env colocando o token
+```
+
+O `coletar.sh` e o `coletar_dados_gov_br.py` leem o `.env` automaticamente. Também funciona por variável de
+ambiente:
+
 ```bash
 export DADOS_GOV_BR_CHAVE='sua-chave'
 python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir resultados/<data>/dados_gov_br

@@ -5,6 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# variáveis locais (ex.: DADOS_GOV_BR_CHAVE) — o .env não vai para o repositório
+if [ -f .env ]; then
+  set -a; . ./.env; set +a
+fi
+
 DATA="${1:-$(date +%F)}"
 OUT="resultados/$DATA"
 mkdir -p "$OUT/logs"
