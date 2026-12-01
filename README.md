@@ -101,6 +101,8 @@ A definir.
 
 ## Verificação manual
 
+Roteiro detalhado para quem for fazer a verificação: [`docs/guia_verificacao_manual.md`](docs/guia_verificacao_manual.md).
+
 `dados/verificacao_manual.csv` lista as instituições em funcionamento sem nenhum conjunto aberto localizado,
 nem em portal próprio nem no dados.gov.br, com o que a coleta já encontrou sobre cada uma. A planilha é gerada
 a partir de uma rodada:
