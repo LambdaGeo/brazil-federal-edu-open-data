@@ -22,7 +22,7 @@ Instituições em funcionamento: 110 (71 universidades, 39 institutos). Fora do 
 
 Total: 2056 conjuntos e 17058 recursos em 51 portais.
 
-| pacote_id   |   instituições |
+| conjuntos   |   instituições |
 |:------------|---------------:|
 | 1–10        |              6 |
 | 11–50       |             33 |
@@ -49,26 +49,31 @@ Instituições com cursos, docentes e discentes no catálogo: 38
 
 ## 4. Formatos e escala de 5 estrelas (por recurso)
 
-| formato   |   recursos |
-|:----------|-----------:|
-| csv       |      11479 |
-| json      |       1704 |
-| pdf       |       1414 |
-| xls       |        573 |
-| xlsx      |        428 |
-| txt       |        422 |
-| .csv      |        415 |
-| ods       |        195 |
-| ?         |         84 |
-| html      |         80 |
-| csv.      |         79 |
-| odt       |         57 |
+Grafias distintas do campo formato: 35; formatos após normalização: 22.
+
+| formato_norm    |   recursos |
+|:----------------|-----------:|
+| csv             |      11993 |
+| json            |       1704 |
+| pdf             |       1421 |
+| xls             |        573 |
+| xlsx            |        433 |
+| txt             |        422 |
+| ods             |        199 |
+| (não informado) |         84 |
+| html            |         80 |
+| odt             |         66 |
+| xml             |         30 |
+| zip             |         20 |
+
+Estrelas: 0 = formato não informado; 1 = não estruturado; 2 = planilha proprietária; 3 = estruturado aberto; 4 = RDF.
 
 |   estrelas |   recursos |    % |
 |-----------:|-----------:|-----:|
-|          1 |       2218 | 13   |
-|          2 |       1001 |  5.9 |
-|          3 |      13839 | 81.1 |
+|          0 |         84 |  0.5 |
+|          1 |       2025 | 11.9 |
+|          2 |       1009 |  5.9 |
+|          3 |      13940 | 81.7 |
 |          4 |          1 |  0   |
 
 Recursos com API de consulta (datastore ativo): 6495 de 17059 (38.1%).
@@ -102,7 +107,7 @@ Instituições com ao menos um conjunto modificado nos últimos 12 meses: 42 de 
 
 ## 6. Metadados dos conjuntos
 
-Com licença declarada: 1717 de 2056 (83.5%).
+Com licença declarada: 1539 de 2056 (74.9%).
 
 Com descrição: 1987 (96.6%).
 

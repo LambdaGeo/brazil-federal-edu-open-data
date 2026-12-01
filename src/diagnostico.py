@@ -8,6 +8,7 @@ Uso:
     python src/diagnostico.py --rodada resultados/AAAA-MM-DD --saida resultados/AAAA-MM-DD/diagnostico
 """
 import argparse
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -15,17 +16,31 @@ import pandas as pd
 # Escala de 5 estrelas aproximada pelo formato do recurso
 ESTRELAS = {
     **dict.fromkeys(["rdf", "ttl", "turtle", "jsonld", "json-ld", "n3", "nt", "sparql"], 4),
-    **dict.fromkeys(["csv", "json", "xml", "ods", "geojson", "tsv", "zip+csv", "api", "txt"], 3),
-    **dict.fromkeys(["xls", "xlsx"], 2),
+    **dict.fromkeys(["csv", "json", "xml", "ods", "geojson", "tsv", "zip+csv", "api", "parquet"], 3),
+    **dict.fromkeys(["xls", "xlsx", "xlsm"], 2),
 }
+# Grafias encontradas nos catálogos que correspondem a formatos conhecidos
+SINONIMOS = {"cvs": "csv", "cvc": "csv", "slsx": "xlsx", "xlxx": "xlsx", "osd": "ods",
+             "opendocumento": "odt"}
 ACADEMICAS = ["cursos", "docentes", "discentes", "projetos_pesquisa", "grupos_pesquisa",
               "monografias", "unidades"]
 LICENCAS_VAZIAS = {"", "notspecified", "other-closed", "nan"}
 
 
+def normaliza_formato(fmt):
+    """Reduz grafias como '.csv', 'csv.', '*csv' ou 'cvs' ao formato canônico."""
+    if pd.isna(fmt):
+        return ""
+    f = str(fmt).strip().lower()
+    if f == "zip+csv":
+        return f
+    f = re.sub(r"[^a-z0-9]", "", f)
+    return SINONIMOS.get(f, f)
+
+
 def estrela(fmt):
-    f = str(fmt or "").strip().lower()
-    return ESTRELAS.get(f, 1 if f else 0)
+    """0 = formato não informado; 1 = não estruturado (PDF, DOC, TXT, HTML...)."""
+    return ESTRELAS.get(fmt, 1 if fmt else 0)
 
 
 def md(df):
@@ -79,7 +94,7 @@ def main():
     out += ["## 2. Conjuntos de dados por instituição (portais CKAN)", md(vol),
             f"Total: {conj.sum()} conjuntos e {len(ck)} recursos em {conj.size} portais."]
     faixas = pd.cut(conj, [0, 10, 50, 100, 10_000], labels=["1–10", "11–50", "51–100", ">100"])
-    out += [md(faixas.value_counts().sort_index().to_frame("instituições"))]
+    out += [md(faixas.value_counts().sort_index().rename_axis("conjuntos").to_frame("instituições"))]
 
     # 3. Escopo temático
     pk = ck.groupby(["sigla", "pacote_id"]).agg(
@@ -100,11 +115,17 @@ def main():
     out.append(f"Instituições com cursos, docentes e discentes no catálogo: {tres}")
 
     # 4. Formatos e 5 estrelas
-    c["estrelas"] = c.formato.map(estrela)
-    fmt = c.formato.fillna("?").str.lower().value_counts().head(12).to_frame("recursos")
+    c["formato_norm"] = c.formato.map(normaliza_formato)
+    c["estrelas"] = c.formato_norm.map(estrela)
+    grafias = c.formato.dropna().str.strip().str.lower().nunique()
+    fmt = c.formato_norm.replace("", "(não informado)").value_counts().head(12).to_frame("recursos")
     est = c.estrelas.value_counts().sort_index().to_frame("recursos")
     est["%"] = (100 * est.recursos / est.recursos.sum()).round(1)
-    out += ["## 4. Formatos e escala de 5 estrelas (por recurso)", md(fmt), md(est),
+    out += ["## 4. Formatos e escala de 5 estrelas (por recurso)",
+            f"Grafias distintas do campo formato: {grafias}; formatos após normalização: "
+            f"{c.formato_norm[c.formato_norm != ''].nunique()}.", md(fmt),
+            "Estrelas: 0 = formato não informado; 1 = não estruturado; 2 = planilha proprietária; "
+            "3 = estruturado aberto; 4 = RDF.", md(est),
             f"Recursos com API de consulta (datastore ativo): {int(c.datastore_active.astype(str).eq('True').sum())} "
             f"de {len(c)} ({100 * c.datastore_active.astype(str).eq('True').mean():.1f}%)."]
 
@@ -126,10 +147,11 @@ def main():
     if "licenca" in ck.columns:
         pmeta = ck.groupby(["sigla", "pacote_id"]).agg(
             lic=("licenca", "first"), desc=("pacote_tem_descricao", "first"), tags=("pacote_n_tags", "first"))
-        lic_ok = ~pmeta.lic.astype(str).str.lower().isin(LICENCAS_VAZIAS)
+        lic_ok = ~pmeta.lic.fillna("").astype(str).str.strip().str.lower().isin(LICENCAS_VAZIAS)
         out += ["## 6. Metadados dos conjuntos",
                 f"Com licença declarada: {lic_ok.sum()} de {len(pmeta)} ({100 * lic_ok.mean():.1f}%).",
-                f"Com descrição: {pmeta.desc.astype(str).eq('True').sum()} ({100 * pmeta.desc.astype(str).eq('True').mean():.1f}%).",
+                f"Com descrição: {pmeta.desc.fillna('').astype(str).eq('True').sum()} "
+                f"({100 * pmeta.desc.fillna('').astype(str).eq('True').mean():.1f}%).",
                 f"Com ao menos uma palavra-chave: {(pd.to_numeric(pmeta.tags, errors='coerce') > 0).sum()}.",
                 md(pmeta.lic.fillna("").astype(str).replace("", "(vazia)").value_counts().head(8).to_frame("conjuntos"))]
 
