@@ -101,7 +101,10 @@ A definir.
 
 ## Verificação manual
 
-Roteiro detalhado para quem for fazer a verificação: [`docs/guia_verificacao_manual.md`](docs/guia_verificacao_manual.md).
+Roteiro para quem for fazer a verificação: `docs/guia_verificacao_manual.docx` (também em
+[`.md`](docs/guia_verificacao_manual.md)), com a planilha `docs/verificacao_manual.xlsx` (listas suspensas,
+células a preencher em amarelo). `src/planilha_verificacao.py` gera a planilha a partir dos CSV e importa de volta
+a planilha preenchida.
 
 `dados/verificacao_manual.csv` lista as instituições em funcionamento sem nenhum conjunto aberto localizado,
 nem em portal próprio nem no dados.gov.br, com o que a coleta já encontrou sobre cada uma. A planilha é gerada

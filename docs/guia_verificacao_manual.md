@@ -3,16 +3,21 @@
 Este guia explica as duas tarefas manuais do projeto. Elas completam a coleta automática, que não consegue
 responder tudo sozinha.
 
-| Tarefa | Planilha | Linhas | Tempo estimado |
+As duas tarefas estão na planilha **verificacao_manual.xlsx**, uma em cada aba:
+
+| Tarefa | Aba da planilha | Linhas | Tempo estimado |
 |---|---|---|---|
-| A. Conferir as instituições sem dado aberto localizado | `dados/verificacao_manual.csv` | 14 | 2 a 3 horas |
-| B. Registrar a situação do Plano de Dados Abertos (PDA) | `dados/pda_cgu.csv` | 110 | 3 a 4 horas |
+| A. Conferir as instituições sem dado aberto localizado | A - Sem dado aberto | 14 | 2 a 3 horas |
+| B. Registrar a situação do Plano de Dados Abertos (PDA) | B - PDA | 110 | 3 a 4 horas |
 
 ## Antes de começar
 
-- Abra os CSV no LibreOffice Calc (ou Google Planilhas). Ao abrir, escolha **UTF-8** e separador **vírgula**.
-- **Não altere** as colunas já preenchidas nem os nomes das colunas. Preencha só as colunas vazias.
-- Ao salvar, mantenha o formato **CSV, UTF-8, separado por vírgula**.
+- Abra a planilha no Excel (ou LibreOffice Calc). A primeira aba, **Instruções**, resume este guia e traz uma
+  linha de exemplo preenchida.
+- Preencha **só as células amarelas**. As cinza já vêm preenchidas pela coleta automática: não altere, não
+  apague colunas nem mude a ordem das linhas.
+- Nas colunas com **seta**, escolha o valor na lista. O Excel recusa valores fora da lista.
+- Datas no formato **AAAA-MM-DD** (por exemplo, 2026-12-03). Em `verificado_por`, use suas iniciais.
 - Anote sempre o endereço (URL) do que encontrar. O que não tiver endereço não pode ser conferido depois.
 - Faça cada tarefa de uma vez, na mesma semana, porque os sites mudam.
 
@@ -58,13 +63,23 @@ Cada linha já traz o que a coleta encontrou:
 5. **Registre** em `observacao` o que for útil, por exemplo: "PDA 2024–2026 publicado, sem dados", "portal fora do
    ar em 03/12 e 05/12", "dados só em PDF". Preencha `verificado_por` (suas iniciais) e `data_verificacao`
    (AAAA-MM-DD).
-6. **Se encontrar um portal próprio**, copie a URL também para a coluna `portal_url` de `dados/universo.csv`,
-   na linha da instituição. A próxima coleta automática vai testar esse endereço primeiro.
+6. **Se encontrar um portal próprio**, deixe a URL na coluna `url_portal`. Ela será usada na próxima coleta
+   automática.
 
-### Exemplo
+### Exemplo de linha preenchida
 
-| sigla | tem_portal_proprio | url_portal | publica_no_dados_gov_br | tem_cursos | tem_docentes | tem_discentes | observacao |
-|---|---|---|---|---|---|---|---|
+| Coluna | Valor |
+|---|---|
+| sigla | UFXX |
+| tem_portal_proprio | nao |
+| url_portal | (vazio) |
+| publica_no_dados_gov_br | so_catalogado |
+| tem_cursos / tem_docentes / tem_discentes | nao / nao / nao |
+| observacao | PDA 2025–2027 publicado em ufxx.edu.br/pda; 12 conjuntos no dados.gov.br sem arquivo |
+| verificado_por | ABC |
+| data_verificacao | 2026-12-03 |
+
+---|---|---|---|---|---|---|---|
 | UFXX | nao | | so_catalogado | nao | nao | nao | PDA 2025–2027 publicado em ufxx.edu.br/pda; 12 conjuntos no dados.gov.br sem arquivo |
 
 ---
@@ -76,7 +91,7 @@ acompanha isso no Painel de Monitoramento de Dados Abertos. O painel não permit
 situação de cada instituição é anotada à mão.
 
 1. Abra o painel: https://centralpaineis.cgu.gov.br/visualizar/dadosabertos
-2. Para cada instituição da planilha `dados/pda_cgu.csv`, localize-a no painel e preencha:
+2. Para cada instituição da aba **B - PDA**, localize-a no painel e preencha:
    - `situacao_pda`: use exatamente um destes valores: `publicado`, `vencido`, `em_elaboracao`, `sem_pda`.
      Use a classificação que o próprio painel mostra;
    - `vigencia_pda`: o período do plano, por exemplo `2024-2026`;
@@ -85,21 +100,27 @@ situação de cada instituição é anotada à mão.
    - `observacao`: qualquer divergência, por exemplo "painel diz vencido, mas o site tem PDA 2025–2027".
 3. **Dica:** o painel é atualizado nos primeiros 15 dias de cada mês e mostra a situação do mês anterior.
    Anote em `observacao` da primeira linha o mês de referência que o painel exibe.
-4. Se uma instituição não aparecer no painel, preencha `situacao_pda` com `nao_consta_no_painel` e procure o PDA
+4. Se uma instituição não aparecer no painel, escolha `nao_consta_no_painel` em `situacao_pda` e procure o PDA
    no site dela.
 
 ---
 
 ## Ao terminar
 
-Envie as planilhas para o repositório (ou mande os arquivos para o professor):
-
-```bash
-git pull
-git add dados/verificacao_manual.csv dados/pda_cgu.csv dados/universo.csv
-git commit -m "Verificação manual e PDAs (iniciais, data)"
-git push
-```
+Salve a planilha no mesmo formato (.xlsx), com seu nome no arquivo (por exemplo,
+`verificacao_manual_ABC.xlsx`), e envie para o professor.
 
 Em caso de dúvida em algum caso, não force uma classificação: preencha o que tiver certeza e explique em
 `observacao`. Casos duvidosos registrados valem mais que classificações erradas.
+
+---
+
+*Para o responsável pelo repositório:* a planilha é gerada e lida por `src/planilha_verificacao.py`.
+
+```bash
+python src/planilha_verificacao.py exportar --saida docs/verificacao_manual.xlsx
+python src/planilha_verificacao.py importar --entrada verificacao_manual_ABC.xlsx
+```
+
+O `importar` confere as colunas e os valores das listas antes de regravar `dados/verificacao_manual.csv` e
+`dados/pda_cgu.csv`. Copie as URLs de portal encontradas para a coluna `portal_url` de `dados/universo.csv`.
