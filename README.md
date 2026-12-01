@@ -101,21 +101,27 @@ A definir.
 
 ## Verificação manual
 
-`dados/verificacao_manual.csv` lista as instituições em funcionamento em que a descoberta automática não
-localizou portal (`nao_localizado`) ou encontrou só uma página sem links diretos (`pagina_sem_links`).
-Para cada uma, preencher:
+`dados/verificacao_manual.csv` lista as instituições em funcionamento sem nenhum conjunto aberto localizado,
+nem em portal próprio nem no dados.gov.br, com o que a coleta já encontrou sobre cada uma. A planilha é gerada
+a partir de uma rodada:
+
+```bash
+python src/gerar_verificacao.py --rodada resultados/2026-12-01 --saida dados/verificacao_manual.csv
+```
+
+Para cada instituição, buscar no site institucional e na organização correspondente do dados.gov.br, e
+preencher:
 
 | Coluna | Valores |
 |---|---|
 | `tem_portal_proprio` | `sim` / `nao` |
 | `url_portal` | endereço do portal ou da página de dados abertos |
-| `plataforma` | `ckan`, `pagina`, `outro` |
-| `publica_no_dados_gov_br` | `sim` / `nao` (buscar a organização em dados.gov.br) |
+| `publica_no_dados_gov_br` | `sim` / `nao` / `so_catalogado` (conjuntos cadastrados, nenhum aberto) |
 | `tem_cursos`, `tem_docentes`, `tem_discentes` | `sim` / `nao` / `agregado` (só totais, sem registros individuais) |
 | `observacao`, `verificado_por`, `data_verificacao` | texto livre, iniciais, AAAA-MM-DD |
 
-Depois da verificação, copie as URLs encontradas para a coluna `portal_url` de `dados/universo.csv` e rode
-uma nova rodada: a descoberta passa a testar primeiro o endereço informado.
+Se encontrar um portal, copie a URL para a coluna `portal_url` de `dados/universo.csv`: na próxima rodada a
+descoberta testa primeiro o endereço informado.
 
 ## Portal Brasileiro de Dados Abertos (dados.gov.br)
 
