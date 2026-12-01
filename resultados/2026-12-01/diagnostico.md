@@ -18,7 +18,19 @@ Instituições em funcionamento: 110 (71 universidades, 39 institutos). Fora do 
 | sem portal com dados |                              44 |                              14 |      58 |
 | Total                |                              92 |                              18 |     110 |
 
-Conjuntos no dados.gov.br: 2701; marcados como atualizados pelo portal: 112.
+Conjuntos abertos no dados.gov.br: 2701; catalogados mas não abertos: 389.
+
+Última atualização dos dados (conjuntos abertos no dados.gov.br):
+
+| ultima_atualizacao_dados   |   conjuntos |    % |
+|:---------------------------|------------:|-----:|
+| ≤ 1 ano                    |        1052 | 38.9 |
+| 1–2 anos                   |         351 | 13   |
+| 2–3 anos                   |         155 |  5.7 |
+| > 3 anos                   |         485 | 18   |
+| sem data                   |         658 | 24.4 |
+
+Indicador 'isAtualizado' do portal verdadeiro em 112 conjuntos; o critério não é documentado na API e não corresponde à data de atualização.
 
 ## 2. Conjuntos de dados por instituição (portais CKAN)
 

@@ -101,8 +101,21 @@ def main():
                                                                  False: "sem conjuntos no dados.gov.br"})
         out += ["## 1b. Portal próprio x dados.gov.br",
                 md(pd.crosstab(proprio, gov, margins=True, margins_name="Total")),
-                f"Conjuntos no dados.gov.br: {int(g.n_conjuntos.sum())}; marcados como atualizados pelo portal: "
-                f"{int(g.n_atualizados.sum())}."]
+                f"Conjuntos abertos no dados.gov.br: {int(g.n_conjuntos.sum())}; catalogados mas não abertos: "
+                f"{int(g.get('n_conjuntos_nao_abertos', pd.Series(dtype=float)).sum())}."]
+        cj = rod / "dados_gov_br/conjuntos.csv"
+        if cj.exists():
+            cg = pd.read_csv(cj)
+            cg = cg[cg.sigla.isin(sig_func) & (cg.get("dados_abertos", True) == True)]  # noqa: E712
+            dt = pd.to_datetime(cg.ultima_atualizacao_dados, errors="coerce", dayfirst=True, utc=True)
+            idade_g = (ref - dt).dt.days / 365.25
+            tg = pd.cut(idade_g, [-1, 1, 2, 3, 100], labels=["≤ 1 ano", "1–2 anos", "2–3 anos", "> 3 anos"])
+            tg = tg.value_counts().sort_index().to_frame("conjuntos")
+            tg.loc["sem data"] = int(dt.isna().sum())
+            tg["%"] = (100 * tg.conjuntos / tg.conjuntos.sum()).round(1)
+            out += ["Última atualização dos dados (conjuntos abertos no dados.gov.br):", md(tg),
+                    f"Indicador 'isAtualizado' do portal verdadeiro em {int((cg.is_atualizado == True).sum())} "  # noqa: E712
+                    "conjuntos; o critério não é documentado na API e não corresponde à data de atualização."]
 
     # 2. Volume (portais CKAN catalogados)
     ck = c[c.fonte == "ckan"]
