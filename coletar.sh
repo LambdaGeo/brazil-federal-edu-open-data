@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Executa uma rodada completa de coleta e grava tudo em resultados/<data>/.
+# Uso: ./coletar.sh            (data de hoje)
+#      ./coletar.sh 2026-12-08 (rótulo explícito)
+set -euo pipefail
+cd "$(dirname "$0")"
+
+DATA="${1:-$(date +%F)}"
+OUT="resultados/$DATA"
+mkdir -p "$OUT/logs"
+
+{
+  echo "data_coleta: $DATA"
+  echo "inicio_utc: $(date -u +%FT%TZ)"
+  echo "python: $(python --version 2>&1)"
+  echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'sem git')"
+  python -m pip freeze 2>/dev/null | grep -iE '^(pandas|requests|openpyxl|odfpy|tabulate)=='
+} > "$OUT/ambiente.txt"
+
+echo "[1/4] Auditoria dos 121 recursos usados em 2023"
+python src/auditar_dados_abertos.py --saida "$OUT/auditoria_$DATA.csv" 2>&1 | tee "$OUT/logs/audit.log"
+
+echo "[2/4] Descoberta de portais nas instituições do universo"
+python src/descobrir_portais.py --universo dados/universo.csv --saida-dir "$OUT/descoberta" 2>&1 | tee "$OUT/logs/desc.log"
+
+echo "[3/4] Auditoria dos recursos descobertos"
+python src/auditar_dados_abertos.py --alvos "$OUT/descoberta/alvos.json" \
+  --saida "$OUT/auditoria_novas_$DATA.csv" 2>&1 | tee "$OUT/logs/audit_novas.log"
+
+echo "[4/4] Tabelas do artigo"
+python src/gerar_resultados.py --auditoria "$OUT/auditoria_$DATA.csv" \
+  --novas "$OUT/auditoria_novas_$DATA.csv" --resumo "$OUT/descoberta/resumo.csv" \
+  --saida "$OUT/tabelas_artigo.md" > /dev/null
+
+echo "fim_utc: $(date -u +%FT%TZ)" >> "$OUT/ambiente.txt"
+echo "Concluído: $OUT"

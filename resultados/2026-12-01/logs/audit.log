@@ -1,0 +1,134 @@
+64 instituições, 121 coleções
+[1/121] ufca/docentes: http_400
+[2/121] ufca/cursos: http_400
+[3/121] ufpi/docentes: erro_conexao
+[4/121] ufpi/discentes: erro_conexao
+[5/121] ufcspa/docentes: ok
+[6/121] ufcspa/cursos: ok
+[7/121] ufpi/cursos: erro_conexao
+[8/121] ufrn/cursos: erro_conexao
+[9/121] ufrn/unidades: erro_conexao
+[10/121] ufrn/docentes: erro_conexao
+[11/121] ufrn/discentes: erro_conexao
+[12/121] ufsj/docentes: http_500
+[13/121] ufsj/cursos: http_500
+[14/121] ufsj/unidades: http_500
+[15/121] ufv/docentes: ok
+[16/121] ufv/cursos: ok
+[17/121] ufv/discentes: ok
+[18/121] ufms/discentes: ok
+[19/121] ufms/cursos: ok
+[20/121] ufms/docentes: ok
+[21/121] ufop/docentes: ok
+[22/121] unifesspa/docentes: http_503
+[23/121] ifms/discentes: ok
+[24/121] ifms/cursos: ok
+[25/121] ifms/docentes: ok
+[26/121] ufma/docentes: ok
+[27/121] univasf/docentes: http_404
+[28/121] ufma/cursos: ok
+[29/121] ifgoiano/docentes: erro_conexao
+[30/121] uffs/docentes: http_404
+[31/121] ufgd/docentes: http_500
+[32/121] uffs/cursos: http_404
+[33/121] unifesspa/cursos: http_503
+[34/121] unifei/docentes: http_403
+[35/121] unifei/cursos: http_403
+[36/121] ufpel/docentes: http_404
+[37/121] ufpel/cursos: ok
+[38/121] ifsuldeminas/docentes: http_502
+[39/121] ifsuldeminas/cursos: http_502
+[40/121] ifsuldeminas/discentes: http_502
+[41/121] ufsb/discentes: http_502
+[42/121] ufsb/cursos: http_502
+[43/121] ifap/cursos: http_503
+[44/121] ifap/docentes: http_503
+[45/121] ufpe/docentes: ok
+[46/121] ufpe/cursos: ok
+[47/121] ufersa/cursos: ok
+[48/121] ufpe/discentes: ok
+[49/121] ufscar/docentes: http_404
+[50/121] ufscar/cursos: ok
+[51/121] ufscar/discentes: ok
+[52/121] unilab/docentes: http_503
+[53/121] unila/cursos: ok
+[54/121] unilab/cursos: http_503
+[55/121] ufvjm/docentes: erro_conexao
+[56/121] unila/discentes: ok
+[57/121] ifal/cursos: http_404
+[58/121] utfpr/docentes: http_503
+[59/121] utfpr/cursos: http_503
+[60/121] utfpr/discentes: http_503
+[61/121] ifpb/docentes: erro_conexao
+[62/121] ifpb/cursos: erro_conexao
+[63/121] ifpb/discentes: erro_conexao
+[64/121] ifrn/cursos: http_404
+[65/121] ifrn/discentes: http_404
+[66/121] ifrn/docentes: http_404
+[67/121] ifmt/docentes: erro_conexao
+[68/121] ifmt/cursos: erro_conexao
+[69/121] ifmt/discentes: erro_conexao
+[70/121] ifba/docentes: ok
+[71/121] ifba/cursos: ok
+[72/121] ifpr/docentes: http_405
+[73/121] ifrr/docentes: erro_parse
+[74/121] ifsp/cursos: http_404
+[75/121] ifpi/docentes: erro_conexao
+[76/121] ifsudestemg/docentes: erro_conexao
+[77/121] ifpe/cursos: erro_conexao
+[78/121] ifsul/docentes: http_404
+[79/121] ifbaiano/docentes: ok
+[80/121] ifsudestemg/cursos: erro_conexao
+[81/121] ifbaiano/discentes: ok
+[82/121] ifbaiano/cursos: ok
+[83/121] ifce/discentes: erro_parse
+[84/121] ifce/cursos: erro_parse
+[85/121] ifes/discentes: ok
+[86/121] ifes/cursos: ok
+[87/121] ifes/docentes: ok
+[88/121] ifmg/cursos: http_404
+[89/121] ifrj/docentes: erro_conexao
+[90/121] ifro/docentes: http_502
+[91/121] ifro/cursos: http_502
+[92/121] ufs/docentes: ok
+[93/121] unb/cursos: ok
+[94/121] ufg/docentes: ok
+[95/121] ufg/cursos: ok
+[96/121] ifpa/discentes: ok
+[97/121] ufpb/cursos: http_404
+[98/121] ufba/cursos: ok
+[99/121] ufba/docentes: ok
+[100/121] ufg/discentes: ok
+[101/121] ufc/docentes: http_404
+[102/121] ufc/cursos: http_404
+[103/121] ufob/cursos: http_403
+[104/121] unifesp/docentes: http_403
+[105/121] unifesp/cursos: http_403
+[106/121] unifesp/discentes: http_403
+[107/121] ufrb/cursos: ok
+[108/121] ufabc/docentes: ok
+[109/121] ufrpe/cursos: http_503
+[110/121] ifs/docentes: erro_conexao
+[111/121] ufes/docentes: ok
+[112/121] unirio/cursos: ok
+[113/121] ufu/docentes: ok
+[114/121] ifs/cursos: erro_conexao
+[115/121] ufmt/docentes: ok
+[116/121] ufmt/cursos: ok
+[117/121] ufmt/discentes: ok
+[118/121] ufes/discentes: ok
+[119/121] uff/cursos: ok
+[120/121] uff/docentes: ok
+[121/121] ufra/docentes: http_503
+
+Gravado em auditoria_2026-12-01.csv
+ok              50
+erro_conexao    22
+http_404        15
+http_503        11
+http_502         7
+http_403         6
+http_500         4
+erro_parse       3
+http_400         2
+http_405         1

@@ -1,0 +1,876 @@
+data_coleta,sigla,metodo,url_testada,tipo,http_status,url_final,ssl_invalido,erro
+2026-12-01T01:34:30+00:00,UFPA,candidato_host,https://dados.ufpa.br,ckan,200,https://dados.ufpa.br,False,
+2026-12-01T01:34:30+00:00,UFAM,candidato_host,https://dados.ufam.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:31+00:00,UFAM,candidato_host,https://dadosabertos.ufam.edu.br,ckan,200,https://dadosabertos.ufam.edu.br,False,
+2026-12-01T01:34:32+00:00,UFOPA,candidato_host,https://dados.ufopa.edu.br,pagina_dados_abertos,200,https://dados.ufopa.edu.br/,False,
+2026-12-01T01:34:32+00:00,UFOPA,candidato_host,https://dadosabertos.ufopa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:33+00:00,UFOPA,candidato_host,https://dados-abertos.ufopa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:34+00:00,UFOPA,candidato_host,https://opendata.ufopa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:34+00:00,UFOPA,candidato_host,https://portaldedados.ufopa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:39+00:00,UFOPA,candidato_path,https://www.ufopa.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufopa.edu.br/dados-abertos,False,
+2026-12-01T01:34:44+00:00,UFOPA,candidato_path,https://www.ufopa.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufopa.edu.br/dadosabertos,False,
+2026-12-01T01:34:49+00:00,UFOPA,candidato_path,https://www.ufopa.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufopa.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:34:53+00:00,UFOPA,candidato_path,https://www.ufopa.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufopa.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:34:55+00:00,UFOPA,candidato_path,https://ufopa.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufopa.edu.br/dados-abertos,False,
+2026-12-01T01:34:57+00:00,UFOPA,candidato_path,https://ufopa.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufopa.edu.br/dadosabertos,False,
+2026-12-01T01:35:00+00:00,UFOPA,candidato_path,https://ufopa.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufopa.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:03+00:00,UFOPA,candidato_path,https://ufopa.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufopa.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:34:40+00:00,UNIR,candidato_host,https://dados.unir.br,erro,,,False,timeout
+2026-12-01T01:34:47+00:00,UNIR,candidato_host,https://dadosabertos.unir.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:34:47+00:00,UNIR,candidato_host,https://dados-abertos.unir.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:48+00:00,UNIR,candidato_host,https://opendata.unir.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:48+00:00,UNIR,candidato_host,https://portaldedados.unir.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:59+00:00,UNIR,candidato_path,https://www.unir.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:09+00:00,UNIR,candidato_path,https://unir.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:34:42+00:00,UFRR,candidato_host,https://dados.ufrr.br,erro,,,False,timeout
+2026-12-01T01:34:43+00:00,UFRR,candidato_host,https://dadosabertos.ufrr.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:44+00:00,UFRR,candidato_host,https://dados-abertos.ufrr.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:44+00:00,UFRR,candidato_host,https://opendata.ufrr.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:45+00:00,UFRR,candidato_host,https://portaldedados.ufrr.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:52+00:00,UFRR,candidato_path,https://www.ufrr.br/dados-abertos,erro,404,,False,erro_conexao: ConnectionError
+2026-12-01T01:34:58+00:00,UFRR,candidato_path,https://ufrr.br/dados-abertos,responde_sem_evidencia,404,https://ufrr.br/dados-abertos,False,
+2026-12-01T01:35:03+00:00,UFRR,candidato_path,https://ufrr.br/dadosabertos,responde_sem_evidencia,404,https://ufrr.br/dadosabertos,False,
+2026-12-01T01:35:08+00:00,UFRR,candidato_path,https://ufrr.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufrr.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:12+00:00,UFRR,candidato_path,https://ufrr.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufrr.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:34:36+00:00,UFT,candidato_host,https://dados.uft.edu.br,responde_sem_evidencia,200,https://dados.uft.edu.br/superset/welcome/,False,
+2026-12-01T01:34:37+00:00,UFT,candidato_host,https://dadosabertos.uft.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:37+00:00,UFT,candidato_host,https://dados-abertos.uft.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:38+00:00,UFT,candidato_host,https://opendata.uft.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:39+00:00,UFT,candidato_host,https://portaldedados.uft.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:42+00:00,UFT,candidato_path,https://www.uft.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.uft.edu.br/dados-abertos,False,
+2026-12-01T01:34:46+00:00,UFT,candidato_path,https://www.uft.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.uft.edu.br/dadosabertos,False,
+2026-12-01T01:34:50+00:00,UFT,candidato_path,https://www.uft.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.uft.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:34:53+00:00,UFT,candidato_path,https://www.uft.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.uft.edu.br/acesso-a-informacao/dadosabertos,False,
+2026-12-01T01:34:58+00:00,UFT,candidato_path,https://uft.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.uft.edu.br/dados-abertos,False,
+2026-12-01T01:35:03+00:00,UFT,candidato_path,https://uft.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.uft.edu.br/dadosabertos,False,
+2026-12-01T01:35:08+00:00,UFT,candidato_path,https://uft.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.uft.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:13+00:00,UFT,candidato_path,https://uft.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.uft.edu.br/acesso-a-informacao/dadosabertos,False,
+2026-12-01T01:35:13+00:00,UFBA,url_informada,https://dados.ufba.br,ckan,200,https://dados.ufba.br,False,
+2026-12-01T01:34:41+00:00,UNIFESSPA,url_informada,http://ckan.unifesspa.edu.br,erro,503,,False,timeout
+2026-12-01T01:34:51+00:00,UNIFESSPA,candidato_host,https://dados.unifesspa.edu.br,erro,,,False,timeout
+2026-12-01T01:34:52+00:00,UNIFESSPA,candidato_host,https://dadosabertos.unifesspa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:53+00:00,UNIFESSPA,candidato_host,https://dados-abertos.unifesspa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:53+00:00,UNIFESSPA,candidato_host,https://opendata.unifesspa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:53+00:00,UNIFESSPA,candidato_host,https://portaldedados.unifesspa.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:04+00:00,UNIFESSPA,candidato_path,https://www.unifesspa.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:14+00:00,UNIFESSPA,candidato_path,https://unifesspa.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:34:29+00:00,UNIFAP,candidato_host,https://dados.unifap.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:40+00:00,UNIFAP,candidato_host,https://dadosabertos.unifap.br,erro,,,False,timeout
+2026-12-01T01:34:41+00:00,UNIFAP,candidato_host,https://dados-abertos.unifap.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:41+00:00,UNIFAP,candidato_host,https://opendata.unifap.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:42+00:00,UNIFAP,candidato_host,https://portaldedados.unifap.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:45+00:00,UNIFAP,candidato_path,https://www.unifap.br/dados-abertos,responde_sem_evidencia,404,https://www.unifap.br/dados-abertos,False,
+2026-12-01T01:34:49+00:00,UNIFAP,candidato_path,https://www.unifap.br/dadosabertos,responde_sem_evidencia,404,https://www.unifap.br/dadosabertos,False,
+2026-12-01T01:34:53+00:00,UNIFAP,candidato_path,https://www.unifap.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.unifap.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:34:55+00:00,UNIFAP,candidato_path,https://www.unifap.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.unifap.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:00+00:00,UNIFAP,candidato_path,https://unifap.br/dados-abertos,responde_sem_evidencia,404,https://www.unifap.br/dados-abertos,False,
+2026-12-01T01:35:05+00:00,UNIFAP,candidato_path,https://unifap.br/dadosabertos,responde_sem_evidencia,404,https://www.unifap.br/dadosabertos,False,
+2026-12-01T01:35:09+00:00,UNIFAP,candidato_path,https://unifap.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.unifap.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:14+00:00,UNIFAP,candidato_path,https://unifap.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.unifap.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:34:39+00:00,UFRA,url_informada,http://dados.ufra.edu.br,erro,,,False,timeout
+2026-12-01T01:34:40+00:00,UFRA,candidato_host,https://dadosabertos.ufra.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:41+00:00,UFRA,candidato_host,https://dados-abertos.ufra.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:41+00:00,UFRA,candidato_host,https://opendata.ufra.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:42+00:00,UFRA,candidato_host,https://portaldedados.ufra.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:47+00:00,UFRA,candidato_path,https://www.ufra.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ufra.edu.br/dados-abertos,True,
+2026-12-01T01:34:51+00:00,UFRA,candidato_path,https://www.ufra.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ufra.edu.br/dadosabertos,True,
+2026-12-01T01:34:56+00:00,UFRA,candidato_path,https://www.ufra.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufra.edu.br/acesso-a-informacao/dados-abertos,True,
+2026-12-01T01:34:59+00:00,UFRA,candidato_path,https://www.ufra.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufra.edu.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:35:04+00:00,UFRA,candidato_path,https://ufra.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufra.edu.br/dados-abertos,True,
+2026-12-01T01:35:07+00:00,UFRA,candidato_path,https://ufra.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufra.edu.br/dadosabertos,True,
+2026-12-01T01:35:11+00:00,UFRA,candidato_path,https://ufra.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufra.edu.br/acesso-a-informacao/dados-abertos,True,
+2026-12-01T01:35:15+00:00,UFRA,candidato_path,https://ufra.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufra.edu.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:35:16+00:00,UFC,url_informada,https://dados.ufc.br,ckan,200,https://dados.ufc.br,False,
+2026-12-01T01:35:21+00:00,UFCA,url_informada,https://dados.ufca.edu.br,ckan,200,https://dados.ufca.edu.br,False,
+2026-12-01T01:35:24+00:00,UFMA,url_informada,https://dadosabertos.ufma.br,ckan,200,https://dadosabertos.ufma.br,False,
+2026-12-01T01:35:03+00:00,UFNT,candidato_host,https://dados.ufnt.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:04+00:00,UFNT,candidato_host,https://dadosabertos.ufnt.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:04+00:00,UFNT,candidato_host,https://dados-abertos.ufnt.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:05+00:00,UFNT,candidato_host,https://opendata.ufnt.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:05+00:00,UFNT,candidato_host,https://portaldedados.ufnt.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:16+00:00,UFNT,candidato_path,https://www.ufnt.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:26+00:00,UFNT,candidato_path,https://ufnt.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:17+00:00,UFRB,url_informada,http://dados.ufrb.edu.br,ckan,200,http://dados.ufrb.edu.br,False,
+2026-12-01T01:35:28+00:00,UFPB,url_informada,https://dadosabertos.ufpb.br,ckan,200,https://dadosabertos.ufpb.br,False,
+2026-12-01T01:35:16+00:00,UFOB,url_informada,https://ufob.edu.br,responde_sem_evidencia,403,https://ufob.edu.br/,False,
+2026-12-01T01:35:16+00:00,UFOB,candidato_host,https://dados.ufob.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:17+00:00,UFOB,candidato_host,https://dadosabertos.ufob.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:17+00:00,UFOB,candidato_host,https://dados-abertos.ufob.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:17+00:00,UFOB,candidato_host,https://opendata.ufob.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:17+00:00,UFOB,candidato_host,https://portaldedados.ufob.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:19+00:00,UFOB,candidato_path,https://www.ufob.edu.br/dados-abertos,responde_sem_evidencia,403,https://www.ufob.edu.br/dados-abertos,False,
+2026-12-01T01:35:22+00:00,UFOB,candidato_path,https://www.ufob.edu.br/dadosabertos,responde_sem_evidencia,403,https://www.ufob.edu.br/dadosabertos,False,
+2026-12-01T01:35:24+00:00,UFOB,candidato_path,https://www.ufob.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://www.ufob.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:26+00:00,UFOB,candidato_path,https://www.ufob.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://www.ufob.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:27+00:00,UFOB,candidato_path,https://ufob.edu.br/dados-abertos,responde_sem_evidencia,403,https://ufob.edu.br/dados-abertos,False,
+2026-12-01T01:35:30+00:00,UFOB,candidato_path,https://ufob.edu.br/dadosabertos,responde_sem_evidencia,403,https://ufob.edu.br/dadosabertos,False,
+2026-12-01T01:35:31+00:00,UFOB,candidato_path,https://ufob.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://ufob.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:33+00:00,UFOB,candidato_path,https://ufob.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://ufob.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:35+00:00,UNIVASF,url_informada,http://dados.univasf.edu.br,ckan,200,http://dados.univasf.edu.br,False,
+2026-12-01T01:35:14+00:00,UFAL,candidato_host,https://dados.ufal.br,responde_sem_evidencia,200,https://ufal.br,False,
+2026-12-01T01:35:14+00:00,UFAL,candidato_host,https://dadosabertos.ufal.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:14+00:00,UFAL,candidato_host,https://dados-abertos.ufal.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:15+00:00,UFAL,candidato_host,https://opendata.ufal.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:15+00:00,UFAL,candidato_host,https://portaldedados.ufal.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:20+00:00,UFAL,candidato_path,https://www.ufal.br/dados-abertos,responde_sem_evidencia,404,https://ufal.br/dados-abertos,False,
+2026-12-01T01:35:23+00:00,UFAL,candidato_path,https://www.ufal.br/dadosabertos,responde_sem_evidencia,404,https://ufal.br/dadosabertos,False,
+2026-12-01T01:35:28+00:00,UFAL,candidato_path,https://www.ufal.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufal.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:31+00:00,UFAL,candidato_path,https://www.ufal.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufal.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:32+00:00,UFAL,candidato_path,https://ufal.br/dados-abertos,responde_sem_evidencia,404,https://ufal.br/dados-abertos,False,
+2026-12-01T01:35:34+00:00,UFAL,candidato_path,https://ufal.br/dadosabertos,responde_sem_evidencia,404,https://ufal.br/dadosabertos,False,
+2026-12-01T01:35:36+00:00,UFAL,candidato_path,https://ufal.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufal.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:38+00:00,UFAL,candidato_path,https://ufal.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufal.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:34:29+00:00,UFAC,candidato_host,https://dados.ufac.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:30+00:00,UFAC,candidato_host,https://dadosabertos.ufac.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:31+00:00,UFAC,candidato_host,https://dados-abertos.ufac.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:31+00:00,UFAC,candidato_host,https://opendata.ufac.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:32+00:00,UFAC,candidato_host,https://portaldedados.ufac.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:34:41+00:00,UFAC,candidato_path,https://www.ufac.br/dados-abertos,responde_sem_evidencia,404,https://www.ufac.br/dados-abertos,False,
+2026-12-01T01:34:47+00:00,UFAC,candidato_path,https://www.ufac.br/dadosabertos,responde_sem_evidencia,404,https://www.ufac.br/dadosabertos,False,
+2026-12-01T01:34:53+00:00,UFAC,candidato_path,https://www.ufac.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ufac.br/transparencia/sobre/dados-abertos/,False,
+2026-12-01T01:34:59+00:00,UFAC,candidato_path,https://www.ufac.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufac.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:17+00:00,UFAC,candidato_path,https://ufac.br/dados-abertos,responde_sem_evidencia,404,https://ufac.br/dados-abertos,True,
+2026-12-01T01:35:27+00:00,UFAC,candidato_path,https://ufac.br/dadosabertos,responde_sem_evidencia,404,https://ufac.br/dadosabertos,True,
+2026-12-01T01:35:36+00:00,UFAC,candidato_path,https://ufac.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufac.br/acesso-a-informacao/dados-abertos,True,
+2026-12-01T01:35:41+00:00,UFAC,candidato_path,https://ufac.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufac.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:35:43+00:00,UFDPAR,candidato_host,https://dados.ufdpar.edu.br,responde_sem_evidencia,200,https://dados.ufdpar.edu.br/,False,
+2026-12-01T01:35:44+00:00,UFDPAR,candidato_host,https://dadosabertos.ufdpar.edu.br,ckan,200,https://dadosabertos.ufdpar.edu.br,False,
+2026-12-01T01:35:27+00:00,UFCG,candidato_host,https://dados.ufcg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:27+00:00,UFCG,candidato_host,https://dadosabertos.ufcg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:28+00:00,UFCG,candidato_host,https://dados-abertos.ufcg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:28+00:00,UFCG,candidato_host,https://opendata.ufcg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:29+00:00,UFCG,candidato_host,https://portaldedados.ufcg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:40+00:00,UFCG,candidato_path,https://www.ufcg.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:50+00:00,UFCG,candidato_path,https://ufcg.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:35:51+00:00,UFERSA,url_informada,https://dadosabertos.ufersa.edu.br,ckan,200,https://dadosabertos.ufersa.edu.br,False,
+2026-12-01T01:35:53+00:00,UFS,url_informada,https://dados.ufs.br,ckan,200,https://dados.ufs.br,False,
+2026-12-01T01:35:24+00:00,UNILAB,url_informada,http://dadosabertos.unilab.edu.br,erro,,,False,timeout
+2026-12-01T01:35:25+00:00,UNILAB,candidato_host,https://dados.unilab.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:26+00:00,UNILAB,candidato_host,https://dados-abertos.unilab.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:26+00:00,UNILAB,candidato_host,https://opendata.unilab.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:27+00:00,UNILAB,candidato_host,https://portaldedados.unilab.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:32+00:00,UNILAB,candidato_path,https://www.unilab.edu.br/dados-abertos,responde_sem_evidencia,404,https://unilab.edu.br/dados-abertos,False,
+2026-12-01T01:35:38+00:00,UNILAB,candidato_path,https://www.unilab.edu.br/dadosabertos,pagina_dados_abertos,200,https://unilab.edu.br/dadosabertos/,False,
+2026-12-01T01:35:42+00:00,UNILAB,candidato_path,https://www.unilab.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://unilab.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:46+00:00,UNILAB,candidato_path,https://www.unilab.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://unilab.edu.br/dadosabertos/,False,
+2026-12-01T01:35:48+00:00,UNILAB,candidato_path,https://unilab.edu.br/dados-abertos,responde_sem_evidencia,404,https://unilab.edu.br/dados-abertos,False,
+2026-12-01T01:35:51+00:00,UNILAB,candidato_path,https://unilab.edu.br/dadosabertos,pagina_dados_abertos,200,https://unilab.edu.br/dadosabertos/,False,
+2026-12-01T01:35:53+00:00,UNILAB,candidato_path,https://unilab.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://unilab.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:56+00:00,UNILAB,candidato_path,https://unilab.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://unilab.edu.br/dadosabertos/,False,
+2026-12-01T01:35:42+00:00,UFAPE,candidato_host,https://dados.ufape.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:35:43+00:00,UFAPE,candidato_host,https://dadosabertos.ufape.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:43+00:00,UFAPE,candidato_host,https://dados-abertos.ufape.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:44+00:00,UFAPE,candidato_host,https://opendata.ufape.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:44+00:00,UFAPE,candidato_host,https://portaldedados.ufape.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:46+00:00,UFAPE,candidato_path,https://www.ufape.edu.br/dados-abertos,erro,,,True,erro_conexao: SSLError
+2026-12-01T01:35:49+00:00,UFAPE,candidato_path,https://ufape.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufape.edu.br/dados-abertos,False,
+2026-12-01T01:35:51+00:00,UFAPE,candidato_path,https://ufape.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufape.edu.br/dadosabertos,False,
+2026-12-01T01:35:53+00:00,UFAPE,candidato_path,https://ufape.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufape.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:56+00:00,UFAPE,candidato_path,https://ufape.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufape.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:33+00:00,UFPE,url_informada,https://dados.ufpe.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:35:33+00:00,UFPE,candidato_host,https://dadosabertos.ufpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:34+00:00,UFPE,candidato_host,https://dados-abertos.ufpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:34+00:00,UFPE,candidato_host,https://opendata.ufpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:34+00:00,UFPE,candidato_host,https://portaldedados.ufpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:44+00:00,UFPE,candidato_path,https://www.ufpe.br/dados-abertos,pagina_dados_abertos,200,https://dados.ufpe.br/,False,
+2026-12-01T01:35:48+00:00,UFPE,candidato_path,https://www.ufpe.br/dadosabertos,responde_sem_evidencia,404,https://www.ufpe.br/dadosabertos,False,
+2026-12-01T01:35:52+00:00,UFPE,candidato_path,https://www.ufpe.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ufpe.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:55+00:00,UFPE,candidato_path,https://www.ufpe.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufpe.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:56+00:00,UFPE,candidato_path,https://ufpe.br/dados-abertos,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:57+00:00,UFG,url_informada,https://dados.ufg.br,ckan,200,https://dados.ufg.br,False,
+2026-12-01T01:36:00+00:00,UNB,url_informada,http://dadosabertos.unb.br,pagina_dados_abertos,200,https://unb.br,False,
+2026-12-01T01:36:01+00:00,UNB,candidato_host,https://dados.unb.br,ckan,200,https://dados.unb.br,False,
+2026-12-01T01:36:04+00:00,UFR,candidato_host,https://dados.ufr.edu.br,responde_sem_evidencia,403,https://dados.ufr.edu.br/,False,
+2026-12-01T01:36:04+00:00,UFR,candidato_host,https://dadosabertos.ufr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:05+00:00,UFR,candidato_host,https://dados-abertos.ufr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:05+00:00,UFR,candidato_host,https://opendata.ufr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:05+00:00,UFR,candidato_host,https://portaldedados.ufr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:06+00:00,UFR,candidato_path,https://www.ufr.edu.br/dados-abertos,responde_sem_evidencia,403,https://www.ufr.edu.br/dados-abertos,False,
+2026-12-01T01:36:07+00:00,UFR,candidato_path,https://www.ufr.edu.br/dadosabertos,responde_sem_evidencia,403,https://www.ufr.edu.br/dadosabertos,False,
+2026-12-01T01:36:08+00:00,UFR,candidato_path,https://www.ufr.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://www.ufr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:08+00:00,UFR,candidato_path,https://www.ufr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://www.ufr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:09+00:00,UFR,candidato_path,https://ufr.edu.br/dados-abertos,responde_sem_evidencia,403,https://ufr.edu.br/dados-abertos,False,
+2026-12-01T01:36:09+00:00,UFR,candidato_path,https://ufr.edu.br/dadosabertos,responde_sem_evidencia,403,https://ufr.edu.br/dadosabertos,False,
+2026-12-01T01:36:10+00:00,UFR,candidato_path,https://ufr.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://ufr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:10+00:00,UFR,candidato_path,https://ufr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://ufr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:39+00:00,UFRPE,url_informada,http://dados.ufrpe.br,responde_sem_evidencia,503,http://dados.ufrpe.br/,False,
+2026-12-01T01:35:49+00:00,UFRPE,candidato_host,https://dados.ufrpe.br,erro,,,False,timeout
+2026-12-01T01:35:50+00:00,UFRPE,candidato_host,https://dadosabertos.ufrpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:50+00:00,UFRPE,candidato_host,https://dados-abertos.ufrpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:51+00:00,UFRPE,candidato_host,https://opendata.ufrpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:51+00:00,UFRPE,candidato_host,https://portaldedados.ufrpe.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:54+00:00,UFRPE,candidato_path,https://www.ufrpe.br/dados-abertos,responde_sem_evidencia,404,https://www.ufrpe.br/dados-abertos/,False,
+2026-12-01T01:35:56+00:00,UFRPE,candidato_path,https://www.ufrpe.br/dadosabertos,responde_sem_evidencia,404,https://www.ufrpe.br/dadosabertos/,False,
+2026-12-01T01:35:58+00:00,UFRPE,candidato_path,https://www.ufrpe.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufrpe.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:36:01+00:00,UFRPE,candidato_path,https://www.ufrpe.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufrpe.br/acessoainformacao/dadosabertos/,False,
+2026-12-01T01:36:04+00:00,UFRPE,candidato_path,https://ufrpe.br/dados-abertos,responde_sem_evidencia,404,https://ufrpe.br/dados-abertos/,False,
+2026-12-01T01:36:06+00:00,UFRPE,candidato_path,https://ufrpe.br/dadosabertos,responde_sem_evidencia,404,https://ufrpe.br/dadosabertos/,False,
+2026-12-01T01:36:09+00:00,UFRPE,candidato_path,https://ufrpe.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufrpe.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:36:11+00:00,UFRPE,candidato_path,https://ufrpe.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufrpe.br/acessoainformacao/dadosabertos/,False,
+2026-12-01T01:36:11+00:00,UFMS,url_informada,https://dadosabertos.ufms.br,ckan,200,https://dadosabertos.ufms.br,False,
+2026-12-01T01:35:59+00:00,UFJ,candidato_host,https://dados.ufj.edu.br,responde_sem_evidencia,200,https://dados.ufj.edu.br/,False,
+2026-12-01T01:35:59+00:00,UFJ,candidato_host,https://dadosabertos.ufj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:00+00:00,UFJ,candidato_host,https://dados-abertos.ufj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:01+00:00,UFJ,candidato_host,https://opendata.ufj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:01+00:00,UFJ,candidato_host,https://portaldedados.ufj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:03+00:00,UFJ,candidato_path,https://www.ufj.edu.br/dados-abertos,erro,,,True,erro_conexao: SSLError
+2026-12-01T01:36:06+00:00,UFJ,candidato_path,https://ufj.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufj.edu.br/dados-abertos,False,
+2026-12-01T01:36:09+00:00,UFJ,candidato_path,https://ufj.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufj.edu.br/dadosabertos,False,
+2026-12-01T01:36:12+00:00,UFJ,candidato_path,https://ufj.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufj.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:14+00:00,UFJ,candidato_path,https://ufj.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufj.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:22+00:00,UFSB,url_informada,http://dadosabertos.ufsb.edu.br,responde_sem_evidencia,502,https://dadosabertos.ufsb.edu.br/,True,
+2026-12-01T01:35:22+00:00,UFSB,candidato_host,https://dados.ufsb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:26+00:00,UFSB,candidato_host,https://dadosabertos.ufsb.edu.br,responde_sem_evidencia,502,https://dadosabertos.ufsb.edu.br/,True,
+2026-12-01T01:35:27+00:00,UFSB,candidato_host,https://dados-abertos.ufsb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:27+00:00,UFSB,candidato_host,https://opendata.ufsb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:28+00:00,UFSB,candidato_host,https://portaldedados.ufsb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:37+00:00,UFSB,candidato_path,https://www.ufsb.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ufsb.edu.br/dados-abertos,False,
+2026-12-01T01:35:45+00:00,UFSB,candidato_path,https://www.ufsb.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ufsb.edu.br/dadosabertos,False,
+2026-12-01T01:35:54+00:00,UFSB,candidato_path,https://www.ufsb.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufsb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:35:59+00:00,UFSB,candidato_path,https://www.ufsb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufsb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:04+00:00,UFSB,candidato_path,https://ufsb.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufsb.edu.br/dados-abertos,False,
+2026-12-01T01:36:08+00:00,UFSB,candidato_path,https://ufsb.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufsb.edu.br/dadosabertos,False,
+2026-12-01T01:36:11+00:00,UFSB,candidato_path,https://ufsb.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufsb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:14+00:00,UFSB,candidato_path,https://ufsb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufsb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:35:56+00:00,UFRN,url_informada,https://dados.ufrn.br,erro,,,False,timeout
+2026-12-01T01:35:56+00:00,UFRN,candidato_host,https://dadosabertos.ufrn.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:57+00:00,UFRN,candidato_host,https://dados-abertos.ufrn.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:57+00:00,UFRN,candidato_host,https://opendata.ufrn.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:58+00:00,UFRN,candidato_host,https://portaldedados.ufrn.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:00+00:00,UFRN,candidato_path,https://www.ufrn.br/dados-abertos,responde_sem_evidencia,404,https://www.ufrn.br/dados-abertos,False,
+2026-12-01T01:36:03+00:00,UFRN,candidato_path,https://www.ufrn.br/dadosabertos,responde_sem_evidencia,404,https://www.ufrn.br/dadosabertos,False,
+2026-12-01T01:36:05+00:00,UFRN,candidato_path,https://www.ufrn.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufrn.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:08+00:00,UFRN,candidato_path,https://www.ufrn.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufrn.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:10+00:00,UFRN,candidato_path,https://ufrn.br/dados-abertos,responde_sem_evidencia,404,https://ufrn.br/dados-abertos,False,
+2026-12-01T01:36:11+00:00,UFRN,candidato_path,https://ufrn.br/dadosabertos,responde_sem_evidencia,404,https://ufrn.br/dadosabertos,False,
+2026-12-01T01:36:13+00:00,UFRN,candidato_path,https://ufrn.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufrn.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:15+00:00,UFRN,candidato_path,https://ufrn.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufrn.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:15+00:00,UFMG,candidato_host,https://dados.ufmg.br,ckan,200,https://dados.ufmg.br,False,
+2026-12-01T01:36:16+00:00,UFOP,url_informada,http://dados.ufop.br,ckan,200,http://dados.ufop.br,False,
+2026-12-01T01:36:16+00:00,UFV,url_informada,https://dados.ufv.br,ckan,200,https://dados.ufv.br,False,
+2026-12-01T01:35:58+00:00,UFCAT,candidato_host,https://dados.ufcat.edu.br,responde_sem_evidencia,403,https://dados.ufcat.edu.br/,False,
+2026-12-01T01:36:00+00:00,UFCAT,candidato_host,https://dadosabertos.ufcat.edu.br,responde_sem_evidencia,403,https://dadosabertos.ufcat.edu.br/,False,
+2026-12-01T01:36:02+00:00,UFCAT,candidato_host,https://dados-abertos.ufcat.edu.br,responde_sem_evidencia,403,https://dados-abertos.ufcat.edu.br/,False,
+2026-12-01T01:36:04+00:00,UFCAT,candidato_host,https://opendata.ufcat.edu.br,responde_sem_evidencia,403,https://opendata.ufcat.edu.br/,False,
+2026-12-01T01:36:06+00:00,UFCAT,candidato_host,https://portaldedados.ufcat.edu.br,responde_sem_evidencia,403,https://portaldedados.ufcat.edu.br/,False,
+2026-12-01T01:36:07+00:00,UFCAT,candidato_path,https://www.ufcat.edu.br/dados-abertos,responde_sem_evidencia,403,https://www.ufcat.edu.br/dados-abertos,False,
+2026-12-01T01:36:09+00:00,UFCAT,candidato_path,https://www.ufcat.edu.br/dadosabertos,responde_sem_evidencia,403,https://www.ufcat.edu.br/dadosabertos,False,
+2026-12-01T01:36:11+00:00,UFCAT,candidato_path,https://www.ufcat.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://www.ufcat.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:12+00:00,UFCAT,candidato_path,https://www.ufcat.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://www.ufcat.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:14+00:00,UFCAT,candidato_path,https://ufcat.edu.br/dados-abertos,responde_sem_evidencia,403,https://ufcat.edu.br/dados-abertos,False,
+2026-12-01T01:36:15+00:00,UFCAT,candidato_path,https://ufcat.edu.br/dadosabertos,responde_sem_evidencia,403,https://ufcat.edu.br/dadosabertos,False,
+2026-12-01T01:36:17+00:00,UFCAT,candidato_path,https://ufcat.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://ufcat.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:18+00:00,UFCAT,candidato_path,https://ufcat.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://ufcat.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:18+00:00,UFJF,candidato_host,https://dados.ufjf.br,ckan,200,https://dados.ufjf.br,False,
+2026-12-01T01:35:42+00:00,UFPI,url_informada,https://dados.ufpi.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:35:45+00:00,UFPI,candidato_host,https://dadosabertos.ufpi.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:35:46+00:00,UFPI,candidato_host,https://dados-abertos.ufpi.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:47+00:00,UFPI,candidato_host,https://opendata.ufpi.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:47+00:00,UFPI,candidato_host,https://portaldedados.ufpi.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:35:55+00:00,UFPI,candidato_path,https://www.ufpi.br/dados-abertos,pagina_dados_abertos,200,https://ufpi.br/dados-abertos,True,
+2026-12-01T01:36:01+00:00,UFPI,candidato_path,https://www.ufpi.br/dadosabertos,responde_sem_evidencia,404,https://ufpi.br/dadosabertos,True,
+2026-12-01T01:36:07+00:00,UFPI,candidato_path,https://www.ufpi.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufpi.br/acesso-a-informacao/dados-abertos,True,
+2026-12-01T01:36:13+00:00,UFPI,candidato_path,https://www.ufpi.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufpi.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:36:17+00:00,UFPI,candidato_path,https://ufpi.br/dados-abertos,pagina_dados_abertos,200,https://ufpi.br/dados-abertos,True,
+2026-12-01T01:36:20+00:00,UFPI,candidato_path,https://ufpi.br/dadosabertos,responde_sem_evidencia,404,https://ufpi.br/dadosabertos,True,
+2026-12-01T01:36:24+00:00,UFPI,candidato_path,https://ufpi.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufpi.br/acesso-a-informacao/dados-abertos,True,
+2026-12-01T01:36:27+00:00,UFPI,candidato_path,https://ufpi.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufpi.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:36:09+00:00,UFMT,url_informada,https://dados.ufmt.br/,erro,,,False,timeout
+2026-12-01T01:36:09+00:00,UFMT,candidato_host,https://dadosabertos.ufmt.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:10+00:00,UFMT,candidato_host,https://dados-abertos.ufmt.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:10+00:00,UFMT,candidato_host,https://opendata.ufmt.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:11+00:00,UFMT,candidato_host,https://portaldedados.ufmt.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:13+00:00,UFMT,candidato_path,https://www.ufmt.br/dados-abertos,responde_sem_evidencia,200,https://www.ufmt.br/dados-abertos,False,
+2026-12-01T01:36:16+00:00,UFMT,candidato_path,https://www.ufmt.br/dadosabertos,responde_sem_evidencia,200,https://www.ufmt.br/dadosabertos,False,
+2026-12-01T01:36:18+00:00,UFMT,candidato_path,https://www.ufmt.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://www.ufmt.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:20+00:00,UFMT,candidato_path,https://www.ufmt.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://www.ufmt.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:23+00:00,UFMT,candidato_path,https://ufmt.br/dados-abertos,responde_sem_evidencia,200,https://ufmt.br/dados-abertos,False,
+2026-12-01T01:36:25+00:00,UFMT,candidato_path,https://ufmt.br/dadosabertos,responde_sem_evidencia,200,https://ufmt.br/dadosabertos,False,
+2026-12-01T01:36:28+00:00,UFMT,candidato_path,https://ufmt.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://ufmt.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:31+00:00,UFMT,candidato_path,https://ufmt.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://ufmt.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:14+00:00,UFGD,url_informada,http://dadosabertos.ufgd.edu.br,responde_sem_evidencia,500,https://dadosabertos.ufgd.edu.br/,False,
+2026-12-01T01:36:15+00:00,UFGD,candidato_host,https://dados.ufgd.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:17+00:00,UFGD,candidato_host,https://dadosabertos.ufgd.edu.br,responde_sem_evidencia,500,https://dadosabertos.ufgd.edu.br/,False,
+2026-12-01T01:36:17+00:00,UFGD,candidato_host,https://dados-abertos.ufgd.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:18+00:00,UFGD,candidato_host,https://opendata.ufgd.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:18+00:00,UFGD,candidato_host,https://portaldedados.ufgd.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:21+00:00,UFGD,candidato_path,https://www.ufgd.edu.br/dados-abertos,pagina_dados_abertos,200,https://www.ufgd.edu.br/dados-abertos,False,
+2026-12-01T01:36:23+00:00,UFGD,candidato_path,https://www.ufgd.edu.br/dadosabertos,pagina_dados_abertos,200,https://www.ufgd.edu.br/dadosabertos,False,
+2026-12-01T01:36:26+00:00,UFGD,candidato_path,https://www.ufgd.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ufgd.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:27+00:00,UFGD,candidato_path,https://www.ufgd.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://www.ufgd.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:30+00:00,UFGD,candidato_path,https://ufgd.edu.br/dados-abertos,pagina_dados_abertos,200,https://ufgd.edu.br/dados-abertos,False,
+2026-12-01T01:36:33+00:00,UFGD,candidato_path,https://ufgd.edu.br/dadosabertos,pagina_dados_abertos,200,https://ufgd.edu.br/dadosabertos,False,
+2026-12-01T01:36:35+00:00,UFGD,candidato_path,https://ufgd.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ufgd.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:37+00:00,UFGD,candidato_path,https://ufgd.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://ufgd.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:17+00:00,UFES,url_informada,https://dados.ufes.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:36:21+00:00,UFES,candidato_host,https://dadosabertos.ufes.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:36:22+00:00,UFES,candidato_host,https://dados-abertos.ufes.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:22+00:00,UFES,candidato_host,https://opendata.ufes.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:23+00:00,UFES,candidato_host,https://portaldedados.ufes.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:27+00:00,UFES,candidato_path,https://www.ufes.br/dados-abertos,responde_sem_evidencia,404,https://www.ufes.br/dados-abertos,False,
+2026-12-01T01:36:30+00:00,UFES,candidato_path,https://www.ufes.br/dadosabertos,responde_sem_evidencia,404,https://www.ufes.br/dadosabertos,False,
+2026-12-01T01:36:33+00:00,UFES,candidato_path,https://www.ufes.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufes.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:36+00:00,UFES,candidato_path,https://www.ufes.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufes.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:42+00:00,UFES,candidato_path,https://ufes.br/dados-abertos,erro,404,,False,erro_conexao: ConnectionError
+2026-12-01T01:36:19+00:00,UFTM,candidato_host,https://dados.uftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:19+00:00,UFTM,candidato_host,https://dadosabertos.uftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:20+00:00,UFTM,candidato_host,https://dados-abertos.uftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:20+00:00,UFTM,candidato_host,https://opendata.uftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:21+00:00,UFTM,candidato_host,https://portaldedados.uftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:24+00:00,UFTM,candidato_path,https://www.uftm.edu.br/dados-abertos,pagina_dados_abertos,200,https://antigo.uftm.edu.br/dados-abertos,False,
+2026-12-01T01:36:25+00:00,UFTM,candidato_path,https://www.uftm.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.uftm.edu.br/dadosabertos,False,
+2026-12-01T01:36:27+00:00,UFTM,candidato_path,https://www.uftm.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.uftm.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:28+00:00,UFTM,candidato_path,https://www.uftm.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.uftm.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:33+00:00,UFTM,candidato_path,https://uftm.edu.br/dados-abertos,pagina_dados_abertos,200,https://antigo.uftm.edu.br/dados-abertos,False,
+2026-12-01T01:36:36+00:00,UFTM,candidato_path,https://uftm.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.uftm.edu.br/dadosabertos,False,
+2026-12-01T01:36:40+00:00,UFTM,candidato_path,https://uftm.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.uftm.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:42+00:00,UFTM,candidato_path,https://uftm.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.uftm.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:43+00:00,UFF,url_informada,https://dados.uff.br,ckan,200,https://dados.uff.br,False,
+2026-12-01T01:36:46+00:00,UNIRIO,url_informada,http://dados.unirio.br,ckan,200,http://dados.unirio.br,False,
+2026-12-01T01:36:27+00:00,UFSJ,url_informada,http://dados.ufsj.edu.br,responde_sem_evidencia,500,http://dados.ufsj.edu.br/,False,
+2026-12-01T01:36:31+00:00,UFSJ,candidato_host,https://dados.ufsj.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:36:32+00:00,UFSJ,candidato_host,https://dadosabertos.ufsj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:32+00:00,UFSJ,candidato_host,https://dados-abertos.ufsj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:33+00:00,UFSJ,candidato_host,https://opendata.ufsj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:33+00:00,UFSJ,candidato_host,https://portaldedados.ufsj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:35+00:00,UFSJ,candidato_path,https://www.ufsj.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ufsj.edu.br/dados-abertos,False,
+2026-12-01T01:36:37+00:00,UFSJ,candidato_path,https://www.ufsj.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ufsj.edu.br/dadosabertos,False,
+2026-12-01T01:36:39+00:00,UFSJ,candidato_path,https://www.ufsj.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufsj.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:41+00:00,UFSJ,candidato_path,https://www.ufsj.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufsj.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:43+00:00,UFSJ,candidato_path,https://ufsj.edu.br/dados-abertos,responde_sem_evidencia,404,https://ufsj.edu.br/dados-abertos,False,
+2026-12-01T01:36:45+00:00,UFSJ,candidato_path,https://ufsj.edu.br/dadosabertos,responde_sem_evidencia,404,https://ufsj.edu.br/dadosabertos,False,
+2026-12-01T01:36:48+00:00,UFSJ,candidato_path,https://ufsj.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufsj.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:50+00:00,UFSJ,candidato_path,https://ufsj.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufsj.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:22+00:00,UFU,url_informada,https://dados.ufu.br,pagina_dados_abertos,200,https://dados.ufu.br/,False,
+2026-12-01T01:36:23+00:00,UFU,candidato_host,https://dadosabertos.ufu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:23+00:00,UFU,candidato_host,https://dados-abertos.ufu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:24+00:00,UFU,candidato_host,https://opendata.ufu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:24+00:00,UFU,candidato_host,https://portaldedados.ufu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:30+00:00,UFU,candidato_path,https://www.ufu.br/dados-abertos,responde_sem_evidencia,404,https://ufu.br/dados-abertos,False,
+2026-12-01T01:36:35+00:00,UFU,candidato_path,https://www.ufu.br/dadosabertos,responde_sem_evidencia,404,https://ufu.br/dadosabertos,False,
+2026-12-01T01:36:40+00:00,UFU,candidato_path,https://www.ufu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:44+00:00,UFU,candidato_path,https://www.ufu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:46+00:00,UFU,candidato_path,https://ufu.br/dados-abertos,responde_sem_evidencia,404,https://ufu.br/dados-abertos,False,
+2026-12-01T01:36:48+00:00,UFU,candidato_path,https://ufu.br/dadosabertos,responde_sem_evidencia,404,https://ufu.br/dadosabertos,False,
+2026-12-01T01:36:51+00:00,UFU,candidato_path,https://ufu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:53+00:00,UFU,candidato_path,https://ufu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:54+00:00,UFSCAR,url_informada,https://dados.ufscar.br,ckan,200,https://dados.ufscar.br,False,
+2026-12-01T01:36:21+00:00,UFLA,candidato_host,https://dados.ufla.br,pagina_dados_abertos,200,https://dados.gov.br/dados/busca?termo=ufla,False,
+2026-12-01T01:36:21+00:00,UFLA,candidato_host,https://dadosabertos.ufla.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:22+00:00,UFLA,candidato_host,https://dados-abertos.ufla.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:22+00:00,UFLA,candidato_host,https://opendata.ufla.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:23+00:00,UFLA,candidato_host,https://portaldedados.ufla.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:28+00:00,UFLA,candidato_path,https://www.ufla.br/dados-abertos,responde_sem_evidencia,404,https://ufla.br/dados-abertos,False,
+2026-12-01T01:36:35+00:00,UFLA,candidato_path,https://www.ufla.br/dadosabertos,responde_sem_evidencia,404,https://ufla.br/dadosabertos,False,
+2026-12-01T01:36:40+00:00,UFLA,candidato_path,https://www.ufla.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ufla.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:42+00:00,UFLA,candidato_path,https://www.ufla.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufla.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:48+00:00,UFLA,candidato_path,https://ufla.br/dados-abertos,responde_sem_evidencia,404,https://ufla.br/dados-abertos,False,
+2026-12-01T01:36:52+00:00,UFLA,candidato_path,https://ufla.br/dadosabertos,responde_sem_evidencia,404,https://ufla.br/dadosabertos,False,
+2026-12-01T01:36:56+00:00,UFLA,candidato_path,https://ufla.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ufla.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:57+00:00,UFLA,candidato_path,https://ufla.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufla.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:36:44+00:00,UFRJ,candidato_host,https://dados.ufrj.br,responde_sem_evidencia,503,https://dados.ufrj.br/,False,
+2026-12-01T01:36:54+00:00,UFRJ,candidato_host,https://dadosabertos.ufrj.br,erro,,,False,timeout
+2026-12-01T01:36:55+00:00,UFRJ,candidato_host,https://dados-abertos.ufrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:55+00:00,UFRJ,candidato_host,https://opendata.ufrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:56+00:00,UFRJ,candidato_host,https://portaldedados.ufrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:01+00:00,UFRJ,candidato_path,https://www.ufrj.br/dados-abertos,pagina_dados_abertos,200,https://ufrj.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:36:30+00:00,UFVJM,url_informada,https://dados.ufvjm.edu.br,erro,,,False,timeout
+2026-12-01T01:36:30+00:00,UFVJM,candidato_host,https://dadosabertos.ufvjm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:31+00:00,UFVJM,candidato_host,https://dados-abertos.ufvjm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:31+00:00,UFVJM,candidato_host,https://opendata.ufvjm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:34+00:00,UFVJM,candidato_host,https://portaldedados.ufvjm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:41+00:00,UFVJM,candidato_path,https://www.ufvjm.edu.br/dados-abertos,responde_sem_evidencia,200,https://portal.ufvjm.edu.br/,False,
+2026-12-01T01:36:44+00:00,UFVJM,candidato_path,https://www.ufvjm.edu.br/dadosabertos,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:36:49+00:00,UFVJM,candidato_path,https://ufvjm.edu.br/dados-abertos,responde_sem_evidencia,200,https://portal.ufvjm.edu.br/,False,
+2026-12-01T01:36:53+00:00,UFVJM,candidato_path,https://ufvjm.edu.br/dadosabertos,responde_sem_evidencia,200,https://portal.ufvjm.edu.br/,False,
+2026-12-01T01:36:57+00:00,UFVJM,candidato_path,https://ufvjm.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://portal.ufvjm.edu.br/,False,
+2026-12-01T01:37:02+00:00,UFVJM,candidato_path,https://ufvjm.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://portal.ufvjm.edu.br/,False,
+2026-12-01T01:37:02+00:00,UNILA,url_informada,https://dados.unila.edu.br,ckan,200,https://dados.unila.edu.br,False,
+2026-12-01T01:36:50+00:00,UNIFESP,url_informada,http://dadosabertos.unifesp.br,responde_sem_evidencia,403,https://dadosabertos.unifesp.br/,False,
+2026-12-01T01:36:51+00:00,UNIFESP,candidato_host,https://dados.unifesp.br,responde_sem_evidencia,403,https://dados.unifesp.br/,False,
+2026-12-01T01:36:51+00:00,UNIFESP,candidato_host,https://dadosabertos.unifesp.br,responde_sem_evidencia,403,https://dadosabertos.unifesp.br/,False,
+2026-12-01T01:36:52+00:00,UNIFESP,candidato_host,https://dados-abertos.unifesp.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:52+00:00,UNIFESP,candidato_host,https://opendata.unifesp.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:52+00:00,UNIFESP,candidato_host,https://portaldedados.unifesp.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:54+00:00,UNIFESP,candidato_path,https://www.unifesp.br/dados-abertos,responde_sem_evidencia,403,https://portal.unifesp.br/dados-abertos,False,
+2026-12-01T01:36:56+00:00,UNIFESP,candidato_path,https://www.unifesp.br/dadosabertos,responde_sem_evidencia,403,https://portal.unifesp.br/dadosabertos,False,
+2026-12-01T01:36:58+00:00,UNIFESP,candidato_path,https://www.unifesp.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://portal.unifesp.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:00+00:00,UNIFESP,candidato_path,https://www.unifesp.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://portal.unifesp.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:01+00:00,UNIFESP,candidato_path,https://unifesp.br/dados-abertos,responde_sem_evidencia,403,https://portal.unifesp.br/dados-abertos,False,
+2026-12-01T01:37:02+00:00,UNIFESP,candidato_path,https://unifesp.br/dadosabertos,responde_sem_evidencia,403,https://portal.unifesp.br/dadosabertos,False,
+2026-12-01T01:37:03+00:00,UNIFESP,candidato_path,https://unifesp.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://portal.unifesp.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:04+00:00,UNIFESP,candidato_path,https://unifesp.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://portal.unifesp.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:05+00:00,UFFS,url_informada,https://dados.uffs.edu.br,ckan,200,https://dados.uffs.edu.br,False,
+2026-12-01T01:36:46+00:00,UFRRJ,candidato_host,https://dados.ufrrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:47+00:00,UFRRJ,candidato_host,https://dadosabertos.ufrrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:47+00:00,UFRRJ,candidato_host,https://dados-abertos.ufrrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:47+00:00,UFRRJ,candidato_host,https://opendata.ufrrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:48+00:00,UFRRJ,candidato_host,https://portaldedados.ufrrj.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:59+00:00,UFRRJ,candidato_path,https://www.ufrrj.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:37:09+00:00,UFRRJ,candidato_path,https://ufrrj.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:36:31+00:00,UNIFAL,candidato_host,https://dados.unifal-mg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:32+00:00,UNIFAL,candidato_host,https://dadosabertos.unifal-mg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:32+00:00,UNIFAL,candidato_host,https://dados-abertos.unifal-mg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:33+00:00,UNIFAL,candidato_host,https://opendata.unifal-mg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:33+00:00,UNIFAL,candidato_host,https://portaldedados.unifal-mg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:36+00:00,UNIFAL,candidato_path,https://www.unifal-mg.edu.br/dados-abertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/sites/wp-content/themes/404/,False,
+2026-12-01T01:36:38+00:00,UNIFAL,candidato_path,https://www.unifal-mg.edu.br/dadosabertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/sites/wp-content/themes/404/,False,
+2026-12-01T01:36:41+00:00,UNIFAL,candidato_path,https://www.unifal-mg.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/sites/wp-content/themes/404/,False,
+2026-12-01T01:36:44+00:00,UNIFAL,candidato_path,https://www.unifal-mg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/sites/wp-content/themes/404/,False,
+2026-12-01T01:36:51+00:00,UNIFAL,candidato_path,https://unifal-mg.edu.br/dados-abertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/portal/index/,False,
+2026-12-01T01:36:58+00:00,UNIFAL,candidato_path,https://unifal-mg.edu.br/dadosabertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/portal/index/,False,
+2026-12-01T01:37:04+00:00,UNIFAL,candidato_path,https://unifal-mg.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/portal/index/,False,
+2026-12-01T01:37:11+00:00,UNIFAL,candidato_path,https://unifal-mg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://www.unifal-mg.edu.br/portal/index/,False,
+2026-12-01T01:37:12+00:00,UFPEL,url_informada,http://dados.ufpel.edu.br,ckan,200,http://dados.ufpel.edu.br,False,
+2026-12-01T01:36:58+00:00,UFABC,url_informada,https://dados.ufabc.edu.br,pagina_dados_abertos,200,https://dados.ufabc.edu.br/,False,
+2026-12-01T01:36:58+00:00,UFABC,candidato_host,https://dadosabertos.ufabc.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:59+00:00,UFABC,candidato_host,https://dados-abertos.ufabc.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:59+00:00,UFABC,candidato_host,https://opendata.ufabc.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:00+00:00,UFABC,candidato_host,https://portaldedados.ufabc.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:01+00:00,UFABC,candidato_path,https://www.ufabc.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/dados-abertos,False,
+2026-12-01T01:37:03+00:00,UFABC,candidato_path,https://www.ufabc.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/dadosabertos,False,
+2026-12-01T01:37:05+00:00,UFABC,candidato_path,https://www.ufabc.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:06+00:00,UFABC,candidato_path,https://www.ufabc.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:10+00:00,UFABC,candidato_path,https://ufabc.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/dados-abertos,False,
+2026-12-01T01:37:13+00:00,UFABC,candidato_path,https://ufabc.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/dadosabertos,False,
+2026-12-01T01:37:16+00:00,UFABC,candidato_path,https://ufabc.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:19+00:00,UFABC,candidato_path,https://ufabc.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufabc.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:20+00:00,UNIPAMPA,candidato_host,https://dados.unipampa.edu.br,ckan,200,https://dados.unipampa.edu.br,True,
+2026-12-01T01:37:23+00:00,UFCSPA,url_informada,https://dados.ufcspa.edu.br,ckan,200,https://dados.ufcspa.edu.br,False,
+2026-12-01T01:36:40+00:00,UNIFEI,url_informada,https://dados.unifei.edu.br,responde_sem_evidencia,403,https://dados.unifei.edu.br/,True,
+2026-12-01T01:36:41+00:00,UNIFEI,candidato_host,https://dadosabertos.unifei.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:41+00:00,UNIFEI,candidato_host,https://dados-abertos.unifei.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:41+00:00,UNIFEI,candidato_host,https://opendata.unifei.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:42+00:00,UNIFEI,candidato_host,https://portaldedados.unifei.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:36:46+00:00,UNIFEI,candidato_path,https://www.unifei.edu.br/dados-abertos,responde_sem_evidencia,409,https://www.unifei.edu.br/dados-abertos,False,
+2026-12-01T01:36:48+00:00,UNIFEI,candidato_path,https://www.unifei.edu.br/dadosabertos,responde_sem_evidencia,409,https://www.unifei.edu.br/dadosabertos,False,
+2026-12-01T01:36:50+00:00,UNIFEI,candidato_path,https://www.unifei.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,409,https://www.unifei.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:36:54+00:00,UNIFEI,candidato_path,https://www.unifei.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,409,https://www.unifei.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:04+00:00,UNIFEI,candidato_path,https://unifei.edu.br/dados-abertos,responde_sem_evidencia,404,https://unifei.edu.br/dados-abertos,False,
+2026-12-01T01:37:11+00:00,UNIFEI,candidato_path,https://unifei.edu.br/dadosabertos,responde_sem_evidencia,404,https://unifei.edu.br/dadosabertos,False,
+2026-12-01T01:37:19+00:00,UNIFEI,candidato_path,https://unifei.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://unifei.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:27+00:00,UNIFEI,candidato_path,https://unifei.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://unifei.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:28+00:00,UFCI-RJ,candidato_host,https://dados.cefet-rj.br,ckan,200,https://dados.cefet-rj.br,False,
+2026-12-01T01:37:04+00:00,UFSC,candidato_host,https://dados.ufsc.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:05+00:00,UFSC,candidato_host,https://dadosabertos.ufsc.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:05+00:00,UFSC,candidato_host,https://dados-abertos.ufsc.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:05+00:00,UFSC,candidato_host,https://opendata.ufsc.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:06+00:00,UFSC,candidato_host,https://portaldedados.ufsc.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:14+00:00,UFSC,candidato_path,https://www.ufsc.br/dados-abertos,responde_sem_evidencia,404,https://ufsc.br/dados-abertos,False,
+2026-12-01T01:37:18+00:00,UFSC,candidato_path,https://www.ufsc.br/dadosabertos,responde_sem_evidencia,404,https://ufsc.br/dadosabertos,False,
+2026-12-01T01:37:24+00:00,UFSC,candidato_path,https://www.ufsc.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufsc.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:27+00:00,UFSC,candidato_path,https://www.ufsc.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufsc.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:29+00:00,UFSC,candidato_path,https://ufsc.br/dados-abertos,responde_sem_evidencia,404,https://ufsc.br/dados-abertos,False,
+2026-12-01T01:37:30+00:00,UFSC,candidato_path,https://ufsc.br/dadosabertos,responde_sem_evidencia,404,https://ufsc.br/dadosabertos,False,
+2026-12-01T01:37:32+00:00,UFSC,candidato_path,https://ufsc.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufsc.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:33+00:00,UFSC,candidato_path,https://ufsc.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufsc.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:17+00:00,UFRGS,candidato_host,https://dados.ufrgs.br,erro,,,False,timeout
+2026-12-01T01:37:17+00:00,UFRGS,candidato_host,https://dadosabertos.ufrgs.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:17+00:00,UFRGS,candidato_host,https://dados-abertos.ufrgs.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:18+00:00,UFRGS,candidato_host,https://opendata.ufrgs.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:18+00:00,UFRGS,candidato_host,https://portaldedados.ufrgs.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:28+00:00,UFRGS,candidato_path,https://www.ufrgs.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:37:39+00:00,UFRGS,candidato_path,https://ufrgs.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:37:11+00:00,UTFPR,url_informada,http://dados.utfpr.edu.br,erro,,,False,timeout
+2026-12-01T01:37:11+00:00,UTFPR,candidato_host,https://dadosabertos.utfpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:12+00:00,UTFPR,candidato_host,https://dados-abertos.utfpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:13+00:00,UTFPR,candidato_host,https://opendata.utfpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:13+00:00,UTFPR,candidato_host,https://portaldedados.utfpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:16+00:00,UTFPR,candidato_path,https://www.utfpr.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/dados-abertos,False,
+2026-12-01T01:37:18+00:00,UTFPR,candidato_path,https://www.utfpr.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/dadosabertos,False,
+2026-12-01T01:37:20+00:00,UTFPR,candidato_path,https://www.utfpr.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.utfpr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:22+00:00,UTFPR,candidato_path,https://www.utfpr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:27+00:00,UTFPR,candidato_path,https://utfpr.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/dados-abertos,False,
+2026-12-01T01:37:34+00:00,UTFPR,candidato_path,https://utfpr.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/dadosabertos,False,
+2026-12-01T01:37:38+00:00,UTFPR,candidato_path,https://utfpr.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.utfpr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:42+00:00,UTFPR,candidato_path,https://utfpr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.utfpr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:16+00:00,FURG,candidato_host,https://dados.furg.br,responde_sem_evidencia,404,https://dados.furg.br/,False,
+2026-12-01T01:37:18+00:00,FURG,candidato_host,https://dadosabertos.furg.br,responde_sem_evidencia,404,https://dadosabertos.furg.br/,False,
+2026-12-01T01:37:19+00:00,FURG,candidato_host,https://dados-abertos.furg.br,responde_sem_evidencia,404,https://dados-abertos.furg.br/,False,
+2026-12-01T01:37:21+00:00,FURG,candidato_host,https://opendata.furg.br,responde_sem_evidencia,404,https://opendata.furg.br/,False,
+2026-12-01T01:37:23+00:00,FURG,candidato_host,https://portaldedados.furg.br,responde_sem_evidencia,404,https://portaldedados.furg.br/,False,
+2026-12-01T01:37:25+00:00,FURG,candidato_path,https://www.furg.br/dados-abertos,responde_sem_evidencia,404,https://www.furg.br/dados-abertos,False,
+2026-12-01T01:37:27+00:00,FURG,candidato_path,https://www.furg.br/dadosabertos,responde_sem_evidencia,404,https://www.furg.br/dadosabertos,False,
+2026-12-01T01:37:29+00:00,FURG,candidato_path,https://www.furg.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.furg.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:31+00:00,FURG,candidato_path,https://www.furg.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.furg.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:34+00:00,FURG,candidato_path,https://furg.br/dados-abertos,responde_sem_evidencia,404,https://www.furg.br/dados-abertos,False,
+2026-12-01T01:37:37+00:00,FURG,candidato_path,https://furg.br/dadosabertos,responde_sem_evidencia,404,https://www.furg.br/dadosabertos,False,
+2026-12-01T01:37:40+00:00,FURG,candidato_path,https://furg.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.furg.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:43+00:00,FURG,candidato_path,https://furg.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.furg.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:44+00:00,IFBA,url_informada,https://dadosabertos.ifba.edu.br,ckan,200,https://dadosabertos.ifba.edu.br,False,
+2026-12-01T01:37:13+00:00,UFSM,candidato_host,https://dados.ufsm.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:37:14+00:00,UFSM,candidato_host,https://dadosabertos.ufsm.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:14+00:00,UFSM,candidato_host,https://dados-abertos.ufsm.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:15+00:00,UFSM,candidato_host,https://opendata.ufsm.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:15+00:00,UFSM,candidato_host,https://portaldedados.ufsm.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:19+00:00,UFSM,candidato_path,https://www.ufsm.br/dados-abertos,responde_sem_evidencia,404,https://www.ufsm.br/dados-abertos,False,
+2026-12-01T01:37:23+00:00,UFSM,candidato_path,https://www.ufsm.br/dadosabertos,responde_sem_evidencia,404,https://www.ufsm.br/dadosabertos,False,
+2026-12-01T01:37:26+00:00,UFSM,candidato_path,https://www.ufsm.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufsm.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:30+00:00,UFSM,candidato_path,https://www.ufsm.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufsm.br/reitoria/acesso-a-informacao//dadosabertos,False,
+2026-12-01T01:37:36+00:00,UFSM,candidato_path,https://ufsm.br/dados-abertos,responde_sem_evidencia,404,https://www.ufsm.br/dados-abertos,False,
+2026-12-01T01:37:41+00:00,UFSM,candidato_path,https://ufsm.br/dadosabertos,responde_sem_evidencia,404,https://www.ufsm.br/dadosabertos,False,
+2026-12-01T01:37:46+00:00,UFSM,candidato_path,https://ufsm.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ufsm.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:50+00:00,UFSM,candidato_path,https://ufsm.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ufsm.br/reitoria/acesso-a-informacao//dadosabertos,False,
+2026-12-01T01:37:49+00:00,IFAM,candidato_host,https://dados.ifam.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:37:49+00:00,IFAM,candidato_host,https://dadosabertos.ifam.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:49+00:00,IFAM,candidato_host,https://dados-abertos.ifam.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFAM,candidato_host,https://opendata.ifam.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFAM,candidato_host,https://portaldedados.ifam.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:52+00:00,IFAM,candidato_path,https://www.ifam.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifam.edu.br/dados-abertos,False,
+2026-12-01T01:37:54+00:00,IFAM,candidato_path,https://www.ifam.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifam.edu.br/dadosabertos,False,
+2026-12-01T01:37:55+00:00,IFAM,candidato_path,https://www.ifam.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifam.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:57+00:00,IFAM,candidato_path,https://www.ifam.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifam.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:57+00:00,IFAM,candidato_path,https://ifam.edu.br/dados-abertos,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:40+00:00,IFAC,candidato_host,https://dados.ifac.edu.br,erro,,,False,timeout
+2026-12-01T01:37:40+00:00,IFAC,candidato_host,https://dadosabertos.ifac.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:41+00:00,IFAC,candidato_host,https://dados-abertos.ifac.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:41+00:00,IFAC,candidato_host,https://opendata.ifac.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:42+00:00,IFAC,candidato_host,https://portaldedados.ifac.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:52+00:00,IFAC,candidato_path,https://www.ifac.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:38:03+00:00,IFAC,candidato_path,https://ifac.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:37:49+00:00,IFBAIANO,url_informada,https://ifbaiano.edu.br,pagina_dados_abertos,200,https://ifbaiano.edu.br/portal/,False,
+2026-12-01T01:37:49+00:00,IFBAIANO,candidato_host,https://dados.ifbaiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:49+00:00,IFBAIANO,candidato_host,https://dadosabertos.ifbaiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFBAIANO,candidato_host,https://dados-abertos.ifbaiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFBAIANO,candidato_host,https://opendata.ifbaiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFBAIANO,candidato_host,https://portaldedados.ifbaiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:52+00:00,IFBAIANO,candidato_path,https://www.ifbaiano.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifbaiano.edu.br/dados-abertos,False,
+2026-12-01T01:37:54+00:00,IFBAIANO,candidato_path,https://www.ifbaiano.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifbaiano.edu.br/dadosabertos,False,
+2026-12-01T01:37:55+00:00,IFBAIANO,candidato_path,https://www.ifbaiano.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifbaiano.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:37:59+00:00,IFBAIANO,candidato_path,https://www.ifbaiano.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifbaiano.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:01+00:00,IFBAIANO,candidato_path,https://ifbaiano.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifbaiano.edu.br/dados-abertos,False,
+2026-12-01T01:38:03+00:00,IFBAIANO,candidato_path,https://ifbaiano.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifbaiano.edu.br/dadosabertos,False,
+2026-12-01T01:38:05+00:00,IFBAIANO,candidato_path,https://ifbaiano.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifbaiano.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:07+00:00,IFBAIANO,candidato_path,https://ifbaiano.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifbaiano.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:30+00:00,UFCI-MG,candidato_host,https://dados.cefetmg.br,pagina_dados_abertos,200,https://www.dados.cefetmg.br/,True,
+2026-12-01T01:37:31+00:00,UFCI-MG,candidato_host,https://dadosabertos.cefetmg.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:31+00:00,UFCI-MG,candidato_host,https://dados-abertos.cefetmg.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:32+00:00,UFCI-MG,candidato_host,https://opendata.cefetmg.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:32+00:00,UFCI-MG,candidato_host,https://portaldedados.cefetmg.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:36+00:00,UFCI-MG,candidato_path,https://www.cefetmg.br/dados-abertos,pagina_dados_abertos,200,https://www.cefetmg.br/dados-abertos/,True,
+2026-12-01T01:37:41+00:00,UFCI-MG,candidato_path,https://www.cefetmg.br/dadosabertos,responde_sem_evidencia,404,https://www.cefetmg.br/dadosabertos,True,
+2026-12-01T01:37:45+00:00,UFCI-MG,candidato_path,https://www.cefetmg.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.cefetmg.br/dados-abertos/,True,
+2026-12-01T01:37:48+00:00,UFCI-MG,candidato_path,https://www.cefetmg.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.cefetmg.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:37:54+00:00,UFCI-MG,candidato_path,https://cefetmg.br/dados-abertos,pagina_dados_abertos,200,https://www.cefetmg.br/dados-abertos/,True,
+2026-12-01T01:37:59+00:00,UFCI-MG,candidato_path,https://cefetmg.br/dadosabertos,responde_sem_evidencia,404,https://www.cefetmg.br/dadosabertos,True,
+2026-12-01T01:38:05+00:00,UFCI-MG,candidato_path,https://cefetmg.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.cefetmg.br/dados-abertos/,True,
+2026-12-01T01:38:10+00:00,UFCI-MG,candidato_path,https://cefetmg.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.cefetmg.br/acessoainformacao/dadosabertos,True,
+2026-12-01T01:37:49+00:00,IFAP,url_informada,http://dados.ifap.edu.br,erro,,,False,timeout
+2026-12-01T01:37:49+00:00,IFAP,candidato_host,https://dadosabertos.ifap.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFAP,candidato_host,https://dados-abertos.ifap.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFAP,candidato_host,https://opendata.ifap.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:50+00:00,IFAP,candidato_host,https://portaldedados.ifap.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:53+00:00,IFAP,candidato_path,https://www.ifap.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifap.edu.br/dados-abertos/,False,
+2026-12-01T01:37:57+00:00,IFAP,candidato_path,https://www.ifap.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifap.edu.br/dadosabertos/,False,
+2026-12-01T01:38:00+00:00,IFAP,candidato_path,https://www.ifap.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ifap.edu.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:38:03+00:00,IFAP,candidato_path,https://www.ifap.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifap.edu.br/acessoainformacao/dadosabertos/,False,
+2026-12-01T01:38:07+00:00,IFAP,candidato_path,https://ifap.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifap.edu.br/dados-abertos/,False,
+2026-12-01T01:38:10+00:00,IFAP,candidato_path,https://ifap.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifap.edu.br/dadosabertos/,False,
+2026-12-01T01:38:12+00:00,IFAP,candidato_path,https://ifap.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ifap.edu.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:38:16+00:00,IFAP,candidato_path,https://ifap.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifap.edu.br/acessoainformacao/dadosabertos/,False,
+2026-12-01T01:38:17+00:00,IFMA,candidato_host,https://dados.ifma.edu.br,responde_sem_evidencia,403,https://dados.ifma.edu.br/,False,
+2026-12-01T01:38:17+00:00,IFMA,candidato_host,https://dadosabertos.ifma.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:17+00:00,IFMA,candidato_host,https://dados-abertos.ifma.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:18+00:00,IFMA,candidato_host,https://opendata.ifma.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:18+00:00,IFMA,candidato_host,https://portaldedados.ifma.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:19+00:00,IFMA,candidato_path,https://www.ifma.edu.br/dados-abertos,responde_sem_evidencia,403,https://www.ifma.edu.br/dados-abertos,False,
+2026-12-01T01:38:19+00:00,IFMA,candidato_path,https://www.ifma.edu.br/dadosabertos,responde_sem_evidencia,403,https://www.ifma.edu.br/dadosabertos,False,
+2026-12-01T01:38:20+00:00,IFMA,candidato_path,https://www.ifma.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://www.ifma.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:21+00:00,IFMA,candidato_path,https://www.ifma.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://www.ifma.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:21+00:00,IFMA,candidato_path,https://ifma.edu.br/dados-abertos,responde_sem_evidencia,403,https://ifma.edu.br/dados-abertos,False,
+2026-12-01T01:38:22+00:00,IFMA,candidato_path,https://ifma.edu.br/dadosabertos,responde_sem_evidencia,403,https://ifma.edu.br/dadosabertos,False,
+2026-12-01T01:38:22+00:00,IFMA,candidato_path,https://ifma.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://ifma.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:23+00:00,IFMA,candidato_path,https://ifma.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://ifma.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:23+00:00,IFMG,url_informada,https://dadosabertos.ifmg.edu.br,ckan,200,https://dadosabertos.ifmg.edu.br,False,
+2026-12-01T01:37:37+00:00,IFAL,url_informada,https://dadosabertos.ifal.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:37:37+00:00,IFAL,candidato_host,https://dados.ifal.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:38+00:00,IFAL,candidato_host,https://dados-abertos.ifal.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:38+00:00,IFAL,candidato_host,https://opendata.ifal.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:39+00:00,IFAL,candidato_host,https://portaldedados.ifal.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:51+00:00,IFAL,candidato_path,https://www.ifal.edu.br/dados-abertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/dados-abertos,False,
+2026-12-01T01:37:57+00:00,IFAL,candidato_path,https://www.ifal.edu.br/dadosabertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/dadosabertos,False,
+2026-12-01T01:38:05+00:00,IFAL,candidato_path,https://www.ifal.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www2.ifal.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:10+00:00,IFAL,candidato_path,https://www.ifal.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:14+00:00,IFAL,candidato_path,https://ifal.edu.br/dados-abertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/dados-abertos,False,
+2026-12-01T01:38:18+00:00,IFAL,candidato_path,https://ifal.edu.br/dadosabertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/dadosabertos,False,
+2026-12-01T01:38:22+00:00,IFAL,candidato_path,https://ifal.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www2.ifal.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:26+00:00,IFAL,candidato_path,https://ifal.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www2.ifal.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:06+00:00,IFES,url_informada,https://www.ifes.edu.br,pagina_dados_abertos,200,https://www.ifes.edu.br/,False,
+2026-12-01T01:38:07+00:00,IFES,candidato_host,https://dados.ifes.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:07+00:00,IFES,candidato_host,https://dadosabertos.ifes.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:08+00:00,IFES,candidato_host,https://dados-abertos.ifes.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:08+00:00,IFES,candidato_host,https://opendata.ifes.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:09+00:00,IFES,candidato_host,https://portaldedados.ifes.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:11+00:00,IFES,candidato_path,https://www.ifes.edu.br/dados-abertos,pagina_dados_abertos,200,https://www.ifes.edu.br/dados-abertos,False,
+2026-12-01T01:38:14+00:00,IFES,candidato_path,https://www.ifes.edu.br/dadosabertos,pagina_dados_abertos,200,https://www.ifes.edu.br/dadosabertos,False,
+2026-12-01T01:38:16+00:00,IFES,candidato_path,https://www.ifes.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ifes.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:18+00:00,IFES,candidato_path,https://www.ifes.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://www.ifes.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:21+00:00,IFES,candidato_path,https://ifes.edu.br/dados-abertos,pagina_dados_abertos,200,https://ifes.edu.br/dados-abertos,False,
+2026-12-01T01:38:24+00:00,IFES,candidato_path,https://ifes.edu.br/dadosabertos,pagina_dados_abertos,200,https://ifes.edu.br/dadosabertos,False,
+2026-12-01T01:38:27+00:00,IFES,candidato_path,https://ifes.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ifes.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:29+00:00,IFES,candidato_path,https://ifes.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://ifes.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:57+00:00,IFB,candidato_host,https://dados.ifb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:58+00:00,IFB,candidato_host,https://dadosabertos.ifb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:59+00:00,IFB,candidato_host,https://dados-abertos.ifb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:59+00:00,IFB,candidato_host,https://opendata.ifb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:37:59+00:00,IFB,candidato_host,https://portaldedados.ifb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:01+00:00,IFB,candidato_path,https://www.ifb.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifb.edu.br/dados-abertos,False,
+2026-12-01T01:38:05+00:00,IFB,candidato_path,https://www.ifb.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifb.edu.br/dadosabertos,False,
+2026-12-01T01:38:07+00:00,IFB,candidato_path,https://www.ifb.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:10+00:00,IFB,candidato_path,https://www.ifb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:13+00:00,IFB,candidato_path,https://ifb.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifb.edu.br/dados-abertos,False,
+2026-12-01T01:38:18+00:00,IFB,candidato_path,https://ifb.edu.br/dadosabertos,responde_sem_evidencia,200,https://validate.perfdrive.com/?ssa=2e7384d6-52e6-4c2d-b2b8-70b24c8c70af&ssb=96319247023&ssc=https%3A%2F%2Fwww.ifb.edu.br%2Fdadosabertos&ssi=5e2d2f47-dmcu-481a-a02a-6885f8850fd2&ssk=botmanager_support@radware.com&ssm=48364321366985827108683696668645&ssn=622d884517c9f95238a55a55857215207a5131a5b5f9-178a-49e6-9f7f84&sso=bbdb8606-2c84f96df44732dcaba05a938296a22f381656733ee79b0b&ssp=75633628151796016946179601421188234&ssq=13195808909750722175289097154828842525175&ssr=MTYwLjc5LjEwNi4xMzU=&sst=LambdaGeo-dados-abertos-audit/0.1&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDAzMWE1YjVmOS0xNzhhLTQ5ZTYtOTYwNi0yYzg0Zjk2ZGY0NDcxLTE3OTYwODkwOTc2NDMwLTAwMzk2NTMxY2VlNzc3ZTk2YTUxMCIsInV6bXgiOiI3ZmMwMDA2MDFhNDc0OS0wMjc5LTQxZmEtODU5Mi1mYzA4MmVlNTVhNWExLTE3OTYwODkwOTc2NDMwLTAxMGUxY2I1NGU1YWUxMTA4M2IxMCIsInJkIjoiaWZiLmVkdS5iciJ9,False,
+2026-12-01T01:38:24+00:00,IFB,candidato_path,https://ifb.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:30+00:00,IFB,candidato_path,https://ifb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:15+00:00,IFGOIANO,url_informada,https://dados.ifgoiano.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:38:15+00:00,IFGOIANO,candidato_host,https://dadosabertos.ifgoiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:15+00:00,IFGOIANO,candidato_host,https://dados-abertos.ifgoiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:16+00:00,IFGOIANO,candidato_host,https://opendata.ifgoiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:16+00:00,IFGOIANO,candidato_host,https://portaldedados.ifgoiano.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:18+00:00,IFGOIANO,candidato_path,https://www.ifgoiano.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifgoiano.edu.br/dados-abertos,False,
+2026-12-01T01:38:20+00:00,IFGOIANO,candidato_path,https://www.ifgoiano.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifgoiano.edu.br/dadosabertos,False,
+2026-12-01T01:38:23+00:00,IFGOIANO,candidato_path,https://www.ifgoiano.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifgoiano.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:24+00:00,IFGOIANO,candidato_path,https://www.ifgoiano.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifgoiano.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:26+00:00,IFGOIANO,candidato_path,https://ifgoiano.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifgoiano.edu.br/dados-abertos,False,
+2026-12-01T01:38:28+00:00,IFGOIANO,candidato_path,https://ifgoiano.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifgoiano.edu.br/dadosabertos,False,
+2026-12-01T01:38:30+00:00,IFGOIANO,candidato_path,https://ifgoiano.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifgoiano.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:31+00:00,IFGOIANO,candidato_path,https://ifgoiano.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifgoiano.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:07+00:00,IFG,candidato_host,https://dados.ifg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:08+00:00,IFG,candidato_host,https://dadosabertos.ifg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:09+00:00,IFG,candidato_host,https://dados-abertos.ifg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:10+00:00,IFG,candidato_host,https://opendata.ifg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:10+00:00,IFG,candidato_host,https://portaldedados.ifg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:15+00:00,IFG,candidato_path,https://www.ifg.edu.br/dados-abertos,pagina_dados_abertos,200,https://www.ifg.edu.br/dados-abertos,False,
+2026-12-01T01:38:17+00:00,IFG,candidato_path,https://www.ifg.edu.br/dadosabertos,responde_sem_evidencia,200,https://validate.perfdrive.com/?ssa=fd752fda-81b0-41aa-a6fb-585e2cccc490&ssb=96319247023&ssc=https%3A%2F%2Fwww.ifg.edu.br%2Fdadosabertos&ssi=7f729790-dj4a-4d0b-a860-a0f8e5a63c7f&ssk=botmanager_support@radware.com&ssm=48364321366985827108683696668645&ssn=622d88453d7fc3a3bf9f5769e34215207a51b480465b-784b-4cc9-8f7f84&sso=bbdb8da9-18fcecac1bb732dcaba0899db8f35be76dff29523ee79b0b&ssp=75633628151796016946179601421188234&ssq=13195808909750722175289097154828842525175&ssr=MTYwLjc5LjEwNi4xMjg=&sst=LambdaGeo-dados-abertos-audit/0.1&ssu=&ssv=&ssw=&ssx=eyJ1em14IjoiN2ZjMDAwZThhMjVhZGMtODkwOS00ZjA5LWE4MzktMzVjNDlmYWQzNzZhMS0xNzk2MDg5MDk3MTQ0MC0wMTA5MTQ3ZjkyM2I0MjNhNDcyMTAiLCJyZCI6ImlmZy5lZHUuYnIiLCJfX3V6bWYiOiI3ZjkwMDBiNDgwNDY1Yi03ODRiLTRjYzktOGRhOS0xOGZjZWNhYzFiYjcxLTE3OTYwODkwOTcxNDUwLTAwNDA4ZDU4ZGU1MzE4ZWQ5NDcxMCJ9,False,
+2026-12-01T01:38:21+00:00,IFG,candidato_path,https://www.ifg.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://validate.perfdrive.com/?ssa=d82ca2f6-e0ae-4068-9f52-470254d81c74&ssb=85340247679&ssc=https%3A%2F%2Fwww.ifg.edu.br%2Facesso-a-informacao%2Fdados-abertos&ssi=b6087fa2-dj4a-40b3-a9fe-d45db9e0170c&ssk=botmanager_support@radware.com&ssm=23653944379980373103310850499290&ssn=727e64a89c175b2361d47ae7eda512f60331c1cc50e8-b06d-4797-b9eb3d&sso=d256731e-d85aa21c44899c2cfb1dbf90ef7752604a218fde35baf203&ssp=73658889161796088724179602256143786&ssq=87216018910061203660189100298255158786278&ssr=MTYwLjc5LjEwNi4xMjg=&sst=LambdaGeo-dados-abertos-audit/0.1&ssu=&ssv=&ssw=&ssx=eyJyZCI6ImlmZy5lZHUuYnIiLCJ1em14IjoiN2ZjMDAwNzczZjZmZmItOGFjMi00OWE2LWJkOGEtMTAzYTYyOTNhODNhMS0xNzk2MDg5MTAwODg4MC0wMTBjNjI1NDkzMDIwNTMxZGZlMTAiLCJfX3V6bWYiOiI3ZjkwMDBjMWNjNTBlOC1iMDZkLTQ3OTctYjMxZS1kODVhYTIxYzQ0ODkxLTE3OTYwODkxMDA4ODgwLTAwNGRkZWM5NDVlMjYzMGVhMGMxMCJ9,False,
+2026-12-01T01:38:23+00:00,IFG,candidato_path,https://www.ifg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifg.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:27+00:00,IFG,candidato_path,https://ifg.edu.br/dados-abertos,responde_sem_evidencia,200,https://validate.perfdrive.com/?ssa=8eef190a-66a0-4fa6-a31f-18d2779b66e6&ssb=11404276103&ssc=https%3A%2F%2Fifg.edu.br%2Fdados-abertos&ssi=a49c3233-dj4a-4ed0-ac77-3f2e744c6c28&ssk=botmanager_support@radware.com&ssm=76561203548814527103186995334096&ssn=401527b8707b7fa9a7792437d14401b44d2263dc06e9-7a98-4569-bee7ea&sso=aeb9741e-3d26ae966089578255c8a1a8997e3c2d5e1e8e1cdb08f3a0&ssp=10804661081796002202179609726581764&ssq=20535658910764458982089107893902299408481&ssr=MTYwLjc5LjEwNi4yMjQ=&sst=LambdaGeo-dados-abertos-audit/0.1&ssu=&ssv=&ssw=&ssx=eyJ1em14IjoiN2ZjMDAwZjk4NTg2YTktMmFhNS00ZWIzLTlhMjMtZDczYjczODIxNWM3MS0xNzk2MDg5MTA3MDg5MC0wMTA0ZDE5NDJiNjQ2ODkxZGQxMTAiLCJyZCI6ImlmZy5lZHUuYnIiLCJfX3V6bWYiOiI3ZjkwMDA2M2RjMDZlOS03YTk4LTQ1NjktYjQxZS0zZDI2YWU5NjYwODkxLTE3OTYwODkxMDcwODkwLTAwNGYzNDlhZmNkMWJhZGExMzQxMCJ9,False,
+2026-12-01T01:38:29+00:00,IFG,candidato_path,https://ifg.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifg.edu.br/dadosabertos,False,
+2026-12-01T01:38:33+00:00,IFG,candidato_path,https://ifg.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ifg.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:35+00:00,IFG,candidato_path,https://ifg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifg.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:36+00:00,IFMS,url_informada,http://dados.ifms.edu.br,ckan,200,http://dados.ifms.edu.br,False,
+2026-12-01T01:38:31+00:00,IFTM,candidato_host,https://dados.iftm.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:32+00:00,IFTM,candidato_host,https://dadosabertos.iftm.edu.br,ckan,200,https://dadosabertos.iftm.edu.br,False,
+2026-12-01T01:38:39+00:00,IFPA,url_informada,https://pda.ifpa.edu.br,ckan,200,https://pda.ifpa.edu.br,False,
+2026-12-01T01:37:55+00:00,IFCE,url_informada,https://ifce.edu.br,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:06+00:00,IFCE,candidato_host,https://dados.ifce.edu.br,erro,,,False,timeout
+2026-12-01T01:38:06+00:00,IFCE,candidato_host,https://dadosabertos.ifce.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:07+00:00,IFCE,candidato_host,https://dados-abertos.ifce.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:07+00:00,IFCE,candidato_host,https://opendata.ifce.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:07+00:00,IFCE,candidato_host,https://portaldedados.ifce.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:12+00:00,IFCE,candidato_path,https://www.ifce.edu.br/dados-abertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:17+00:00,IFCE,candidato_path,https://www.ifce.edu.br/dadosabertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:22+00:00,IFCE,candidato_path,https://www.ifce.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:27+00:00,IFCE,candidato_path,https://www.ifce.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:32+00:00,IFCE,candidato_path,https://ifce.edu.br/dados-abertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:36+00:00,IFCE,candidato_path,https://ifce.edu.br/dadosabertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:41+00:00,IFCE,candidato_path,https://ifce.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:45+00:00,IFCE,candidato_path,https://ifce.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://portal.ifce.edu.br/,False,
+2026-12-01T01:38:36+00:00,IFSUDESTEMG,url_informada,https://dados.ifsudestemg.edu.br,erro,,,False,timeout
+2026-12-01T01:38:37+00:00,IFSUDESTEMG,candidato_host,https://dadosabertos.ifsudestemg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:37+00:00,IFSUDESTEMG,candidato_host,https://dados-abertos.ifsudestemg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:38+00:00,IFSUDESTEMG,candidato_host,https://opendata.ifsudestemg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:38+00:00,IFSUDESTEMG,candidato_host,https://portaldedados.ifsudestemg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:48+00:00,IFSUDESTEMG,candidato_path,https://www.ifsudestemg.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:39:00+00:00,IFSUDESTEMG,candidato_path,https://ifsudestemg.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:38:41+00:00,IFPB,url_informada,https://dados.ifpb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:41+00:00,IFPB,candidato_host,https://dadosabertos.ifpb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:42+00:00,IFPB,candidato_host,https://dados-abertos.ifpb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:42+00:00,IFPB,candidato_host,https://opendata.ifpb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:43+00:00,IFPB,candidato_host,https://portaldedados.ifpb.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:45+00:00,IFPB,candidato_path,https://www.ifpb.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/dados-abertos,False,
+2026-12-01T01:38:48+00:00,IFPB,candidato_path,https://www.ifpb.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/dadosabertos,False,
+2026-12-01T01:38:52+00:00,IFPB,candidato_path,https://www.ifpb.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ifpb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:54+00:00,IFPB,candidato_path,https://www.ifpb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:58+00:00,IFPB,candidato_path,https://ifpb.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/dados-abertos,False,
+2026-12-01T01:39:03+00:00,IFPB,candidato_path,https://ifpb.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/dadosabertos,False,
+2026-12-01T01:39:07+00:00,IFPB,candidato_path,https://ifpb.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ifpb.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:10+00:00,IFPB,candidato_path,https://ifpb.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifpb.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:48+00:00,IFPE,url_informada,https://dados.ifpe.edu.br,erro,,,False,erro_conexao: TooManyRedirects
+2026-12-01T01:38:48+00:00,IFPE,candidato_host,https://dadosabertos.ifpe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:48+00:00,IFPE,candidato_host,https://dados-abertos.ifpe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:49+00:00,IFPE,candidato_host,https://opendata.ifpe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:49+00:00,IFPE,candidato_host,https://portaldedados.ifpe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:53+00:00,IFPE,candidato_path,https://www.ifpe.edu.br/dados-abertos,pagina_dados_abertos,200,https://portal.ifpe.edu.br,False,
+2026-12-01T01:38:56+00:00,IFPE,candidato_path,https://www.ifpe.edu.br/dadosabertos,pagina_dados_abertos,200,https://portal.ifpe.edu.br,False,
+2026-12-01T01:38:59+00:00,IFPE,candidato_path,https://www.ifpe.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://portal.ifpe.edu.br,False,
+2026-12-01T01:39:02+00:00,IFPE,candidato_path,https://www.ifpe.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://portal.ifpe.edu.br,False,
+2026-12-01T01:39:05+00:00,IFPE,candidato_path,https://ifpe.edu.br/dados-abertos,responde_sem_evidencia,404,http://portal.ifpe.edu.br/dados-abertos,False,
+2026-12-01T01:39:07+00:00,IFPE,candidato_path,https://ifpe.edu.br/dadosabertos,responde_sem_evidencia,404,http://portal.ifpe.edu.br/dadosabertos,False,
+2026-12-01T01:39:10+00:00,IFPE,candidato_path,https://ifpe.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://portal.ifpe.edu.br/acesso-a-informacao/dados-abertos/,False,
+2026-12-01T01:39:12+00:00,IFPE,candidato_path,https://ifpe.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,http://portal.ifpe.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:25+00:00,IFNMG,candidato_host,https://dados.ifnmg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:25+00:00,IFNMG,candidato_host,https://dadosabertos.ifnmg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:26+00:00,IFNMG,candidato_host,https://dados-abertos.ifnmg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:26+00:00,IFNMG,candidato_host,https://opendata.ifnmg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:27+00:00,IFNMG,candidato_host,https://portaldedados.ifnmg.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:28+00:00,IFNMG,candidato_path,https://www.ifnmg.edu.br/dados-abertos,responde_sem_evidencia,405,https://www.ifnmg.edu.br/dados-abertos,False,
+2026-12-01T01:38:39+00:00,IFNMG,candidato_path,https://www.ifnmg.edu.br/dadosabertos,responde_sem_evidencia,405,https://www.ifnmg.edu.br/dadosabertos,False,
+2026-12-01T01:38:45+00:00,IFNMG,candidato_path,https://www.ifnmg.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,405,https://www.ifnmg.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:52+00:00,IFNMG,candidato_path,https://www.ifnmg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,405,https://www.ifnmg.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:53+00:00,IFNMG,candidato_path,https://ifnmg.edu.br/dados-abertos,responde_sem_evidencia,405,https://ifnmg.edu.br/dados-abertos,False,
+2026-12-01T01:39:00+00:00,IFNMG,candidato_path,https://ifnmg.edu.br/dadosabertos,responde_sem_evidencia,405,https://ifnmg.edu.br/dadosabertos,False,
+2026-12-01T01:39:06+00:00,IFNMG,candidato_path,https://ifnmg.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,405,https://ifnmg.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:13+00:00,IFNMG,candidato_path,https://ifnmg.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,405,https://ifnmg.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:14+00:00,IFF,candidato_host,https://dados.iff.edu.br,ckan,200,https://dados.iff.edu.br,False,
+2026-12-01T01:39:16+00:00,IFRN,url_informada,https://dados.ifrn.edu.br,ckan,200,https://dados.ifrn.edu.br,False,
+2026-12-01T01:38:56+00:00,IFSERTAOPE,candidato_host,https://dados.ifsertao-pe.edu.br,erro,,,False,timeout
+2026-12-01T01:38:56+00:00,IFSERTAOPE,candidato_host,https://dadosabertos.ifsertao-pe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:57+00:00,IFSERTAOPE,candidato_host,https://dados-abertos.ifsertao-pe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:57+00:00,IFSERTAOPE,candidato_host,https://opendata.ifsertao-pe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:38:58+00:00,IFSERTAOPE,candidato_host,https://portaldedados.ifsertao-pe.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:10+00:00,IFSERTAOPE,candidato_path,https://www.ifsertao-pe.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:39:20+00:00,IFSERTAOPE,candidato_path,https://ifsertao-pe.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:39:19+00:00,IFRS,candidato_host,https://dados.ifrs.edu.br,ckan,200,https://dados.ifrs.edu.br,False,
+2026-12-01T01:38:31+00:00,IFSULDEMINAS,url_informada,https://dados.ifsuldeminas.edu.br,responde_sem_evidencia,502,https://dados.ifsuldeminas.edu.br/,False,
+2026-12-01T01:38:36+00:00,IFSULDEMINAS,candidato_host,https://dadosabertos.ifsuldeminas.edu.br,responde_sem_evidencia,200,https://dadosabertos.ifsuldeminas.edu.br/,True,
+2026-12-01T01:38:40+00:00,IFSULDEMINAS,candidato_host,https://dados-abertos.ifsuldeminas.edu.br,responde_sem_evidencia,200,https://dados-abertos.ifsuldeminas.edu.br/,True,
+2026-12-01T01:38:48+00:00,IFSULDEMINAS,candidato_host,https://opendata.ifsuldeminas.edu.br,responde_sem_evidencia,200,https://opendata.ifsuldeminas.edu.br/,True,
+2026-12-01T01:38:52+00:00,IFSULDEMINAS,candidato_host,https://portaldedados.ifsuldeminas.edu.br,responde_sem_evidencia,200,https://portaldedados.ifsuldeminas.edu.br/,True,
+2026-12-01T01:38:58+00:00,IFSULDEMINAS,candidato_path,https://www.ifsuldeminas.edu.br/dados-abertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/dados-abertos,False,
+2026-12-01T01:39:02+00:00,IFSULDEMINAS,candidato_path,https://www.ifsuldeminas.edu.br/dadosabertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/dadosabertos,False,
+2026-12-01T01:39:06+00:00,IFSULDEMINAS,candidato_path,https://www.ifsuldeminas.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:09+00:00,IFSULDEMINAS,candidato_path,https://www.ifsuldeminas.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:13+00:00,IFSULDEMINAS,candidato_path,https://ifsuldeminas.edu.br/dados-abertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/dados-abertos,False,
+2026-12-01T01:39:17+00:00,IFSULDEMINAS,candidato_path,https://ifsuldeminas.edu.br/dadosabertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/dadosabertos,False,
+2026-12-01T01:39:21+00:00,IFSULDEMINAS,candidato_path,https://ifsuldeminas.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://portal.ifsuldeminas.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:23+00:00,IFSULDEMINAS,candidato_path,https://ifsuldeminas.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,200,https://validate.perfdrive.com/?ssa=75901f3f-fc05-4b6d-9ae4-eba27f37938e&ssb=88810247053&ssc=https%3A%2F%2Fportal.ifsuldeminas.edu.br%2Facessoainformacao%2Fdadosabertos&ssi=9322d85a-dk82-4242-8f57-1f25ba856b16&ssk=botmanager_support@radware.com&ssm=00098522648189303103567396936225&ssn=82115debb4d66011fec3a6eb12ec497c03bb438c84f0-0b14-42c5-aa9f51&sso=0f3acf8d-50d9fdb6b587b0bc6fe13f57f62ba3d4787d167db210c66b&ssp=52237878041796088261179603784662341&ssq=27057978916369286972289163222624654258808&ssr=MTYwLjc5LjEwNi4xMzc=&sst=LambdaGeo-dados-abertos-audit/0.1&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDA0MzhjODRmMC0wYjE0LTQyYzUtYWY4ZC01MGQ5ZmRiNmI1ODcxLTE3OTYwODkxNjM2NjMwLTAwNDU3MDg5MzJmM2NlMGYzMmExMCIsInV6bXgiOiI3ZmMwMDAwMDFhMDdiOS1jMWQwLTRmYmYtYjkxMy1jY2U2OTliMThjODExLTE3OTYwODkxNjM2NjMwLTAxMGVkZDBhNDk1YzRmZGFkZmUxMCIsInJkIjoiaWZzdWxkZW1pbmFzLmVkdS5iciJ9,False,
+2026-12-01T01:39:10+00:00,IFPI,url_informada,https://dados.ifpi.edu.br,erro,,,False,timeout
+2026-12-01T01:39:11+00:00,IFPI,candidato_host,https://dadosabertos.ifpi.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:11+00:00,IFPI,candidato_host,https://dados-abertos.ifpi.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:12+00:00,IFPI,candidato_host,https://opendata.ifpi.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:12+00:00,IFPI,candidato_host,https://portaldedados.ifpi.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:14+00:00,IFPI,candidato_path,https://www.ifpi.edu.br/dados-abertos,responde_sem_evidencia,403,https://www.ifpi.edu.br/dados-abertos,False,
+2026-12-01T01:39:15+00:00,IFPI,candidato_path,https://www.ifpi.edu.br/dadosabertos,responde_sem_evidencia,403,https://www.ifpi.edu.br/dadosabertos,False,
+2026-12-01T01:39:17+00:00,IFPI,candidato_path,https://www.ifpi.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://www.ifpi.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:19+00:00,IFPI,candidato_path,https://www.ifpi.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://www.ifpi.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:20+00:00,IFPI,candidato_path,https://ifpi.edu.br/dados-abertos,responde_sem_evidencia,403,https://ifpi.edu.br/dados-abertos,False,
+2026-12-01T01:39:22+00:00,IFPI,candidato_path,https://ifpi.edu.br/dadosabertos,responde_sem_evidencia,403,https://ifpi.edu.br/dadosabertos,False,
+2026-12-01T01:39:24+00:00,IFPI,candidato_path,https://ifpi.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,403,https://ifpi.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:25+00:00,IFPI,candidato_path,https://ifpi.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,403,https://ifpi.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:37:02+00:00,UFPR,candidato_host,https://dados.ufpr.br,pagina_dados_abertos,200,https://ufpr.br/transparencia/,False,
+2026-12-01T01:37:07+00:00,UFPR,candidato_host,https://dadosabertos.ufpr.br,pagina_dados_abertos,200,https://ufpr.br/transparencia/,False,
+2026-12-01T01:37:09+00:00,UFPR,candidato_host,https://dados-abertos.ufpr.br,responde_sem_evidencia,404,https://dados-abertos.ufpr.br/,False,
+2026-12-01T01:37:10+00:00,UFPR,candidato_host,https://opendata.ufpr.br,responde_sem_evidencia,404,https://opendata.ufpr.br/,False,
+2026-12-01T01:37:12+00:00,UFPR,candidato_host,https://portaldedados.ufpr.br,responde_sem_evidencia,404,https://portaldedados.ufpr.br/,False,
+2026-12-01T01:37:30+00:00,UFPR,candidato_path,https://www.ufpr.br/dados-abertos,responde_sem_evidencia,404,https://ufpr.br/dados-abertos,False,
+2026-12-01T01:37:46+00:00,UFPR,candidato_path,https://www.ufpr.br/dadosabertos,responde_sem_evidencia,404,https://ufpr.br/dadosabertos,False,
+2026-12-01T01:38:04+00:00,UFPR,candidato_path,https://www.ufpr.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufpr.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:38:21+00:00,UFPR,candidato_path,https://www.ufpr.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufpr.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:38:36+00:00,UFPR,candidato_path,https://ufpr.br/dados-abertos,responde_sem_evidencia,404,https://ufpr.br/dados-abertos,False,
+2026-12-01T01:38:51+00:00,UFPR,candidato_path,https://ufpr.br/dadosabertos,responde_sem_evidencia,404,https://ufpr.br/dadosabertos,False,
+2026-12-01T01:39:10+00:00,UFPR,candidato_path,https://ufpr.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ufpr.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:26+00:00,UFPR,candidato_path,https://ufpr.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ufpr.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:12+00:00,IFPR,url_informada,https://dadosabertos.ifpr.edu.br,responde_sem_evidencia,405,https://dadosabertos.ifpr.edu.br/,False,
+2026-12-01T01:39:13+00:00,IFPR,candidato_host,https://dados.ifpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:13+00:00,IFPR,candidato_host,https://dados-abertos.ifpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:14+00:00,IFPR,candidato_host,https://opendata.ifpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:14+00:00,IFPR,candidato_host,https://portaldedados.ifpr.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:16+00:00,IFPR,candidato_path,https://www.ifpr.edu.br/dados-abertos,responde_sem_evidencia,202,https://www.ifpr.edu.br/dados-abertos,False,
+2026-12-01T01:39:18+00:00,IFPR,candidato_path,https://www.ifpr.edu.br/dadosabertos,responde_sem_evidencia,202,https://www.ifpr.edu.br/dadosabertos,False,
+2026-12-01T01:39:19+00:00,IFPR,candidato_path,https://www.ifpr.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,202,https://www.ifpr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:21+00:00,IFPR,candidato_path,https://www.ifpr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,202,https://www.ifpr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:22+00:00,IFPR,candidato_path,https://ifpr.edu.br/dados-abertos,responde_sem_evidencia,202,https://ifpr.edu.br/dados-abertos,False,
+2026-12-01T01:39:24+00:00,IFPR,candidato_path,https://ifpr.edu.br/dadosabertos,responde_sem_evidencia,202,https://ifpr.edu.br/dadosabertos,False,
+2026-12-01T01:39:25+00:00,IFPR,candidato_path,https://ifpr.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,202,https://ifpr.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:27+00:00,IFPR,candidato_path,https://ifpr.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,202,https://ifpr.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:26+00:00,IFRR,url_informada,https://dados.ifrr.edu.br,ckan,200,https://dados.ifrr.edu.br,False,
+2026-12-01T01:39:27+00:00,IFSC,candidato_host,https://dados.ifsc.edu.br,ckan,200,https://dados.ifsc.edu.br,False,
+2026-12-01T01:39:22+00:00,IFRJ,url_informada,https://portal.ifrj.edu.br,erro,,,False,timeout
+2026-12-01T01:39:22+00:00,IFRJ,candidato_host,https://dados.ifrj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:23+00:00,IFRJ,candidato_host,https://dadosabertos.ifrj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:23+00:00,IFRJ,candidato_host,https://dados-abertos.ifrj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:24+00:00,IFRJ,candidato_host,https://opendata.ifrj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:24+00:00,IFRJ,candidato_host,https://portaldedados.ifrj.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:34+00:00,IFRJ,candidato_path,https://www.ifrj.edu.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:39:38+00:00,IFRJ,candidato_path,https://ifrj.edu.br/dados-abertos,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:38:41+00:00,IFMT,url_informada,https://dados.ifmt.edu.br,erro,,,False,timeout
+2026-12-01T01:38:45+00:00,IFMT,candidato_host,https://dadosabertos.ifmt.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:38:49+00:00,IFMT,candidato_host,https://dados-abertos.ifmt.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:38:53+00:00,IFMT,candidato_host,https://opendata.ifmt.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:38:56+00:00,IFMT,candidato_host,https://portaldedados.ifmt.edu.br,erro,,,False,erro_conexao: ConnectionError
+2026-12-01T01:39:03+00:00,IFMT,candidato_path,https://www.ifmt.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifmt.edu.br/dados-abertos,False,
+2026-12-01T01:39:09+00:00,IFMT,candidato_path,https://www.ifmt.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifmt.edu.br/dadosabertos,False,
+2026-12-01T01:39:15+00:00,IFMT,candidato_path,https://www.ifmt.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifmt.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:22+00:00,IFMT,candidato_path,https://www.ifmt.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifmt.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:26+00:00,IFMT,candidato_path,https://ifmt.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifmt.edu.br/dados-abertos,False,
+2026-12-01T01:39:31+00:00,IFMT,candidato_path,https://ifmt.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifmt.edu.br/dadosabertos,False,
+2026-12-01T01:39:35+00:00,IFMT,candidato_path,https://ifmt.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifmt.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:39+00:00,IFMT,candidato_path,https://ifmt.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifmt.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:30+00:00,IFSP,url_informada,https://drive.ifsp.edu.br,responde_sem_evidencia,200,https://drive.ifsp.edu.br/login,False,
+2026-12-01T01:39:31+00:00,IFSP,candidato_host,https://dados.ifsp.edu.br,responde_sem_evidencia,202,https://dados.ifsp.edu.br/,False,
+2026-12-01T01:39:32+00:00,IFSP,candidato_host,https://dadosabertos.ifsp.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:32+00:00,IFSP,candidato_host,https://dados-abertos.ifsp.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:32+00:00,IFSP,candidato_host,https://opendata.ifsp.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:33+00:00,IFSP,candidato_host,https://portaldedados.ifsp.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:34+00:00,IFSP,candidato_path,https://www.ifsp.edu.br/dados-abertos,responde_sem_evidencia,202,https://www.ifsp.edu.br/dados-abertos,False,
+2026-12-01T01:39:35+00:00,IFSP,candidato_path,https://www.ifsp.edu.br/dadosabertos,responde_sem_evidencia,202,https://www.ifsp.edu.br/dadosabertos,False,
+2026-12-01T01:39:35+00:00,IFSP,candidato_path,https://www.ifsp.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,202,https://www.ifsp.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:36+00:00,IFSP,candidato_path,https://www.ifsp.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,202,https://www.ifsp.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:37+00:00,IFSP,candidato_path,https://ifsp.edu.br/dados-abertos,responde_sem_evidencia,202,https://ifsp.edu.br/dados-abertos,False,
+2026-12-01T01:39:38+00:00,IFSP,candidato_path,https://ifsp.edu.br/dadosabertos,responde_sem_evidencia,202,https://ifsp.edu.br/dadosabertos,False,
+2026-12-01T01:39:38+00:00,IFSP,candidato_path,https://ifsp.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,202,https://ifsp.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:39+00:00,IFSP,candidato_path,https://ifsp.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,202,https://ifsp.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:37+00:00,IFC,candidato_host,https://dados.ifc.edu.br,erro,,,False,timeout
+2026-12-01T01:39:38+00:00,IFC,candidato_host,https://dadosabertos.ifc.edu.br,ckan,200,https://dadosabertos.ifc.edu.br,False,
+2026-12-01T01:39:39+00:00,IFTO,candidato_host,https://dados.ifto.edu.br,ckan,200,https://dados.ifto.edu.br,False,
+2026-12-01T01:39:31+00:00,IFFAR,candidato_host,https://dados.iffarroupilha.edu.br,erro,,,False,timeout
+2026-12-01T01:39:31+00:00,IFFAR,candidato_host,https://dadosabertos.iffarroupilha.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:32+00:00,IFFAR,candidato_host,https://dados-abertos.iffarroupilha.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:32+00:00,IFFAR,candidato_host,https://opendata.iffarroupilha.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:33+00:00,IFFAR,candidato_host,https://portaldedados.iffarroupilha.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:35+00:00,IFFAR,candidato_path,https://www.iffarroupilha.edu.br/dados-abertos,responde_sem_evidencia,200,https://www.iffarroupilha.edu.br/dados-abertos,False,
+2026-12-01T01:39:37+00:00,IFFAR,candidato_path,https://www.iffarroupilha.edu.br/dadosabertos,responde_sem_evidencia,200,https://www.iffarroupilha.edu.br/dadosabertos,False,
+2026-12-01T01:39:38+00:00,IFFAR,candidato_path,https://www.iffarroupilha.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://www.iffarroupilha.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:40+00:00,IFFAR,candidato_path,https://www.iffarroupilha.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://www.iffarroupilha.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:42+00:00,IFFAR,candidato_path,https://iffarroupilha.edu.br/dados-abertos,responde_sem_evidencia,200,https://iffarroupilha.edu.br/dados-abertos,False,
+2026-12-01T01:39:44+00:00,IFFAR,candidato_path,https://iffarroupilha.edu.br/dadosabertos,responde_sem_evidencia,200,https://iffarroupilha.edu.br/dadosabertos,False,
+2026-12-01T01:39:46+00:00,IFFAR,candidato_path,https://iffarroupilha.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,200,https://iffarroupilha.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:48+00:00,IFFAR,candidato_path,https://iffarroupilha.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://iffarroupilha.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:28+00:00,IFRO,url_informada,https://dados.ifro.edu.br,responde_sem_evidencia,502,https://dados.ifro.edu.br/,True,
+2026-12-01T01:39:29+00:00,IFRO,candidato_host,https://dadosabertos.ifro.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:29+00:00,IFRO,candidato_host,https://dados-abertos.ifro.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:30+00:00,IFRO,candidato_host,https://opendata.ifro.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:30+00:00,IFRO,candidato_host,https://portaldedados.ifro.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:33+00:00,IFRO,candidato_path,https://www.ifro.edu.br/dados-abertos,responde_sem_evidencia,404,https://www.ifro.edu.br/dados-abertos,False,
+2026-12-01T01:39:35+00:00,IFRO,candidato_path,https://www.ifro.edu.br/dadosabertos,responde_sem_evidencia,404,https://www.ifro.edu.br/dadosabertos,False,
+2026-12-01T01:39:38+00:00,IFRO,candidato_path,https://www.ifro.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifro.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:40+00:00,IFRO,candidato_path,https://www.ifro.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://www.ifro.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:43+00:00,IFRO,candidato_path,https://ifro.edu.br/dados-abertos,responde_sem_evidencia,404,https://ifro.edu.br/dados-abertos,False,
+2026-12-01T01:39:45+00:00,IFRO,candidato_path,https://ifro.edu.br/dadosabertos,responde_sem_evidencia,404,https://ifro.edu.br/dadosabertos,False,
+2026-12-01T01:39:48+00:00,IFRO,candidato_path,https://ifro.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifro.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:50+00:00,IFRO,candidato_path,https://ifro.edu.br/acessoainformacao/dadosabertos,responde_sem_evidencia,404,https://ifro.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:40+00:00,CPII,candidato_host,https://dados.cp2.g12.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:40+00:00,CPII,candidato_host,https://dadosabertos.cp2.g12.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:41+00:00,CPII,candidato_host,https://dados-abertos.cp2.g12.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:41+00:00,CPII,candidato_host,https://opendata.cp2.g12.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:42+00:00,CPII,candidato_host,https://portaldedados.cp2.g12.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:52+00:00,CPII,candidato_path,https://www.cp2.g12.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:40:03+00:00,CPII,candidato_path,https://cp2.g12.br/dados-abertos,erro,,,False,timeout
+2026-12-01T01:39:23+00:00,IFSUL,url_informada,http://www.ifsul.edu.br,pagina_dados_abertos,200,http://www.ifsul.edu.br/,False,
+2026-12-01T01:39:33+00:00,IFSUL,candidato_host,https://dados.ifsul.edu.br,erro,,,False,timeout
+2026-12-01T01:39:34+00:00,IFSUL,candidato_host,https://dadosabertos.ifsul.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:34+00:00,IFSUL,candidato_host,https://dados-abertos.ifsul.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:35+00:00,IFSUL,candidato_host,https://opendata.ifsul.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:35+00:00,IFSUL,candidato_host,https://portaldedados.ifsul.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:40+00:00,IFSUL,candidato_path,https://www.ifsul.edu.br/dados-abertos,pagina_dados_abertos,200,https://www.ifsul.edu.br/dados-abertos,False,
+2026-12-01T01:39:44+00:00,IFSUL,candidato_path,https://www.ifsul.edu.br/dadosabertos,pagina_dados_abertos,200,https://www.ifsul.edu.br/dadosabertos,False,
+2026-12-01T01:39:47+00:00,IFSUL,candidato_path,https://www.ifsul.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://www.ifsul.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:51+00:00,IFSUL,candidato_path,https://www.ifsul.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://www.ifsul.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:54+00:00,IFSUL,candidato_path,https://ifsul.edu.br/dados-abertos,pagina_dados_abertos,200,https://ifsul.edu.br/dados-abertos,False,
+2026-12-01T01:39:58+00:00,IFSUL,candidato_path,https://ifsul.edu.br/dadosabertos,pagina_dados_abertos,200,https://ifsul.edu.br/dadosabertos,False,
+2026-12-01T01:40:02+00:00,IFSUL,candidato_path,https://ifsul.edu.br/acesso-a-informacao/dados-abertos,responde_sem_evidencia,404,https://ifsul.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:40:04+00:00,IFSUL,candidato_path,https://ifsul.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://ifsul.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:39:39+00:00,IFS,url_informada,https://dados.ifs.edu.br,erro,,,False,timeout
+2026-12-01T01:39:39+00:00,IFS,candidato_host,https://dadosabertos.ifs.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:40+00:00,IFS,candidato_host,https://dados-abertos.ifs.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:40+00:00,IFS,candidato_host,https://opendata.ifs.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:41+00:00,IFS,candidato_host,https://portaldedados.ifs.edu.br,erro,,,False,erro_conexao: ProxyError
+2026-12-01T01:39:46+00:00,IFS,candidato_path,https://www.ifs.edu.br/dados-abertos,pagina_dados_abertos,200,https://www.ifs.edu.br/dados-abertos,False,
+2026-12-01T01:39:51+00:00,IFS,candidato_path,https://www.ifs.edu.br/dadosabertos,pagina_dados_abertos,200,https://www.ifs.edu.br/dadosabertos,False,
+2026-12-01T01:39:54+00:00,IFS,candidato_path,https://www.ifs.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://www.ifs.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:39:58+00:00,IFS,candidato_path,https://www.ifs.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://www.ifs.edu.br/acessoainformacao/dadosabertos,False,
+2026-12-01T01:40:02+00:00,IFS,candidato_path,https://ifs.edu.br/dados-abertos,pagina_dados_abertos,200,https://ifs.edu.br/dados-abertos,False,
+2026-12-01T01:40:06+00:00,IFS,candidato_path,https://ifs.edu.br/dadosabertos,pagina_dados_abertos,200,https://ifs.edu.br/dadosabertos,False,
+2026-12-01T01:40:09+00:00,IFS,candidato_path,https://ifs.edu.br/acesso-a-informacao/dados-abertos,pagina_dados_abertos,200,https://ifs.edu.br/acesso-a-informacao/dados-abertos,False,
+2026-12-01T01:40:13+00:00,IFS,candidato_path,https://ifs.edu.br/acessoainformacao/dadosabertos,pagina_dados_abertos,200,https://ifs.edu.br/acessoainformacao/dadosabertos,False,
