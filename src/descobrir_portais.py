@@ -126,7 +126,8 @@ def sondar(url, timeout):
     if r is None:
         ev.update(tipo="erro", erro=err)
         return ev, None
-    ev.update(http_status=r.status_code, url_final=r.url)
+    # sem query string: redirecionamentos anti-robô costumam embutir o IP de quem coleta
+    ev.update(http_status=r.status_code, url_final=r.url.split("?")[0])
     html = r.text[:500_000] if r.status_code == 200 else ""
     if "dados abertos" in sem_acento(html):
         ev["tipo"] = "pagina_dados_abertos"
