@@ -99,6 +99,22 @@ pelo projeto DBacademic em 2023, o que permite verificar quantos continuam acess
 
 A definir.
 
+## Consolidação das rodadas
+
+O protocolo prevê pelo menos três rodadas em dias diferentes. `src/consolidar.py` junta as rodadas numa
+rodada consolidada, com a mesma estrutura de pastas, e roda o diagnóstico sobre ela:
+
+```bash
+python src/consolidar.py --todas --saida-dir resultados/consolidado
+```
+
+Regras: o portal de cada instituição vale pelo melhor resultado entre as rodadas (CKAN > página com links >
+página sem links > não localizado; no empate, a mais recente), e o catálogo vem dessa rodada; cada recurso
+auditado vale pelo resultado legível mais recente, ou pelo mais recente se nenhuma rodada o leu; no dados.gov.br
+vale a rodada mais recente com conjuntos abertos. Um portal ou recurso só é indisponível se falhar em todas as
+rodadas. `instabilidade.md`, `instabilidade_portais.csv` e `instabilidade_recursos.csv` registram o que mudou
+entre as rodadas.
+
 ## Verificação manual
 
 Roteiro para quem for fazer a verificação: `docs/guia_verificacao_manual.docx` (também em
