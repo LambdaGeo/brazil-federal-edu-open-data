@@ -62,8 +62,9 @@ PROBES = ["data_coleta", "sigla", "metodo", "url_testada", "tipo", "http_status"
           "ssl_invalido", "erro"]
 CATALOGO = ["sigla", "fonte", "portal", "pacote_id", "pacote_titulo", "recurso_id", "recurso_nome",
             "formato", "datastore_active", "url_recurso", "criado", "ultima_modificacao",
-            "categorias_sugeridas"]
-RESUMO = ["sigla", "nome", "tipo", "uf", "dominio", "status_descoberta", "portal_url_melhor",
+            "categorias_sugeridas", "licenca", "pacote_tem_descricao", "pacote_n_tags", "organizacao",
+            "pacote_criado", "pacote_modificado"]
+RESUMO = ["sigla", "nome", "tipo", "uf", "situacao", "dominio", "status_descoberta", "portal_url_melhor",
           "n_probes", "n_conjuntos_ckan", "n_recursos", "n_docentes", "n_discentes", "n_cursos",
           "observacao"]
 
@@ -154,6 +155,15 @@ def catalogar_ckan(sigla, base, timeout, max_pacotes):
     linhas = []
     for p in pacotes:
         tags = " ".join(t.get("name", "") for t in p.get("tags", []) if isinstance(t, dict))
+        org = p.get("organization") or {}
+        meta = {
+            "licenca": p.get("license_id") or "",
+            "pacote_tem_descricao": bool((p.get("notes") or "").strip()),
+            "pacote_n_tags": len(p.get("tags") or []),
+            "organizacao": org.get("title") or org.get("name") or "" if isinstance(org, dict) else "",
+            "pacote_criado": p.get("metadata_created"),
+            "pacote_modificado": p.get("metadata_modified"),
+        }
         for rec in p.get("resources", []):
             url = rec.get("url") or ""
             fmt = (rec.get("format") or Path(urlparse(url).path).suffix.lstrip(".")).lower()
@@ -166,6 +176,7 @@ def catalogar_ckan(sigla, base, timeout, max_pacotes):
                 "ultima_modificacao": rec.get("last_modified") or rec.get("metadata_modified"),
                 "categorias_sugeridas": ";".join(categorias(
                     f"{p.get('title', '')} {rec.get('name', '')} {tags}")),
+                **meta,
             })
     return linhas, total
 
@@ -182,6 +193,8 @@ def catalogar_html(sigla, url_pagina, html):
                 "pacote_titulo": url_pagina, "recurso_id": "", "recurso_nome": texto, "formato": ext,
                 "datastore_active": False, "url_recurso": url, "criado": "", "ultima_modificacao": "",
                 "categorias_sugeridas": ";".join(categorias(f"{texto} {Path(urlparse(url).path).name}")),
+                "licenca": "", "pacote_tem_descricao": "", "pacote_n_tags": "", "organizacao": "",
+                "pacote_criado": "", "pacote_modificado": "",
             })
     return linhas
 
@@ -228,6 +241,7 @@ def descobrir(row, args):
         obs = "página sobre dados abertos sem links diretos de arquivo; revisar manualmente"
     resumo = {
         "sigla": sigla, "nome": row.get("nome", ""), "tipo": row.get("tipo", ""), "uf": row.get("uf", ""),
+        "situacao": row.get("situacao", ""),
         "dominio": d, "status_descoberta": status, "portal_url_melhor": portal, "n_probes": len(probes),
         "n_conjuntos_ckan": n_conj, "n_recursos": len(catalogo),
         "n_docentes": sum("docentes" in c["categorias_sugeridas"].split(";") for c in catalogo),

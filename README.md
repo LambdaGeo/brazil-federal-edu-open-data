@@ -2,11 +2,12 @@
 
 Código e resultados para reproduzir a auditoria de dados abertos das instituições federais de ensino
 brasileiras (universidades, institutos federais, CEFETs e UTFPR) usada no artigo
-*"Dez anos do Decreto 8.777/2016: conformidade formal e persistência dos dados abertos nas instituições
-federais de ensino (2020–2026)"* (em avaliação).
+um artigo (em avaliação) que faz um diagnóstico dos dados abertos dessas instituições dez anos após o
+Decreto 8.777/2016.
 
-A pergunta do estudo: dez anos após o Decreto 8.777/2016, em que medida as instituições federais de ensino
-oferecem dados acadêmicos abertos **disponíveis, persistentes, atuais e interoperáveis**?
+A pergunta do estudo: dez anos após o Decreto 8.777/2016, qual é o estado dos dados abertos das instituições
+federais de ensino, em termos de presença, volume, escopo, formato, atualidade, metadados e qualidade das
+coleções acadêmicas?
 
 ## Estrutura
 
@@ -14,15 +15,19 @@ oferecem dados acadêmicos abertos **disponíveis, persistentes, atuais e intero
 src/
   descobrir_portais.py     # acha portais (CKAN e páginas HTML), cataloga recursos, gera alvos.json
   auditar_dados_abertos.py # acessa cada recurso e mede os indicadores
-  gerar_resultados.py      # gera as tabelas do artigo a partir dos CSVs de uma rodada
+  diagnostico.py           # indicadores do estado atual (tabelas do artigo + CSV por instituição)
+  gerar_resultados.py      # tabelas de persistência dos recursos de 2023 (análise complementar)
 dados/
-  universo.csv             # instituições auditadas (sigla, nome, tipo, UF, domínio, portal conhecido)
+  universo.csv             # 113 instituições (74 universidades, 39 IFs): sigla, nome, tipo, UF,
+                           # situacao (em_funcionamento / em_implantacao), domínio, portal conhecido
   universo_modelo.csv      # modelo do formato
 resultados/<data>/         # uma pasta por rodada de coleta
   auditoria_<data>.csv         # os 121 recursos usados no ETL de 2023
   auditoria_novas_<data>.csv   # recursos propostos pela descoberta
   descoberta/                  # resumo.csv, catalogo.csv, probes.csv, alvos.json
-  tabelas_artigo.md            # tabelas usadas no manuscrito
+  diagnostico.md               # tabelas do diagnóstico usadas no manuscrito
+  diagnostico_instituicoes.csv # indicadores por instituição
+  tabelas_artigo.md            # tabelas de persistência (complementar)
   logs/
 coletar.sh                 # roda uma rodada completa
 ```
@@ -38,6 +43,7 @@ pip install -r requirements.txt
 Para só regenerar as tabelas de uma rodada já coletada:
 
 ```bash
+python src/diagnostico.py --rodada resultados/2026-12-01 --saida /tmp/diagnostico --referencia 2026-12-01
 python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-12-01.csv \
   --novas resultados/2026-12-01/auditoria_novas_2026-12-01.csv \
   --resumo resultados/2026-12-01/descoberta/resumo.csv --saida /tmp/tabelas.md
@@ -48,6 +54,8 @@ python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-
 | Dimensão | Medida |
 |---|---|
 | Existência de portal | `status_descoberta`: ckan, pagina_com_links, pagina_sem_links, nao_localizado |
+| Volume e escopo | conjuntos e recursos por instituição; coleções acadêmicas por palavras-chave |
+| Metadados | licença, descrição e palavras-chave de cada conjunto (portais CKAN) |
 | Acessibilidade / persistência | resultado do acesso (ok, códigos HTTP, sem conexão, erro de leitura) e certificado inválido |
 | Volume | `total_registros` |
 | Completude | `pct_celulas_vazias` em amostra de até 1.000 linhas |
@@ -58,15 +66,14 @@ python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-
 Os scripts guardam apenas metadados e indicadores agregados. Nenhum registro individual
 (nome de docente ou discente, por exemplo) é armazenado.
 
-## Ondas comparadas
+## Universo
 
-| Onda | Abrangência | Origem |
-|---|---|---|
-| 2020 | 45 instituições com portal; 25 integradas | protótipo DBacademic |
-| 2023 | 108 instituições, 265 coleções; ETL com 64 instituições e 121 recursos | levantamento e pipeline do projeto DBacademic |
-| 2026 | 114 instituições; 223 recursos auditados | este repositório |
+113 instituições federais de ensino (74 universidades, incluindo a UTFPR e as criadas ou transformadas até
+2026, e 39 institutos federais). Os indicadores usam como denominador as 110 em funcionamento; UNIND,
+UFESPORTE e UFFN estão marcadas como `em_implantacao`.
 
-A lista dos 121 recursos de 2023 está embutida em `src/auditar_dados_abertos.py`.
+Como análise complementar, `auditar_dados_abertos.py` traz embutidos os 121 recursos de 64 instituições usados
+pelo projeto DBacademic em 2023, o que permite verificar quantos continuam acessíveis.
 
 ## Protocolo e limitações
 
