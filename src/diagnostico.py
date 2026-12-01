@@ -30,6 +30,40 @@ ACADEMICAS = ["cursos", "docentes", "discentes", "projetos_pesquisa", "grupos_pe
               "monografias", "unidades"]
 LICENCAS_VAZIAS = {"", "notspecified", "other-closed", "nan"}
 
+# Grupos CKAN (classificação da própria instituição) -> macrocategorias. A ordem importa: a primeira que casar.
+MACRO_GRUPOS = [
+    ("ensino", r"ensino|gradua|educa|academ|\bcurso|\balun|discent|estudant|docent|professor|\bead\b|"
+               r"matricul|egress"),
+    ("pesquisa", r"pesquis|inova|cienci|tecnolog|iniciacao|pos-?gradua|stricto"),
+    ("extensao", r"extens|cultur|comunidade"),
+    ("gestao", r"admin|gest|recursos humanos|pesso|servidor|orcament|financ|licita|contrat|patrimon|"
+               r"institucional|governan|transparen|planejament|infraestrutura|compra|despesa|receita|"
+               r"auditoria|ouvidoria|obras|almoxarif"),
+]
+ACADEMICAS_MACRO = {"ensino", "pesquisa", "extensao"}
+
+
+def macro_grupo(nome):
+    n = re.sub(r"\s+", " ", "".join(ch for ch in __import__("unicodedata").normalize("NFKD", str(nome))
+                                     if not __import__("unicodedata").combining(ch)).lower()).strip()
+    if not n:
+        return ""
+    for macro, rx in MACRO_GRUPOS:
+        if re.search(rx, n):
+            return macro
+    return "outros"
+
+
+def kappa(a, b):
+    """Kappa de Cohen para duas classificações binárias (listas de bool)."""
+    n = len(a)
+    if not n:
+        return float("nan")
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pa, pb = sum(a) / n, sum(b) / n
+    pe = pa * pb + (1 - pa) * (1 - pb)
+    return (po - pe) / (1 - pe) if pe < 1 else float("nan")
+
 
 def normaliza_formato(fmt):
     """Reduz grafias como '.csv', 'csv.', '*csv' ou 'cvs' ao formato canônico."""
@@ -144,6 +178,34 @@ def main():
     t["% das em funcionamento"] = (100 * t["Total"] / len(func)).round(1)
     out += ["Instituições com cada coleção (catálogo, classificação por palavras-chave):", md(t)]
     inst_cats = e.groupby("sigla").cat.apply(set)
+
+    # 3b. Escopo pelos grupos CKAN e concordância com as palavras-chave
+    if "grupos" in ck.columns:
+        pg = ck.groupby(["sigla", "pacote_id"]).agg(
+            grupos=("grupos", "first"),
+            cats=("categorias_sugeridas", lambda s: set(";".join(s.fillna("")).split(";")) - {""}))
+        pg["grupos"] = pg.grupos.fillna("").astype(str)
+        pg["macros"] = pg.grupos.map(lambda g: {macro_grupo(x) for x in g.split(";") if x.strip()} - {""})
+        com = pg[pg.macros.map(bool)]
+        portais_com = com.reset_index().sigla.nunique()
+        out += ["## 3b. Escopo pelos grupos CKAN (classificação da própria instituição)",
+                f"Conjuntos com ao menos um grupo: {len(com)} de {len(pg)} ({100 * len(com) / max(len(pg), 1):.1f}%), "
+                f"em {portais_com} de {conj.size} portais."]
+        if len(com):
+            dist = pd.Series([m for ms in com.macros for m in ms]).value_counts().to_frame("conjuntos")
+            out += ["Macrocategorias dos grupos (um conjunto pode ter mais de uma):", md(dist)]
+            acad_g = com.macros.map(lambda m: bool(m & ACADEMICAS_MACRO)).tolist()
+            acad_k = com.cats.map(bool).tolist()
+            conc = pd.crosstab(pd.Series(acad_g, name="grupos: acadêmico"), pd.Series(acad_k, name="palavras-chave: acadêmico"))
+            acordo = sum(x == y for x, y in zip(acad_g, acad_k)) / len(acad_g)
+            out += [f"Acadêmico pelos grupos: {sum(acad_g)} de {len(com)} ({100 * sum(acad_g) / len(com):.1f}%).",
+                    "Concordância com a classificação por palavras-chave (conjuntos com grupo):", md(conc),
+                    f"Concordância simples: {100 * acordo:.1f}%; kappa de Cohen: {kappa(acad_g, acad_k):.2f}."]
+            nomes = pd.Series([x.strip() for g in com.grupos for x in g.split(";") if x.strip()])
+            tabela_grupos = nomes.value_counts().rename_axis("grupo").to_frame("conjuntos")
+            tabela_grupos["macrocategoria"] = [macro_grupo(g) for g in tabela_grupos.index]
+            tabela_grupos.to_csv(f"{a.saida}_grupos.csv")
+            out.append(f"Todos os nomes de grupo e a macrocategoria atribuída: {Path(a.saida).name}_grupos.csv")
     tres = sum({"cursos", "docentes", "discentes"} <= s for s in inst_cats)
     out.append(f"Instituições com cursos, docentes e discentes no catálogo: {tres}")
 

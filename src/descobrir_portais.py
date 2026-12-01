@@ -63,7 +63,7 @@ PROBES = ["data_coleta", "sigla", "metodo", "url_testada", "tipo", "http_status"
 CATALOGO = ["sigla", "fonte", "portal", "pacote_id", "pacote_titulo", "recurso_id", "recurso_nome",
             "formato", "datastore_active", "url_recurso", "criado", "ultima_modificacao",
             "categorias_sugeridas", "licenca", "pacote_tem_descricao", "pacote_n_tags", "organizacao",
-            "pacote_criado", "pacote_modificado"]
+            "pacote_criado", "pacote_modificado", "grupos", "etiquetas"]
 RESUMO = ["sigla", "nome", "tipo", "uf", "situacao", "dominio", "status_descoberta", "portal_url_melhor",
           "n_probes", "n_conjuntos_ckan", "n_recursos", "n_docentes", "n_discentes", "n_cursos",
           "observacao"]
@@ -164,6 +164,11 @@ def catalogar_ckan(sigla, base, timeout, max_pacotes):
             "organizacao": org.get("title") or org.get("name") or "" if isinstance(org, dict) else "",
             "pacote_criado": p.get("metadata_created"),
             "pacote_modificado": p.get("metadata_modified"),
+            # classificação da própria instituição no CKAN
+            "grupos": ";".join((g.get("title") or g.get("display_name") or g.get("name") or "").strip()
+                               for g in p.get("groups") or [] if isinstance(g, dict)),
+            "etiquetas": ";".join((t.get("display_name") or t.get("name") or "").strip()
+                                  for t in p.get("tags") or [] if isinstance(t, dict)),
         }
         for rec in p.get("resources", []):
             url = rec.get("url") or ""
@@ -195,7 +200,7 @@ def catalogar_html(sigla, url_pagina, html):
                 "datastore_active": False, "url_recurso": url, "criado": "", "ultima_modificacao": "",
                 "categorias_sugeridas": ";".join(categorias(f"{texto} {Path(urlparse(url).path).name}")),
                 "licenca": "", "pacote_tem_descricao": "", "pacote_n_tags": "", "organizacao": "",
-                "pacote_criado": "", "pacote_modificado": "",
+                "pacote_criado": "", "pacote_modificado": "", "grupos": "", "etiquetas": "",
             })
     return linhas
 
