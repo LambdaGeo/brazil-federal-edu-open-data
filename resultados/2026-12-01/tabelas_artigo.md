@@ -1,14 +1,14 @@
 ## Persistência dos recursos de 2023
 
-| classe                                  |   cursos |   discentes |   docentes |   unidades |   Total |
-|:----------------------------------------|---------:|------------:|-----------:|-----------:|--------:|
-| Acesso negado/requisição inválida (4xx) |        2 |           0 |          2 |          0 |       4 |
-| Acessível e legível                     |       23 |          14 |         21 |          1 |      59 |
-| Erro do servidor (5xx)                  |        6 |           2 |          5 |          1 |      14 |
-| Formato ilegível ou outro               |        5 |           3 |          5 |          0 |      13 |
-| Recurso inexistente (404)               |        9 |           1 |         11 |          0 |      21 |
-| Sem conexão (inconclusivo)              |        3 |           2 |          5 |          0 |      10 |
-| Total                                   |       48 |          22 |         49 |          2 |     121 |
+| classe                                       |   cursos |   discentes |   docentes |   unidades |   Total |
+|:---------------------------------------------|---------:|------------:|-----------:|-----------:|--------:|
+| Acesso negado/requisição inválida (4xx)      |        2 |           0 |          2 |          0 |       4 |
+| Acessível e legível                          |       23 |          14 |         21 |          1 |      59 |
+| Erro do servidor (5xx)                       |        6 |           2 |          5 |          1 |      14 |
+| Formato ilegível ou outro                    |        2 |           2 |          1 |          0 |       5 |
+| Recurso inexistente (404)                    |        9 |           1 |         11 |          0 |      21 |
+| Sem conexão ou tempo esgotado (inconclusivo) |        6 |           3 |          9 |          0 |      18 |
+| Total                                        |       48 |          22 |         49 |          2 |     121 |
 
 Instituições com ao menos um recurso de 2023 legível: 31 de 64
 

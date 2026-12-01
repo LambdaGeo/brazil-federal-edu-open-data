@@ -18,8 +18,8 @@ ONDA_2020 = ("IFC IFFAR IFMA IFMS IFPA IFPB IFPI IFRN IFS UFCA UFCSPA UFERSA UFF
 def classe(status):
     if status == "ok":
         return "Acessível e legível"
-    if status == "erro_conexao":
-        return "Sem conexão (inconclusivo)"
+    if status in ("erro_conexao", "timeout"):
+        return "Sem conexão ou tempo esgotado (inconclusivo)"
     if status == "http_404":
         return "Recurso inexistente (404)"
     if str(status).startswith("http_5"):
