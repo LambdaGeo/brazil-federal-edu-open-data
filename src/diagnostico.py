@@ -1,0 +1,162 @@
+"""Diagnóstico do estado atual dos dados abertos das instituições federais de ensino.
+
+Lê os arquivos de uma rodada de coleta e gera:
+  - <saida>.md: tabelas agregadas usadas no artigo;
+  - <saida>_instituicoes.csv: indicadores por instituição (material suplementar).
+
+Uso:
+    python src/diagnostico.py --rodada resultados/AAAA-MM-DD --saida resultados/AAAA-MM-DD/diagnostico
+"""
+import argparse
+from pathlib import Path
+
+import pandas as pd
+
+# Escala de 5 estrelas aproximada pelo formato do recurso
+ESTRELAS = {
+    **dict.fromkeys(["rdf", "ttl", "turtle", "jsonld", "json-ld", "n3", "nt", "sparql"], 4),
+    **dict.fromkeys(["csv", "json", "xml", "ods", "geojson", "tsv", "zip+csv", "api", "txt"], 3),
+    **dict.fromkeys(["xls", "xlsx"], 2),
+}
+ACADEMICAS = ["cursos", "docentes", "discentes", "projetos_pesquisa", "grupos_pesquisa",
+              "monografias", "unidades"]
+LICENCAS_VAZIAS = {"", "notspecified", "other-closed", "nan"}
+
+
+def estrela(fmt):
+    f = str(fmt or "").strip().lower()
+    return ESTRELAS.get(f, 1 if f else 0)
+
+
+def md(df):
+    return df.to_markdown()
+
+
+def resumo_num(s):
+    s = s.dropna()
+    return pd.Series({"n": len(s), "media": round(s.mean(), 1), "mediana": s.median(),
+                      "min": s.min(), "max": s.max()})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rodada", required=True, help="pasta da rodada (resultados/<data>)")
+    ap.add_argument("--saida", required=True, help="prefixo dos arquivos de saída")
+    ap.add_argument("--referencia", help="data de referência para atualidade (padrão: data da coleta)")
+    a = ap.parse_args()
+    rod = Path(a.rodada)
+
+    r = pd.read_csv(rod / "descoberta/resumo.csv")
+    c = pd.read_csv(rod / "descoberta/catalogo.csv", low_memory=False)
+    novas = sorted(rod.glob("auditoria_novas_*.csv"))
+    b = pd.read_csv(novas[0]) if novas else pd.DataFrame()
+
+    if "situacao" not in r.columns:
+        r["situacao"] = "em_funcionamento"
+    func = r[r.situacao == "em_funcionamento"].copy()
+    sig_func = set(func.sigla)
+    c = c[c.sigla.isin(sig_func)].copy()
+    tipo = dict(zip(r.sigla, r.tipo))
+    c["tipo"] = c.sigla.map(tipo)
+    ref = pd.Timestamp(a.referencia, tz="UTC") if a.referencia else pd.Timestamp.now(tz="UTC")
+
+    out = [f"# Diagnóstico — rodada {rod.name}",
+           f"Instituições em funcionamento: {len(func)} "
+           f"({(func.tipo == 'Universidade').sum()} universidades, {(func.tipo == 'Instituto').sum()} institutos). "
+           f"Fora do denominador: {', '.join(r[r.situacao != 'em_funcionamento'].sigla)}."]
+
+    # 1. Presença de portal
+    t = pd.crosstab(func.tipo, func.status_descoberta, margins=True, margins_name="Total")
+    out += ["## 1. Ponto de publicação localizado", md(t)]
+
+    # 2. Volume (portais CKAN catalogados)
+    ck = c[c.fonte == "ckan"]
+    conj = ck.groupby("sigla").pacote_id.nunique()
+    rec = ck.groupby("sigla").size()
+    vol = pd.DataFrame({t_: resumo_num(conj[[s for s in conj.index if tipo.get(s) == t_]])
+                        for t_ in ("Universidade", "Instituto")})
+    vol["Total"] = resumo_num(conj)
+    out += ["## 2. Conjuntos de dados por instituição (portais CKAN)", md(vol),
+            f"Total: {conj.sum()} conjuntos e {len(ck)} recursos em {conj.size} portais."]
+    faixas = pd.cut(conj, [0, 10, 50, 100, 10_000], labels=["1–10", "11–50", "51–100", ">100"])
+    out += [md(faixas.value_counts().sort_index().to_frame("instituições"))]
+
+    # 3. Escopo temático
+    pk = ck.groupby(["sigla", "pacote_id"]).agg(
+        cats=("categorias_sugeridas", lambda s: set(";".join(s.fillna("")).split(";")) - {""}),
+        tipo=("tipo", "first"))
+    pk["academico"] = pk.cats.map(bool)
+    out += ["## 3. Escopo temático",
+            f"Conjuntos com ao menos uma coleção acadêmica: {pk.academico.sum()} de {len(pk)} "
+            f"({100 * pk.academico.mean():.1f}%)."]
+    e = c.assign(cat=c.categorias_sugeridas.fillna("").str.split(";")).explode("cat")
+    e = e[e.cat.isin(ACADEMICAS)]
+    t = e.groupby(["cat", "tipo"]).sigla.nunique().unstack(fill_value=0).reindex(ACADEMICAS, fill_value=0)
+    t["Total"] = t.sum(axis=1)
+    t["% das em funcionamento"] = (100 * t["Total"] / len(func)).round(1)
+    out += ["Instituições com cada coleção (catálogo, classificação por palavras-chave):", md(t)]
+    inst_cats = e.groupby("sigla").cat.apply(set)
+    tres = sum({"cursos", "docentes", "discentes"} <= s for s in inst_cats)
+    out.append(f"Instituições com cursos, docentes e discentes no catálogo: {tres}")
+
+    # 4. Formatos e 5 estrelas
+    c["estrelas"] = c.formato.map(estrela)
+    fmt = c.formato.fillna("?").str.lower().value_counts().head(12).to_frame("recursos")
+    est = c.estrelas.value_counts().sort_index().to_frame("recursos")
+    est["%"] = (100 * est.recursos / est.recursos.sum()).round(1)
+    out += ["## 4. Formatos e escala de 5 estrelas (por recurso)", md(fmt), md(est),
+            f"Recursos com API de consulta (datastore ativo): {int(c.datastore_active.astype(str).eq('True').sum())} "
+            f"de {len(c)} ({100 * c.datastore_active.astype(str).eq('True').mean():.1f}%)."]
+
+    # 5. Atualidade (por conjunto)
+    ck = ck.copy()
+    ck["mod"] = pd.to_datetime(ck.get("pacote_modificado", ck.ultima_modificacao), errors="coerce", utc=True)
+    ck["cri"] = pd.to_datetime(ck.get("pacote_criado", ck.criado), errors="coerce", utc=True)
+    pm = ck.groupby(["sigla", "pacote_id"]).agg(mod=("mod", "max"), cri=("cri", "min"))
+    idade = (ref - pm["mod"]).dt.days / 365.25
+    at = pd.cut(idade, [-1, 1, 2, 3, 100], labels=["≤ 1 ano", "1–2 anos", "2–3 anos", "> 3 anos"])
+    t = at.value_counts().sort_index().to_frame("conjuntos")
+    t["%"] = (100 * t.conjuntos / t.conjuntos.sum()).round(1)
+    out += ["## 5. Atualidade (última modificação do conjunto)", md(t),
+            "Conjuntos por ano de criação:", md(pm["cri"].dt.year.value_counts().sort_index().to_frame("conjuntos"))]
+    ativos = pm[idade <= 1].reset_index().sigla.nunique()
+    out.append(f"Instituições com ao menos um conjunto modificado nos últimos 12 meses: {ativos} de {conj.size} portais")
+
+    # 6. Metadados
+    if "licenca" in ck.columns:
+        pmeta = ck.groupby(["sigla", "pacote_id"]).agg(
+            lic=("licenca", "first"), desc=("pacote_tem_descricao", "first"), tags=("pacote_n_tags", "first"))
+        lic_ok = ~pmeta.lic.astype(str).str.lower().isin(LICENCAS_VAZIAS)
+        out += ["## 6. Metadados dos conjuntos",
+                f"Com licença declarada: {lic_ok.sum()} de {len(pmeta)} ({100 * lic_ok.mean():.1f}%).",
+                f"Com descrição: {pmeta.desc.astype(str).eq('True').sum()} ({100 * pmeta.desc.astype(str).eq('True').mean():.1f}%).",
+                f"Com ao menos uma palavra-chave: {(pd.to_numeric(pmeta.tags, errors='coerce') > 0).sum()}.",
+                md(pmeta.lic.fillna("").astype(str).replace("", "(vazia)").value_counts().head(8).to_frame("conjuntos"))]
+
+    # 7. Qualidade das coleções acadêmicas auditadas
+    if len(b):
+        bo = b[b.status == "ok"]
+        q = bo.groupby("colecao").agg(recursos=("status", "size"), instituicoes=("instituicao", "nunique"),
+                                      registros_mediana=("total_registros", "median"),
+                                      vazias_mediana=("pct_celulas_vazias", "median"),
+                                      cobertura_mediana=("cobertura_canonica", "median"))
+        out += ["## 7. Coleções acadêmicas auditadas (legíveis)",
+                f"Recursos auditados: {len(b)}; legíveis: {len(bo)}.", md(q)]
+
+    # Indicadores por instituição
+    por = func[["sigla", "nome", "tipo", "uf", "status_descoberta", "portal_url_melhor"]].set_index("sigla")
+    por["conjuntos"] = conj
+    por["recursos"] = rec
+    por["pct_recursos_3estrelas_ou_mais"] = (c.groupby("sigla").estrelas.apply(lambda s: 100 * (s >= 3).mean())
+                                             .round(1))
+    por["conjuntos_mod_12m"] = pm[idade <= 1].reset_index().groupby("sigla").size()
+    for cat in ("cursos", "docentes", "discentes"):
+        por[f"tem_{cat}"] = [cat in inst_cats.get(s, set()) for s in por.index]
+    por.to_csv(f"{a.saida}_instituicoes.csv")
+
+    Path(f"{a.saida}.md").write_text("\n\n".join(map(str, out)) + "\n", encoding="utf-8")
+    print("\n\n".join(map(str, out)))
+
+
+if __name__ == "__main__":
+    main()
