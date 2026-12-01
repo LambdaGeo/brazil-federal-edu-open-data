@@ -47,7 +47,7 @@ Instituições com cada coleção (catálogo, classificação por palavras-chave
 
 Instituições com cursos, docentes e discentes no catálogo: 38
 
-## 4. Formatos e escala de 5 estrelas (por recurso)
+## 4. Formatos (por recurso)
 
 Grafias distintas do campo formato: 35; formatos após normalização: 22.
 
@@ -66,15 +66,12 @@ Grafias distintas do campo formato: 35; formatos após normalização: 22.
 | xml             |         30 |
 | zip             |         20 |
 
-Estrelas: 0 = formato não informado; 1 = não estruturado; 2 = planilha proprietária; 3 = estruturado aberto; 4 = RDF.
-
-|   estrelas |   recursos |    % |
-|-----------:|-----------:|-----:|
-|          0 |         84 |  0.5 |
-|          1 |       2025 | 11.9 |
-|          2 |       1009 |  5.9 |
-|          3 |      13940 | 81.7 |
-|          4 |          1 |  0   |
+| cat_formato           |   recursos |    % |
+|:----------------------|-----------:|-----:|
+| aberto e estruturado  |      13941 | 81.7 |
+| planilha proprietária |       1009 |  5.9 |
+| não estruturado       |       2025 | 11.9 |
+| não informado         |         84 |  0.5 |
 
 Recursos com API de consulta (datastore ativo): 6495 de 17059 (38.1%).
 

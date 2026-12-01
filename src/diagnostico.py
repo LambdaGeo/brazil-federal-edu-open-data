@@ -13,11 +13,15 @@ from pathlib import Path
 
 import pandas as pd
 
-# Escala de 5 estrelas aproximada pelo formato do recurso
-ESTRELAS = {
-    **dict.fromkeys(["rdf", "ttl", "turtle", "jsonld", "json-ld", "n3", "nt", "sparql"], 4),
-    **dict.fromkeys(["csv", "json", "xml", "ods", "geojson", "tsv", "zip+csv", "api", "parquet"], 3),
-    **dict.fromkeys(["xls", "xlsx", "xlsm"], 2),
+# Categoria do formato do recurso
+ABERTO = "aberto e estruturado"
+PROPRIETARIO = "planilha proprietária"
+NAO_ESTRUTURADO = "não estruturado"
+SEM_FORMATO = "não informado"
+CATEGORIA_FORMATO = {
+    **dict.fromkeys(["csv", "json", "xml", "ods", "geojson", "tsv", "zip+csv", "api", "parquet",
+                     "rdf", "ttl", "jsonld"], ABERTO),
+    **dict.fromkeys(["xls", "xlsx", "xlsm"], PROPRIETARIO),
 }
 # Grafias encontradas nos catálogos que correspondem a formatos conhecidos
 SINONIMOS = {"cvs": "csv", "cvc": "csv", "slsx": "xlsx", "xlxx": "xlsx", "osd": "ods",
@@ -38,9 +42,11 @@ def normaliza_formato(fmt):
     return SINONIMOS.get(f, f)
 
 
-def estrela(fmt):
-    """0 = formato não informado; 1 = não estruturado (PDF, DOC, TXT, HTML...)."""
-    return ESTRELAS.get(fmt, 1 if fmt else 0)
+def categoria_formato(fmt):
+    """Aberto e estruturado, planilha proprietária, não estruturado (PDF, DOC, TXT, HTML...) ou não informado."""
+    if not fmt:
+        return SEM_FORMATO
+    return CATEGORIA_FORMATO.get(fmt, NAO_ESTRUTURADO)
 
 
 def md(df):
@@ -116,16 +122,16 @@ def main():
 
     # 4. Formatos e 5 estrelas
     c["formato_norm"] = c.formato.map(normaliza_formato)
-    c["estrelas"] = c.formato_norm.map(estrela)
+    c["cat_formato"] = c.formato_norm.map(categoria_formato)
     grafias = c.formato.dropna().str.strip().str.lower().nunique()
     fmt = c.formato_norm.replace("", "(não informado)").value_counts().head(12).to_frame("recursos")
-    est = c.estrelas.value_counts().sort_index().to_frame("recursos")
+    est = c.cat_formato.value_counts().reindex([ABERTO, PROPRIETARIO, NAO_ESTRUTURADO, SEM_FORMATO],
+                                               fill_value=0).to_frame("recursos")
     est["%"] = (100 * est.recursos / est.recursos.sum()).round(1)
-    out += ["## 4. Formatos e escala de 5 estrelas (por recurso)",
+    out += ["## 4. Formatos (por recurso)",
             f"Grafias distintas do campo formato: {grafias}; formatos após normalização: "
             f"{c.formato_norm[c.formato_norm != ''].nunique()}.", md(fmt),
-            "Estrelas: 0 = formato não informado; 1 = não estruturado; 2 = planilha proprietária; "
-            "3 = estruturado aberto; 4 = RDF.", md(est),
+            md(est),
             f"Recursos com API de consulta (datastore ativo): {int(c.datastore_active.astype(str).eq('True').sum())} "
             f"de {len(c)} ({100 * c.datastore_active.astype(str).eq('True').mean():.1f}%)."]
 
@@ -169,8 +175,8 @@ def main():
     por = func[["sigla", "nome", "tipo", "uf", "status_descoberta", "portal_url_melhor"]].set_index("sigla")
     por["conjuntos"] = conj
     por["recursos"] = rec
-    por["pct_recursos_3estrelas_ou_mais"] = (c.groupby("sigla").estrelas.apply(lambda s: 100 * (s >= 3).mean())
-                                             .round(1))
+    por["pct_recursos_formato_aberto"] = (c.groupby("sigla").cat_formato.apply(lambda s: 100 * (s == ABERTO).mean())
+                                          .round(1))
     por["conjuntos_mod_12m"] = pm[idade <= 1].reset_index().groupby("sigla").size()
     for cat in ("cursos", "docentes", "discentes"):
         por[f"tem_{cat}"] = [cat in inst_cats.get(s, set()) for s in por.index]

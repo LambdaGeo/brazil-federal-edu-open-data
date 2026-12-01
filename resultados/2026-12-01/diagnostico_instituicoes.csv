@@ -1,4 +1,4 @@
-sigla,nome,tipo,uf,status_descoberta,portal_url_melhor,conjuntos,recursos,pct_recursos_3estrelas_ou_mais,conjuntos_mod_12m,tem_cursos,tem_docentes,tem_discentes
+sigla,nome,tipo,uf,status_descoberta,portal_url_melhor,conjuntos,recursos,pct_recursos_formato_aberto,conjuntos_mod_12m,tem_cursos,tem_docentes,tem_discentes
 FURG,Universidade Federal do Rio Grande,Universidade,RS,nao_localizado,,,,,,False,False,False
 IFAC,Instituto Federal do Acre,Instituto,AC,ckan,https://dados.ifac.edu.br,56.0,125.0,86.4,5.0,True,True,True
 IFAL,Instituto Federal de Alagoas,Instituto,AL,ckan,https://dadosabertos.ifal.edu.br,48.0,239.0,90.4,8.0,True,True,True

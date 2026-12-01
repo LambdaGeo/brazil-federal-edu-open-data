@@ -61,7 +61,7 @@ python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-
 | Completude | `pct_celulas_vazias` em amostra de até 1.000 linhas |
 | Atualidade | `criado` e `ultima_modificacao` (metadados CKAN ou cabeçalho HTTP) |
 | Interoperabilidade | `cobertura_canonica`: fração dos campos mínimos de cada coleção reconhecidos pelos nomes de coluna |
-| Qualidade técnica | formato, aproximado à escala de 5 estrelas de Berners-Lee |
+| Formato | aberto e estruturado (CSV, JSON, ODS...), planilha proprietária (XLS/XLSX) ou não estruturado (PDF, DOC, TXT...) |
 
 Os scripts guardam apenas metadados e indicadores agregados. Nenhum registro individual
 (nome de docente ou discente, por exemplo) é armazenado.
