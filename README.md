@@ -98,3 +98,21 @@ pelo projeto DBacademic em 2023, o que permite verificar quantos continuam acess
 ## Licença
 
 A definir.
+
+## Verificação manual
+
+`dados/verificacao_manual.csv` lista as instituições em funcionamento em que a descoberta automática não
+localizou portal (`nao_localizado`) ou encontrou só uma página sem links diretos (`pagina_sem_links`).
+Para cada uma, preencher:
+
+| Coluna | Valores |
+|---|---|
+| `tem_portal_proprio` | `sim` / `nao` |
+| `url_portal` | endereço do portal ou da página de dados abertos |
+| `plataforma` | `ckan`, `pagina`, `outro` |
+| `publica_no_dados_gov_br` | `sim` / `nao` (buscar a organização em dados.gov.br) |
+| `tem_cursos`, `tem_docentes`, `tem_discentes` | `sim` / `nao` / `agregado` (só totais, sem registros individuais) |
+| `observacao`, `verificado_por`, `data_verificacao` | texto livre, iniciais, AAAA-MM-DD |
+
+Depois da verificação, copie as URLs encontradas para a coluna `portal_url` de `dados/universo.csv` e rode
+uma nova rodada: a descoberta passa a testar primeiro o endereço informado.
