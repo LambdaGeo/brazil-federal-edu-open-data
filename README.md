@@ -144,6 +144,19 @@ preencher:
 Se encontrar um portal, copie a URL para a coluna `portal_url` de `dados/universo.csv`: na próxima rodada a
 descoberta testa primeiro o endereço informado.
 
+## Validação da classificação e do universo (tarefas C e G)
+
+`docs/tarefas_C_G.xlsx` e `docs/guia_tarefas_C_G.docx` (também em [`.md`](docs/guia_tarefas_C_G.md)): a tarefa C
+classifica à mão uma amostra estratificada de 100 conjuntos (semente fixa) para medir a precisão da classificação
+por palavras-chave; a tarefa G confere as 113 instituições na lista oficial. A classificação automática da amostra
+fica em `dados/validacao_gabarito.csv`, fora da planilha, para não influenciar quem classifica: envie ao aluno só a
+planilha e o guia.
+
+```bash
+python src/tarefas_validacao.py importar --entrada tarefas_C_G_ABC.xlsx
+python src/tarefas_validacao.py avaliar      # resultados/validacao_tematica.md
+```
+
 ## Portal Brasileiro de Dados Abertos (dados.gov.br)
 
 Instituições sem portal próprio podem publicar só no dados.gov.br. A API do portal exige uma chave pessoal:

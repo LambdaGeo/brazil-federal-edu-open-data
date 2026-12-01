@@ -1,0 +1,101 @@
+id_amostra,fonte,sigla,pacote_id,titulo,link,estrato,populacao_estrato,categorias_automaticas
+C001,portal_proprio,IFSUDESTEMG,b64f92ce-edfc-4d69-960a-0408342082bc,Dissertações,https://dados.ifsudestemg.edu.br/dataset/b64f92ce-edfc-4d69-960a-0408342082bc,monografias,6,monografias
+C002,dados_gov_br,UFRR,2010f754-edec-42e3-af11-5082a99e5395,Titulares das Unidades UFRR,https://dados.gov.br/dados/conjuntos-dados/titulares-das-unidades-ufrr,unidades,58,unidades
+C003,dados_gov_br,UFOB,f2694df7-5415-40db-a021-a367c27980d4,Servidores - UFOB,https://dados.gov.br/dados/conjuntos-dados/servidores---ufob,docentes,262,docentes
+C004,dados_gov_br,IFG,ef9b971f-8c65-44c8-8e68-33a373c2c43a,Programas - Editais de iniciação científica (in09),https://dados.gov.br/dados/conjuntos-dados/programas-editais-de-iniciacao-cientifica,projetos_pesquisa,164,projetos_pesquisa
+C005,dados_gov_br,UFERSA,7d95af5b-756b-4aad-b1fa-69fcf855fe22,Quantitativos de Alunos - Graduação,https://dados.gov.br/dados/conjuntos-dados/quantitativos-de-alunos-graduacao,discentes,236,discentes
+C006,portal_proprio,UFMT,47daab49-b8ae-4619-b0f1-e7dcf22a336f,ATA SESSÃO CONSEPE N.º 728,https://dados.ufmt.br/dataset/47daab49-b8ae-4619-b0f1-e7dcf22a336f,nao_academico,1225,
+C007,portal_proprio,IFBA,3e5e0bf2-4795-466c-a474-edea15a21f66,Processos Seletivos Cursos Técnicos – Oferta e Demanda,https://dadosabertos.ifba.edu.br/dataset/3e5e0bf2-4795-466c-a474-edea15a21f66,cursos,251,cursos
+C008,portal_proprio,UFAM,3fc794a6-4217-4038-9b9d-b0ac7335efc3,"""Patrimônio Genético Nacional"" que foram envolvidas em pesquisas realizadas na UFAM por ano",https://dadosabertos.ufam.edu.br/dataset/3fc794a6-4217-4038-9b9d-b0ac7335efc3,nao_academico,1225,
+C009,dados_gov_br,UFRB,552a7d28-f347-4cba-ab6e-46725bc85d9b,Despesas de Pessoal - Por Centro,https://dados.gov.br/dados/conjuntos-dados/despesas-de-pessoal-por-centro,unidades,58,unidades
+C010,portal_proprio,IFPA,11f8325e-810f-49de-9c0d-f7a5811f7c5f,Afastamentos e Licenças,https://pda.ifpa.edu.br/dataset/11f8325e-810f-49de-9c0d-f7a5811f7c5f,docentes,206,docentes
+C011,portal_proprio,IFPR,ddfa1b12-4196-4ea5-a452-384b1ae5e8c8,Processos seletivos para professores PSS substitutos e temporários,https://dadosabertos.ifpr.edu.br/dataset/ddfa1b12-4196-4ea5-a452-384b1ae5e8c8,docentes,206,docentes
+C012,portal_proprio,IFPR,21b5b490-00ea-43d9-a643-f4447d90ae63,Grupos de Pesquisa,https://dadosabertos.ifpr.edu.br/dataset/21b5b490-00ea-43d9-a643-f4447d90ae63,grupos_pesquisa,11,grupos_pesquisa
+C013,dados_gov_br,UFV,d8b1af5c-135c-43e7-9d92-a73c8a93240f,Avaliação Institucional UFV,https://dados.gov.br/dados/conjuntos-dados/avaliacao-institucional-ufv,nao_academico,1649,
+C014,portal_proprio,UFMT,bf88b112-b33d-4a5a-8ce1-2b080734f313,ATA SESSÃO CONSUNI N.º 331,https://dados.ufmt.br/dataset/bf88b112-b33d-4a5a-8ce1-2b080734f313,nao_academico,1225,
+C015,dados_gov_br,UFV,769598f5-fce6-4f72-89f0-4742869847d2,Grupos de pesquisa,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ufv,grupos_pesquisa,28,grupos_pesquisa
+C016,portal_proprio,UFMT,82919e3b-a96f-4a9b-aa61-5168f0dd38f5,ATA SESSÃO CONSUNI N.º 336,https://dados.ufmt.br/dataset/82919e3b-a96f-4a9b-aa61-5168f0dd38f5,nao_academico,1225,
+C017,portal_proprio,IFRN,288bbf74-7b3a-4230-9285-d0242d202d1f,TCCs,https://dados.ifrn.edu.br/dataset/288bbf74-7b3a-4230-9285-d0242d202d1f,monografias,6,monografias
+C018,portal_proprio,UFMT,a2edb376-3b90-4e22-a9ac-a1b29c33df7e,Ata Consepe 804/2025,https://dados.ufmt.br/dataset/a2edb376-3b90-4e22-a9ac-a1b29c33df7e,nao_academico,1225,
+C019,dados_gov_br,IFMS,ca73a0db-332c-4d4b-9e62-4fefdfd23a84,Despesas com Ações de Desenvolvimento,https://dados.gov.br/dados/conjuntos-dados/despesas-com-acoes-de-desenvolvimento,nao_academico,1649,
+C020,portal_proprio,UFMG,5608a3d4-753a-4b55-aa4b-ee79e378cd32,Orçamento,https://dados.ufmg.br/dataset/5608a3d4-753a-4b55-aa4b-ee79e378cd32,unidades,33,unidades
+C021,portal_proprio,UFMT,19212164-381d-49ac-94ca-4cf6a57ea62c,ATA CD 501,https://dados.ufmt.br/dataset/19212164-381d-49ac-94ca-4cf6a57ea62c,nao_academico,1225,
+C022,dados_gov_br,UFRA,d128cf9b-3308-4bb9-99c5-4848093f34df,Grupos de Pesquisa Ufra,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ufra,grupos_pesquisa,28,grupos_pesquisa
+C023,dados_gov_br,UFCSPA,075930ac-f291-4c39-825f-7a36491e2dac,Cursos de Extensão,https://dados.gov.br/dados/conjuntos-dados/cursos-de-extensao,cursos,296,cursos
+C024,dados_gov_br,UNIVASF,7dea2d94-38ae-457f-955f-93d50dea11a2,Quantitativo geral de alunos,https://dados.gov.br/dados/conjuntos-dados/quantitativo-geral-de-alunos1,discentes,236,discentes
+C025,dados_gov_br,UFTM,d2a8c43f-6811-435b-bcaf-32daf0679e10,Aquisições realizadas sem processo licitatório,https://dados.gov.br/dados/conjuntos-dados/aquisies-realizadas-sem-processo-licitatrio,nao_academico,1649,
+C026,portal_proprio,UFFS,a5116f75-c1b1-4039-ba7b-7c1209c162be,Matriculados nas Turmas da Graduação,https://dados.uffs.edu.br/dataset/a5116f75-c1b1-4039-ba7b-7c1209c162be,discentes,151,discentes
+C027,portal_proprio,UFJF,27160c55-7635-4008-b939-3f62ab0e074d,Teses e dissertações defendidas,https://dados.ufjf.br/dataset/27160c55-7635-4008-b939-3f62ab0e074d,monografias,6,monografias
+C028,portal_proprio,UFAM,f825564a-fd94-4d76-b1a2-e252871fe79b,Downloads de teses e dissertações na TEDE,https://dadosabertos.ufam.edu.br/dataset/f825564a-fd94-4d76-b1a2-e252871fe79b,monografias,6,monografias
+C029,portal_proprio,UFMT,105b34ac-43f7-4161-99fe-e848e9abca7c,Ata CD 515/2025,https://dados.ufmt.br/dataset/105b34ac-43f7-4161-99fe-e848e9abca7c,nao_academico,1225,
+C030,portal_proprio,IFBA,0d70051d-c202-44bd-803c-6e1b4898645e,Bolsas de Extensão PIBIEX-IFBA-2021,https://dadosabertos.ifba.edu.br/dataset/0d70051d-c202-44bd-803c-6e1b4898645e,discentes,151,discentes
+C031,portal_proprio,UFRN,1898890f-b500-4bc3-afa0-2c4742aa4acf,Produtos de Extensão,https://dados.ufrn.br/dataset/1898890f-b500-4bc3-afa0-2c4742aa4acf,nao_academico,1225,
+C032,dados_gov_br,UFSJ,dd7f9684-994e-41e3-b686-69457320bde8,Unidades,https://dados.gov.br/dados/conjuntos-dados/unidades-administrativas,unidades,58,unidades
+C033,portal_proprio,UFMT,2bc663f8-f7ae-426c-9143-9007d73221ce,ATA CONSUNI 343,https://dados.ufmt.br/dataset/2bc663f8-f7ae-426c-9143-9007d73221ce,nao_academico,1225,
+C034,portal_proprio,IFPR,d0a0578a-5cc5-4284-817d-fab54669c729,Cursos de Pós-graduação,https://dadosabertos.ifpr.edu.br/dataset/d0a0578a-5cc5-4284-817d-fab54669c729,cursos,251,cursos
+C035,dados_gov_br,UFABC,e838c635-d9da-48c2-9eb7-d7e1fb3fe8f0,Relação de alunos regulares de graduação,https://dados.gov.br/dados/conjuntos-dados/relacao-de-alunos-regulares-de-graduacao,discentes,236,discentes
+C036,dados_gov_br,IFSULDEMINAS,0b9a9a51-9a80-4afb-b2d5-4114c6cf8a73,Unidades Organizacionais,https://dados.gov.br/dados/conjuntos-dados/unidades-organizacionais,unidades,58,unidades
+C037,portal_proprio,IFRS,3290455e-555d-4d84-a3dc-7db91ad92ebf,Ações de Extensão,https://dados.ifrs.edu.br/dataset/3290455e-555d-4d84-a3dc-7db91ad92ebf,nao_academico,1225,
+C038,dados_gov_br,IFRR,6a49bb3b-51ae-4368-8e63-07256f59be53,Execução do orçamento anual - junho/2022,https://dados.gov.br/dados/conjuntos-dados/execucao-do-orcamento-anual-junho-2022,nao_academico,1649,
+C039,dados_gov_br,IFPA,9e06adbe-9067-403f-983e-88c479619f82,Projetos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/projetos-de-pesquisa14,projetos_pesquisa,164,projetos_pesquisa
+C040,dados_gov_br,UFAL,2732fc21-3ba9-492e-ae8b-13d2e7e28b82,Alunos Formados nos Cursos de Graduação da UFAL,https://dados.gov.br/dados/conjuntos-dados/alunos-formados-nos-cursos-de-graduao-da-ufal,cursos,296,cursos;discentes
+C041,portal_proprio,IFF,4da258a0-f0c7-40cb-8971-bfb7e0c7d45e,Projetos de extensão 2021,https://dados.iff.edu.br/dataset/4da258a0-f0c7-40cb-8971-bfb7e0c7d45e,projetos_pesquisa,119,projetos_pesquisa
+C042,dados_gov_br,IFS,3405a571-f824-4534-9462-f9f69d2c6e92,Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/projetos-com-recursos-externos,grupos_pesquisa,28,grupos_pesquisa
+C043,portal_proprio,IFPA,c183e8c4-1cde-4488-af55-ca4fcd399aae,Laboratórios do IFPA,https://pda.ifpa.edu.br/dataset/c183e8c4-1cde-4488-af55-ca4fcd399aae,unidades,33,unidades
+C044,portal_proprio,UNIFESP,93b05220-e073-4b0f-bad3-3b3262f85597,Discentes Ingresso e Cursos,http://dadosabertos.unifesp.br/dataset/93b05220-e073-4b0f-bad3-3b3262f85597,cursos,251,cursos;discentes
+C045,portal_proprio,IFRN,4f19bb99-6fa5-41e7-b85b-eca052f3cc36,Projetos de Pesquisa,https://dados.ifrn.edu.br/dataset/4f19bb99-6fa5-41e7-b85b-eca052f3cc36,projetos_pesquisa,119,projetos_pesquisa
+C046,portal_proprio,UNIVASF,de04614b-614b-40a9-9c9d-d2b4704b703a,Quantitativo de inscrições em cursos de idiomas,http://dados.univasf.edu.br/dataset/de04614b-614b-40a9-9c9d-d2b4704b703a,cursos,251,cursos
+C047,dados_gov_br,IFRN,02f067b1-6e2f-4b58-85eb-d46e5139255f,Professor x Campus,https://dados.gov.br/dados/conjuntos-dados/professor-x-campus,docentes,262,docentes;unidades
+C048,portal_proprio,UFRN,8e0cb3ac-b6fa-48ef-a1ee-f2df0b893b72,Dados Sócio-Econômicos de Discentes,https://dados.ufrn.br/dataset/8e0cb3ac-b6fa-48ef-a1ee-f2df0b893b72,discentes,151,discentes
+C049,dados_gov_br,IFAL,e29cbb7b-8382-4f1f-ba55-83bb63a77797,Programa de Gestão e Desempenho (PGD),https://dados.gov.br/dados/conjuntos-dados/programa-de-gestao-e-desempenho-pgd,nao_academico,1649,
+C050,portal_proprio,UFRB,58415645-d7a1-436f-8150-3c7704837a93,Relação de Bolsistas PROPAAE - 2019,http://dados.ufrb.edu.br/dataset/58415645-d7a1-436f-8150-3c7704837a93,projetos_pesquisa,119,projetos_pesquisa
+C051,portal_proprio,UNIFESSPA,1d875428-8400-4644-9ce6-099dc4d45230,Relação dos grupos de pesquisa,https://dados.unifesspa.edu.br/dataset/1d875428-8400-4644-9ce6-099dc4d45230,grupos_pesquisa,11,grupos_pesquisa
+C052,dados_gov_br,IFSUDESTEMG,af0ecf15-279d-488f-912a-52c0f813adde,Monografias,https://dados.gov.br/dados/conjuntos-dados/monografias,monografias,8,monografias
+C053,dados_gov_br,UFTM,3272cf41-6c31-474d-8415-760a1ea80dca,Cursos ofertados pelo Cefores,https://dados.gov.br/dados/conjuntos-dados/cursos-ofertados-pelo-cefores,cursos,296,cursos
+C054,portal_proprio,UFAM,3a693d49-edd4-4e51-b382-18b00be7eeca,Grupos de Pesquisa da UFAM certificados no CNPq,https://dadosabertos.ufam.edu.br/dataset/3a693d49-edd4-4e51-b382-18b00be7eeca,grupos_pesquisa,11,grupos_pesquisa
+C055,dados_gov_br,UFAM,448ae0cb-9714-4f50-be62-9d4264da88f0,"Discentes ""jubilados"" nos cursos de graduação",https://dados.gov.br/dados/conjuntos-dados/discentes-jubilados-nos-cursos-de-graduacao,cursos,296,cursos;discentes
+C056,portal_proprio,UNB,517349f4-ac72-4258-aa01-775115196be8,Unidade,https://dados.unb.br/dataset/517349f4-ac72-4258-aa01-775115196be8,unidades,33,unidades
+C057,dados_gov_br,IFAL,7d87026c-4634-4366-a6c2-9895e763d1d8,"Banco de TCC, monografias, teses e dissertações",https://dados.gov.br/dados/conjuntos-dados/banco-de-tcc-monografias-teses-e-dissertacoes,monografias,8,monografias
+C058,dados_gov_br,IFTM,4637afc6-72f2-4b9d-b9c0-4e78724f0e86,Cursos e minicursos de extensão,https://dados.gov.br/dados/conjuntos-dados/cursos-e-minicursos-de-extensao,cursos,296,cursos
+C059,dados_gov_br,IFPR,83b2ee96-b309-4665-84c0-581e9292e3b2,Registro de Diplomas,https://dados.gov.br/dados/conjuntos-dados/registro-de-diplomas1,nao_academico,1649,
+C060,dados_gov_br,UFMG,38dc6e76-f746-4edf-bf72-69312214a2a9,Assistência Estudantil,https://dados.gov.br/dados/conjuntos-dados/assistencia-estudantil-ufmg,nao_academico,1649,
+C061,portal_proprio,UFMA,884b4d69-428b-457e-91c2-3e86f8bc2852,Defesas de Dissertação e Tese,https://dadosabertos.ufma.br/dataset/884b4d69-428b-457e-91c2-3e86f8bc2852,monografias,6,monografias
+C062,portal_proprio,UFMT,9d224499-c008-4745-a275-ee9262600141,ATA CONSUNI 403/2025,https://dados.ufmt.br/dataset/9d224499-c008-4745-a275-ee9262600141,nao_academico,1225,
+C063,portal_proprio,UNIVASF,0584a303-50cd-4bdd-9c74-76fe04e41d13,Bolsistas PIBIC-EM,http://dados.univasf.edu.br/dataset/0584a303-50cd-4bdd-9c74-76fe04e41d13,projetos_pesquisa,119,projetos_pesquisa
+C064,portal_proprio,UFRN,5a430fa2-a29a-457d-94a5-269281c4c885,Unidades Acadêmicas,https://dados.ufrn.br/dataset/5a430fa2-a29a-457d-94a5-269281c4c885,unidades,33,unidades
+C065,dados_gov_br,UNB,c8ebe50f-8b72-4cf5-9f09-adaea013d0e7,BOLSISTAS DE INICIAÇÃO CIENTÍFICA UnB,https://dados.gov.br/dados/conjuntos-dados/bolsistas-de-iniciacao-cientifica-unb,projetos_pesquisa,164,projetos_pesquisa
+C066,portal_proprio,UTFPR,b62fe0e9-863f-44f0-bc4f-25d800e50bbf,Grupo de Pesquisa da Pós Graduação,http://dados.utfpr.edu.br/dataset/b62fe0e9-863f-44f0-bc4f-25d800e50bbf,grupos_pesquisa,11,grupos_pesquisa
+C067,dados_gov_br,UFU,7ae6bbc4-63b5-4e17-b71f-70a5db9fb35a,Servidores inativos - UFU,https://dados.gov.br/dados/conjuntos-dados/servidores-inativos---ufu,docentes,262,docentes
+C068,portal_proprio,IFBA,4f9103e2-a020-4e2e-91b0-6efd70978b95,Cursos Ofertados-Graduação,https://dadosabertos.ifba.edu.br/dataset/4f9103e2-a020-4e2e-91b0-6efd70978b95,cursos,251,cursos
+C069,dados_gov_br,IFRS,c2857fb2-9215-458e-a226-d405d4fe88bd,Bolsas de Extensão,https://dados.gov.br/dados/conjuntos-dados/bolsas-de-extensao,nao_academico,1649,
+C070,dados_gov_br,UNIVASF,07ec122d-c3fe-455c-ab3b-c610bd40146e,Bolsistas PIBIC-EM,https://dados.gov.br/dados/conjuntos-dados/bolsistas-pibic-em,projetos_pesquisa,164,projetos_pesquisa
+C071,dados_gov_br,IFNMG,8f45b764-2261-4bbb-9721-27fb1d19043d,Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ifnmg,grupos_pesquisa,28,grupos_pesquisa
+C072,dados_gov_br,UFVJM,1d1513bd-2b5b-4fe0-abbf-e03e071dc38a,Quadro de referência de servidores docentes,https://dados.gov.br/dados/conjuntos-dados/quadro-de-referencia-de-servidores-docentes,docentes,262,docentes
+C073,dados_gov_br,IFSULDEMINAS,bd74e0ab-f71c-419a-ba8d-90f05422c89d,Cargos e Funções (Descontinuado),https://dados.gov.br/dados/conjuntos-dados/cargos-e-funcoes,nao_academico,1649,
+C074,dados_gov_br,UFAM,f825564a-fd94-4d76-b1a2-e252871fe79b,Downloads de teses e dissertações na TEDE,https://dados.gov.br/dados/conjuntos-dados/downloads-de-teses-e-dissertacoes-na-tede,monografias,8,monografias
+C075,dados_gov_br,UFF,918cb2b1-0cf8-4d58-becb-a2adff0e7ae9,Concursos de docentes,https://dados.gov.br/dados/conjuntos-dados/concursos2,docentes,262,docentes
+C076,portal_proprio,IFRR,dfe82e10-95b0-4d0f-a318-e43b88bed69f,Servidores do IFRR,https://dados.ifrr.edu.br/dataset/dfe82e10-95b0-4d0f-a318-e43b88bed69f,docentes,206,docentes
+C077,portal_proprio,IFBA,862c0178-ec3b-432d-a337-51067962ded0,Bolsas por modalidade e fonte de fomento 2020,https://dadosabertos.ifba.edu.br/dataset/862c0178-ec3b-432d-a337-51067962ded0,nao_academico,1225,
+C078,dados_gov_br,IFSUDESTEMG,97f8b026-7d09-407d-a377-eb82a5066f52,Extensão,https://dados.gov.br/dados/conjuntos-dados/projetos-extensao1,nao_academico,1649,
+C079,dados_gov_br,UFU,92b771bb-50b4-48fe-bbc5-58ef9536dedb,Bolsistas PROEXC - UFU,https://dados.gov.br/dados/conjuntos-dados/bolsistas-proexc---ufu,projetos_pesquisa,164,projetos_pesquisa
+C080,portal_proprio,IFAL,4dba4faf-5137-48a9-9e22-f21c9c6f1241,Servidores beneficiados pelo programa de incentivo à qualificação,https://dadosabertos.ifal.edu.br/dataset/4dba4faf-5137-48a9-9e22-f21c9c6f1241,docentes,206,docentes
+C081,portal_proprio,UFCA,d2d72df9-b0bb-487a-952d-4e8688506e86,Lista de requisição de materiais,https://dados.ufca.edu.br/dataset/d2d72df9-b0bb-487a-952d-4e8688506e86,nao_academico,1225,
+C082,dados_gov_br,UFJF,4cf131fb-e710-4895-91ce-ac481e0e3a58,Bolsas de graduação,https://dados.gov.br/dados/conjuntos-dados/bolsas-de-graduao,nao_academico,1649,
+C083,portal_proprio,UFMG,04ad7676-c58f-4b61-987e-de92b288d2cf,Dados de Educação Superior,https://dados.ufmg.br/dataset/04ad7676-c58f-4b61-987e-de92b288d2cf,discentes,151,discentes
+C084,portal_proprio,UNIFESP,fc108ba6-cf2b-480d-9d2b-81faee193a6f,Telefones e e-mails Unidades,http://dadosabertos.unifesp.br/dataset/fc108ba6-cf2b-480d-9d2b-81faee193a6f,unidades,33,unidades
+C085,portal_proprio,UFOP,5bf7be63-4ca3-4a7d-8450-12ed5bc672c3,Grupos de Pesquisa,http://dados.ufop.br/dataset/5bf7be63-4ca3-4a7d-8450-12ed5bc672c3,grupos_pesquisa,11,grupos_pesquisa
+C086,dados_gov_br,UFMA,884b4d69-428b-457e-91c2-3e86f8bc2852,Defesas de Dissertação e Tese,https://dados.gov.br/dados/conjuntos-dados/defesas-de-dissertacao-e-tese,monografias,8,monografias
+C087,portal_proprio,UFPEL,83aefcf1-79ac-49fc-826c-949a28288a3a,UFPEL - Projetos de Extensão,http://dados.ufpel.edu.br/dataset/83aefcf1-79ac-49fc-826c-949a28288a3a,projetos_pesquisa,119,projetos_pesquisa
+C088,dados_gov_br,UFRR,a943e72c-2480-4b91-8cbc-80da7ed67465,Eleições UFRR,https://dados.gov.br/dados/conjuntos-dados/eleicoes-ufrr,nao_academico,1649,
+C089,dados_gov_br,IFB,643ba258-1752-438c-8f57-ac1f5e4b04f7,Alunos Certificados/Diplomados IFB,https://dados.gov.br/dados/conjuntos-dados/alunos-certificadosdiplomados-ifb,discentes,236,discentes
+C090,dados_gov_br,IFFAR,929afcaf-50e2-4846-bd5d-a9eae84a88e9,Membros dos Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/membros-dos-grupos-de-pesquisa-iffar,grupos_pesquisa,28,grupos_pesquisa
+C091,dados_gov_br,UFOB,6ae3b080-6bd9-4044-8b53-6ef76c57f243,Estudantes matriculados e ativos,https://dados.gov.br/dados/conjuntos-dados/estudantes-matriculados-e-ativos,discentes,236,discentes
+C092,dados_gov_br,IFSP,1619bbd7-9d38-4334-887e-adcf0ac3f9d1,Orçamento sob responsabilidade do Campus,https://dados.gov.br/dados/conjuntos-dados/orcamento-sob-responsabilidade-do-campus,unidades,58,unidades
+C093,portal_proprio,UFRB,2d68bc45-543e-48b4-bb70-88982ed4a41f,Lista das Resoluções emitidas pelos Conselhos,http://dados.ufrb.edu.br/dataset/2d68bc45-543e-48b4-bb70-88982ed4a41f,nao_academico,1225,
+C094,dados_gov_br,IFG,afad27aa-a964-4e6d-87f4-28fbbb01dd32,Auxílios Estudantis (in19),https://dados.gov.br/dados/conjuntos-dados/auxlios-estudantis,nao_academico,1649,
+C095,portal_proprio,UFCA,99960371-b509-4df4-b8f4-cec8b13995e5,Estrutura organizacional (Controle setorial)(Todos),https://dados.ufca.edu.br/dataset/99960371-b509-4df4-b8f4-cec8b13995e5,nao_academico,1225,
+C096,portal_proprio,IFTM,281875be-a03a-4194-84a4-4681932ad411,Acompanhamento de egressos,https://dadosabertos.iftm.edu.br/dataset/281875be-a03a-4194-84a4-4681932ad411,discentes,151,discentes
+C097,dados_gov_br,UFV,6bf35789-e528-46db-9c44-d1b810d056f5,Teses e dissertações,https://dados.gov.br/dados/conjuntos-dados/teses-e-dissertacoes-ufv,monografias,8,monografias
+C098,dados_gov_br,UFVJM,e4919f5f-a990-494b-9304-bdf57cfdd420,Plano de contratações anual,https://dados.gov.br/dados/conjuntos-dados/plano-de-contrataes-anual,nao_academico,1649,
+C099,portal_proprio,IFAL,d447ea92-0b84-46da-820d-0454c390c3a7,"Ações inclusivas, afirmativas e de diversidade para discentes",https://dadosabertos.ifal.edu.br/dataset/d447ea92-0b84-46da-820d-0454c390c3a7,docentes,206,discentes;docentes
+C100,dados_gov_br,UFOB,c94097d7-1c86-457e-a8f8-568573369f63,Solicitações Serviço de Informação ao Cidadão (e-Sic),https://dados.gov.br/dados/conjuntos-dados/solicitacoes-servico-de-informacao-ao-cidadao-e-sic,nao_academico,1649,
