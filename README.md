@@ -129,8 +129,9 @@ python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir res
 ```
 
 Com a variável definida, o `coletar.sh` inclui essa etapa automaticamente, e o `diagnostico.py` cruza
-portal próprio com dados.gov.br. Revise `correspondencia.csv`: as linhas marcadas `revisar` ou
-`sem_correspondencia` indicam casamento incerto entre a instituição e a organização do portal.
+portal próprio com dados.gov.br. A organização de cada instituição no portal está em
+`dados/orgs_dados_gov_br.csv`, revisada manualmente (hospitais da EBSERH e nomes antigos, como CEFET-MG para a
+UFCI-MG, enganam a correspondência automática). Instituições novas no universo precisam ser acrescentadas ali.
 
 ## Planos de Dados Abertos (painel da CGU)
 

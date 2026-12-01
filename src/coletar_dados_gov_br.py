@@ -8,11 +8,15 @@ Uso:
     export DADOS_GOV_BR_CHAVE='...'
     python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir resultados/<data>/dados_gov_br
 
+A organização de cada instituição vem de dados/orgs_dados_gov_br.csv (sigla -> slug da organização no
+portal), revisado manualmente. Instituições fora dessa tabela usam a correspondência automática por nome
+(palavra inteira, excluindo hospitais da EBSERH) e depois por sigla; revise e acrescente-as à tabela.
+
 Saídas:
     organizacoes.csv     todas as organizações listadas pelo portal (para conferência)
-    correspondencia.csv  instituição do universo -> organização no portal (revisar as marcadas "revisar")
-    conjuntos.csv        conjuntos de dados das organizações correspondentes
-    resumo.csv           por instituição: tem organização, n.º de conjuntos, atualizados, última atualização
+    correspondencia.csv  instituição do universo -> organização no portal e critério usado
+    conjuntos.csv        conjuntos de dados, com dados_abertos=True/False (abertos ou só catalogados)
+    resumo.csv           por instituição: organização, conjuntos abertos e não abertos, atualizados
 
 Documentação da API: https://dados.gov.br/swagger-ui/index.html
 """
@@ -73,15 +77,27 @@ def paginar(path, params, chave, max_paginas=500):
     return itens
 
 
-def corresponder(inst, orgs):
-    """Organização do portal para uma instituição: por nome completo e, depois, pela sigla."""
+EXCLUIR = re.compile(r"ebserh|hospital")
+
+
+def corresponder(inst, orgs, tabela):
+    """Organização do portal: tabela revisada; senão nome (palavra inteira) e, depois, sigla."""
+    sigla_orig = inst["sigla"]
+    if sigla_orig in tabela:
+        slug = tabela[sigla_orig]
+        if not slug:
+            return None, "tabela: sem organização"
+        org = next((o for o in orgs if o.get("nome") == slug), None)
+        return (org, "tabela") if org else (None, f"tabela: slug {slug} não encontrado; revisar")
     nome = sem_acento(inst["nome"])
-    sigla = sem_acento(inst["sigla"])
+    sigla = sem_acento(sigla_orig)
     cands = []
     for o in orgs:
         tit = sem_acento(o.get("titulo") or o.get("nome"))
         slug = sem_acento(o.get("nome"))
-        if tit == nome or nome in tit:
+        if EXCLUIR.search(tit):
+            continue
+        if tit == nome or re.search(rf"\b{re.escape(nome)}\b(?! d[oe] )", tit):
             cands.append((0, o))
         elif re.search(rf"\b{re.escape(sigla)}\b", f"{tit} {slug.replace('-', ' ')}"):
             cands.append((1, o))
@@ -108,6 +124,10 @@ def main():
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     universo = list(csv.DictReader(open(a.universo, encoding="utf-8")))
+    tabela = {}
+    caminho_tabela = Path(a.universo).with_name("orgs_dados_gov_br.csv")
+    if caminho_tabela.exists():
+        tabela = {r["sigla"]: r["org_nome"].strip() for r in csv.DictReader(open(caminho_tabela, encoding="utf-8"))}
 
     print("Listando organizações do portal...")
     orgs = paginar("/organizacao", {}, chave)
@@ -120,25 +140,33 @@ def main():
 
     corresp, resumo, conjuntos = [], [], []
     for i, inst in enumerate(universo, 1):
-        org, criterio = corresponder(inst, orgs)
+        org, criterio = corresponder(inst, orgs, tabela)
         corresp.append({"sigla": inst["sigla"], "nome": inst["nome"], "criterio": criterio,
                         "org_id": (org or {}).get("id", ""), "org_nome": (org or {}).get("nome", ""),
                         "org_titulo": (org or {}).get("titulo", ""),
                         "org_qtd_conjuntos": (org or {}).get("qtdConjuntoDeDados", "")})
         lista = []
         if org and org.get("id"):
-            lista = paginar("/conjuntos-dados", {"idOrganizacao": org["id"]}, chave)
+            for aberto in ("true", "false"):
+                parte = paginar("/conjuntos-dados", {"idOrganizacao": org["id"], "dadosAbertos": aberto}, chave)
+                for c in parte:
+                    c["_aberto"] = aberto == "true"
+                lista += parte
             for c in lista:
                 conjuntos.append({
                     "sigla": inst["sigla"], "org_id": org["id"], "id": c.get("id"),
+                    "dados_abertos": c["_aberto"],
                     "titulo": c.get("title"), "nome": c.get("nome"), "catalogacao": c.get("catalogacao"),
                     "ultima_alteracao_metadados": c.get("ultimaAlteracaoMetadados"),
                     "ultima_atualizacao_dados": c.get("ultimaAtualizacaoDados"),
                     "is_atualizado": c.get("isAtualizado"), "data_coleta": agora})
         datas = sorted(str(c.get("ultimaAtualizacaoDados")) for c in lista if c.get("ultimaAtualizacaoDados"))
         resumo.append({"sigla": inst["sigla"], "tipo": inst.get("tipo", ""), "situacao": inst.get("situacao", ""),
-                       "tem_organizacao": bool(org), "criterio": criterio, "n_conjuntos": len(lista),
-                       "n_atualizados": sum(1 for c in lista if c.get("isAtualizado") is True),
+                       "tem_organizacao": bool(org), "criterio": criterio,
+                       "org_qtd_conjuntos": (org or {}).get("qtdConjuntoDeDados", ""),
+                       "n_conjuntos": sum(1 for c in lista if c["_aberto"]),
+                       "n_conjuntos_nao_abertos": sum(1 for c in lista if not c["_aberto"]),
+                       "n_atualizados": sum(1 for c in lista if c["_aberto"] and c.get("isAtualizado") is True),
                        "ultima_atualizacao_dados": datas[-1] if datas else "", "data_coleta": agora})
         print(f"[{i}/{len(universo)}] {inst['sigla']}: {criterio} - {len(lista)} conjuntos")
 
