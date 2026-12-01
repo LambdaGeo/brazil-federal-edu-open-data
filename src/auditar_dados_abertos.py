@@ -41,6 +41,7 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 MAX_BYTES = 20 * 1024 * 1024  # limite de download por arquivo
+MAX_SEGUNDOS_DOWNLOAD = 120  # limite de tempo total por arquivo (servidores lentos enviam aos poucos)
 HEADERS = {"User-Agent": "LambdaGeo-dados-abertos-audit/0.1"}
 
 
@@ -541,7 +542,7 @@ NOTAS_COL = {'ifce/discentes': 'IFCE(discentes) está com o erro http.client.Inc
 
 CAMPOS = [
     "data_coleta", "instituicao", "colecao", "consumer", "url_alvo", "anotacao_config",
-    "status", "http_status", "ssl_invalido", "tempo_resposta_s",
+    "status", "http_status", "ssl_invalido", "tempo_resposta_s", "tempo_download_s",
     "formato", "criado", "ultima_modificacao", "tamanho_bytes",
     "total_registros", "n_colunas", "pct_celulas_vazias",
     "campos_canonicos_total", "campos_canonicos_achados", "cobertura_canonica",
@@ -675,12 +676,23 @@ def auditar_arquivo(base, params, colecao, mapeamento, amostra):
     row["ultima_modificacao"] = r.headers.get("Last-Modified")
     row["tamanho_bytes"] = r.headers.get("Content-Length")
     buf, completo = io.BytesIO(), True
-    for chunk in r.iter_content(1 << 16):
-        buf.write(chunk)
-        if buf.tell() >= MAX_BYTES:
-            completo = False
-            break
+    inicio = time.time()
+    try:
+        for chunk in r.iter_content(1 << 16):
+            buf.write(chunk)
+            if buf.tell() >= MAX_BYTES:
+                completo = False
+                break
+            if time.time() - inicio > MAX_SEGUNDOS_DOWNLOAD:
+                completo = False
+                row["erro"] = f"download interrompido após {MAX_SEGUNDOS_DOWNLOAD} s"
+                break
+    except requests.exceptions.RequestException as e:
+        r.close()
+        row.update(status="erro_conexao", erro=f"erro_conexao durante o download: {type(e).__name__}")
+        return row
     r.close()
+    row["tempo_download_s"] = round(time.time() - inicio, 1)
     buf.seek(0)
 
     try:
