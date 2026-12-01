@@ -1,4 +1,4 @@
-# Diagnóstico — rodada 2026-12-01
+# Diagnóstico — rodada 2026-12-01-r2
 
 Instituições em funcionamento: 110 (71 universidades, 39 institutos). Fora do denominador: UFESPORTE, UFFN, UNIND.
 
@@ -75,22 +75,22 @@ Macrocategorias dos grupos (um conjunto pode ter mais de uma):
 
 |          |   conjuntos |
 |:---------|------------:|
-| outros   |         536 |
-| gestao   |         439 |
-| ensino   |         318 |
-| extensao |          73 |
-| pesquisa |          61 |
+| gestao   |         799 |
+| ensino   |         307 |
+| pesquisa |         124 |
+| outros   |         120 |
+| extensao |          76 |
 
-Acadêmico pelos grupos: 450 de 1397 (32.2%).
+Acadêmico pelos grupos: 503 de 1397 (36.0%).
 
 Concordância com a classificação por palavras-chave (conjuntos com grupo):
 
 | grupos: acadêmico   |   False |   True |
 |:--------------------|--------:|-------:|
-| False               |     727 |    220 |
-| True                |     145 |    305 |
+| False               |     700 |    194 |
+| True                |     172 |    331 |
 
-Concordância simples: 73.9%; kappa de Cohen: 0.43.
+Concordância simples: 73.8%; kappa de Cohen: 0.44.
 
 Todos os nomes de grupo e a macrocategoria atribuída: diagnostico_grupos.csv
 

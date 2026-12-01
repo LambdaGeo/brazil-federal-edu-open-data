@@ -32,13 +32,19 @@ LICENCAS_VAZIAS = {"", "notspecified", "other-closed", "nan"}
 
 # Grupos CKAN (classificação da própria instituição) -> macrocategorias. A ordem importa: a primeira que casar.
 MACRO_GRUPOS = [
-    ("ensino", r"ensino|gradua|educa|academ|\bcurso|\balun|discent|estudant|docent|professor|\bead\b|"
-               r"matricul|egress"),
-    ("pesquisa", r"pesquis|inova|cienci|tecnolog|iniciacao|pos-?gradua|stricto"),
-    ("extensao", r"extens|cultur|comunidade"),
-    ("gestao", r"admin|gest|recursos humanos|pesso|servidor|orcament|financ|licita|contrat|patrimon|"
-               r"institucional|governan|transparen|planejament|infraestrutura|compra|despesa|receita|"
-               r"auditoria|ouvidoria|obras|almoxarif"),
+    # casos que os termos temáticos classificariam errado
+    ("gestao", r"tecnologia da informacao|\bti\b|avaliac\w* institucion|registro de preco"),
+    # siglas de pró-reitorias e unidades primeiro, porque são mais específicas que os termos temáticos
+    ("pesquisa", r"\b(prppi|proppi|proeppi|prpg|propesp|propg|prpi|propit|ppgi)\b|pesquis|inova|cienci|"
+                 r"tecnolog|iniciacao|pos-?gradua|stricto|incubadora|maker"),
+    ("extensao", r"\b(proex|proexc|proext|proec)\b|extens|cultur|comunidade"),
+    ("ensino", r"\b(proen|prograd|preg|proeg|prgrad)\b|ensino|gradua|educa|academ|\bcurso|\balun|discent|"
+               r"estudant|docent|professor|\bead\b|matricul|egress|estagio|processo seletivo|candidato|vestibular"),
+    ("gestao", r"\b(proad|prdi|progeti|dgp|progep|progesp|proplan|consepe|consuni|consad|compec|ascom|cppad)\b|"
+               r"conselho|admin|gest|recursos humanos|pesso|servidor|terceiriz|orcament|financ|licita|contrat|"
+               r"convenio|patrimon|institucional|governan|transparen|planejament|infraestrutura|compra|despesa|"
+               r"receita|diaria|auditoria|ouvidoria|corregedor|obras|almoxarif|materia|protocolo|frota|concurso|"
+               r"arquivo|comunicac"),
 ]
 ACADEMICAS_MACRO = {"ensino", "pesquisa", "extensao"}
 
