@@ -1,5 +1,44 @@
 {
   "instituicoes": {
+    "ifac": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ifac.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource": "https://dados.ifac.edu.br/dataset/a527c88e-1390-43ff-af48-8496f1935eb2/resource/f249c829-441d-45fe-b22a-48fafc03c4e3/download/relatorio_dados_abertos-servidor-x-cargo-ocupado-jan-2025-a-jun-2025.ods",
+          "data_type": "ods",
+          "_titulo": "Servidor X cargo ocupado jan 2025 a jun 2025 / Relatório_Dados_Abertos - Servidor X cargo ocupado jan 2025 a jun 2025.ods"
+        },
+        "discentes": {
+          "resource": "https://dados.ifac.edu.br/dataset/24ee089a-69bd-45c3-add8-927b28b6465e/resource/13ffa7d1-5f65-45c3-9811-a169c3d4c9cf/download/dados-abertos-acompanhamento-egressos-jan-a-dez-2022.csv.csv",
+          "data_type": "csv",
+          "_titulo": "Egressos / ACOMPANHAMENTO DE EGRESSOS 2022"
+        },
+        "cursos": {
+          "resource": "https://dados.ifac.edu.br/dataset/475f3d32-162e-4eb7-9dad-ffa94037e773/resource/ddc0fcaa-a551-4f5d-963e-ae28d17a53a9/download/cursos-de-pos-graduacao2025-.xlsx.ods",
+          "data_type": "ods",
+          "_titulo": "Cursos de Pós-Graduação 2025 / cursos-de-pos-graduacao2025 .xlsx.ods"
+        }
+      }
+    },
+    "ifal": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dadosabertos.ifal.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "e99b7125-44e5-4acd-877d-5ff46b07962c",
+          "_titulo": "Servidores com licença capacitação / Servidores com licença capacitação"
+        },
+        "discentes": {
+          "resource_id": "0434b6f3-f034-4887-b2e6-21fadb2bf07d",
+          "_titulo": "Exames de seleção de discentes / Cursos Superiores"
+        },
+        "cursos": {
+          "resource_id": "0434b6f3-f034-4887-b2e6-21fadb2bf07d",
+          "_titulo": "Exames de seleção de discentes / Cursos Superiores"
+        }
+      }
+    },
     "ifba": {
       "consumer": "CkanConsumer",
       "main_url": "https://dadosabertos.ifba.edu.br",
@@ -116,6 +155,42 @@
         }
       }
     },
+    "ifpi": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ifpi.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource": "https://dados.ifpi.edu.br/dataset/920d657e-7dda-4514-a31d-23b0146bd05a/resource/3061e40e-e49d-4f43-b9d5-af93b60daf5e/download/conjunto-dados.csv",
+          "data_type": "csv",
+          "_titulo": "Relação de Servidores / relacao-servidores.csv"
+        },
+        "cursos": {
+          "resource_id": "43ec37bb-ebc8-48f3-803b-26df7ffb9d86",
+          "_titulo": "Cursos Ofertados / Dados em ODS - 2026"
+        }
+      }
+    },
+    "ifpr": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dadosabertos.ifpr.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource": "https://dadosabertos.ifpr.edu.br/dataset/bc0a883c-80fe-444d-9f7e-f8105843960b/resource/7a060965-7b0c-4e09-8cdd-1e7555f39070/download/2026-outubro-afastamentos-vigentes-acervo.csv",
+          "data_type": "csv",
+          "_titulo": "Afastamento de servidores / Afastamentos de servidores para pós-graduação"
+        },
+        "discentes": {
+          "resource": "https://drive.google.com/file/d/1QQGxkTo2t6M5oww7IxiZx9V7cQFycxDj/view?usp=sharing",
+          "data_type": "csv",
+          "_titulo": "Alunos: Matrículas e Cursos / Base de Dados"
+        },
+        "cursos": {
+          "resource": "https://dadosabertos.ifpr.edu.br/dataset/d0a0578a-5cc5-4284-817d-fab54669c729/resource/21c97189-a11b-4812-b9b5-0a5b019a3760/download/propriedade-intelectual-2024.csv",
+          "data_type": "csv",
+          "_titulo": "Cursos de Pós-graduação / Cursos de Pós-Graduação"
+        }
+      }
+    },
     "ifrn": {
       "consumer": "CkanConsumer",
       "main_url": "https://dados.ifrn.edu.br",
@@ -167,6 +242,24 @@
           "resource": "https://dados.ifsc.edu.br/dataset/b666f603-a247-49dc-bb01-7b535ff21877/resource/43cb5ace-9e19-4d93-8b47-5f964e796d5c/download/ifsc_dados_abertos_matriculas_2025.csv",
           "data_type": "csv",
           "_titulo": "Dados acadêmicos sobre as matrículas discentes realizadas no IFSC / IFSC_DADOS_ABERTOS_MATRICULAS_2025.csv"
+        }
+      }
+    },
+    "ifsudestemg": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ifsudestemg.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "d0781cf7-69e7-46a2-846b-715d82cae367",
+          "_titulo": "Servidores / Servidores"
+        },
+        "discentes": {
+          "resource_id": "631bd4df-5406-47fb-bf39-9bd819234172",
+          "_titulo": "Assistência ao Estudante / Assistência ao Estudante"
+        },
+        "cursos": {
+          "resource_id": "0cf7ba06-7d13-43d7-b07a-43fffce4faf3",
+          "_titulo": "Stricto Sensu / Turmas Curso Stricto Sensu"
         }
       }
     },
@@ -350,6 +443,26 @@
         }
       }
     },
+    "ufes": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ufes.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "07fa5ab0-4a15-4444-a028-8ea9afb779de",
+          "_titulo": "Dados cadastrais dos docentes / Docentes - 11/2026"
+        },
+        "discentes": {
+          "resource": "https://dados.ufes.br/dataset/37ba75f0-333d-475a-b60a-8b87ac7e2129/resource/4d0f8d2a-039e-4d5a-abca-3862461a33b9/download/alunos.csv",
+          "data_type": "csv",
+          "_titulo": "Dados cadastrais dos alunos / Alunos - 2026/2"
+        },
+        "cursos": {
+          "resource": "https://dados.ufes.br/dataset/37ba75f0-333d-475a-b60a-8b87ac7e2129/resource/4d0f8d2a-039e-4d5a-abca-3862461a33b9/download/alunos.csv",
+          "data_type": "csv",
+          "_titulo": "Dados cadastrais dos alunos / Alunos - 2026/2"
+        }
+      }
+    },
     "uff": {
       "consumer": "CkanConsumer",
       "main_url": "https://dados.uff.br",
@@ -524,6 +637,24 @@
         }
       }
     },
+    "ufpe": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ufpe.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "18f14cf2-aa4d-4c29-a2e1-be84187ff5f5",
+          "_titulo": "Servidores / servidores-geral-ufpe-2025.csv"
+        },
+        "discentes": {
+          "resource_id": "35d1b3fc-90ae-4f01-b3a3-02d96c6115ab",
+          "_titulo": "Inscrições SISU / discentes-ingressos-sisu-2026-ufpe.csv"
+        },
+        "cursos": {
+          "resource_id": "4763d18f-1c39-45c4-b145-47fdd8d80551",
+          "_titulo": "Cursos de pós-graduação / cursos-pos-graduacao-2026-ufpe.csv"
+        }
+      }
+    },
     "ufpel": {
       "consumer": "CkanConsumer",
       "main_url": "http://dados.ufpel.edu.br",
@@ -542,24 +673,38 @@
         }
       }
     },
-    "ufs": {
+    "ufrb": {
       "consumer": "CkanConsumer",
-      "main_url": "https://dados.ufs.br",
+      "main_url": "http://dados.ufrb.edu.br",
       "colecoes": {
-        "docentes": {
-          "resource": "https://dados.ufs.br/dataset/servidores/resource/ser-xlsx-servidores-ativos/download/ser-xlsx-servidores-ativos.xlsx",
-          "data_type": "xls",
-          "_titulo": "SERVIDORES / Servidores Ativos"
-        },
         "discentes": {
-          "resource": "https://dados.ufs.br/dataset/discentes_graduacao/resource/dis-csv-discentes-de-graduacao-de-2011/download/dis-csv-discentes-de-graduacao-de-2011.csv",
-          "data_type": "csv",
-          "_titulo": "DISCENTES DE GRADUAÇÃO / Discentes de Graduação de 2011"
+          "resource": "https://dados.ufrb.edu.br/dataset/583bcabc-ebc8-4bc5-a56e-2e709555fbee/resource/1ffd4428-b590-434c-91a9-472763f0736d/download/consulta-geral-discente-graduacao-1.xls-plan1.csv",
+          "data_type": "xls",
+          "_titulo": "Consulta Geral Discente GRADUAÇÃO / Consulta Geral Discente GRADUAÇÃO.xls"
         },
         "cursos": {
-          "resource": "https://dados.ufs.br/dataset/cursos/resource/cur-xlsx-cursos-da-ufs/download/cur-xlsx-cursos-da-ufs.xlsx",
+          "resource": "https://dados.ufrb.edu.br/dataset/4dc0d39a-bc40-407d-b706-5e0d88bbeea5/resource/cd90d942-f3ae-4cd8-91f3-fe49d3f11579/download/notas-dos-cursos-em-avaliacoes_-enade-e-avaliacoes-in-loco.xlsx",
           "data_type": "xls",
-          "_titulo": "CURSOS DA UFS / Cursos da UFS"
+          "_titulo": "NOTAS DOS CURSOS EM AVALIAÇÃO IN LOCO e AVALIAÇÃO ENADE / NOTAS DOS CURSOS EM AVALIAÇÕES_ ENADE E AVALIAÇÕES IN LOCO.xlsx"
+        }
+      }
+    },
+    "ufrn": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.ufrn.br",
+      "colecoes": {
+        "docentes": {
+          "resource": "https://dados.ufrn.br/dataset/2e8d3459-1a3a-4e9a-8b7c-332d9e8fe00e/resource/7e4da4ea-8f31-492e-9bed-6f53e72bff17/download/indicadores-pesquisa-2018.csv",
+          "data_type": "csv",
+          "_titulo": "Indicadores de Pesquisa / Indicadores de Pesquisa de 2018"
+        },
+        "discentes": {
+          "resource_id": "f8ca9db0-857f-4329-963d-20cec1d4b7ae",
+          "_titulo": "Matrículas Em Componentes / Matrículas de 2025.2"
+        },
+        "cursos": {
+          "resource_id": "f8ca9db0-857f-4329-963d-20cec1d4b7ae",
+          "_titulo": "Matrículas Em Componentes / Matrículas de 2025.2"
         }
       }
     },
@@ -591,8 +736,8 @@
           "_titulo": "Funções Gratificadas / Funções Gratificadas"
         },
         "discentes": {
-          "resource_id": "bbbc1e9a-803b-4556-b641-dce55f6d7fa6",
-          "_titulo": "Docentes / Orientação de Monografia e TCC de Estudantes de Graduação "
+          "resource_id": "a1f3e7de-a3fb-4823-ac0a-f18d9a24e310",
+          "_titulo": "Alunos Matriculados / Alunos"
         },
         "cursos": {
           "resource_id": "dd6c0f14-8a5e-4616-891c-97b7c1f9e94d",
@@ -618,6 +763,42 @@
           "resource": "https://dados.unb.br/dataset/cbae3cab-650f-487e-b936-0a5576ff757b/resource/94137c3f-11cb-4e62-b019-9b01a3e1f62c/download/cursos-de-graduao-08-2024.csv",
           "data_type": "csv",
           "_titulo": "Cursos de Graduação / Cursos de Graduação 08-2024.csv"
+        }
+      }
+    },
+    "unifesp": {
+      "consumer": "CkanConsumer",
+      "main_url": "http://dadosabertos.unifesp.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "78a1eb3b-61c5-40ea-88b6-476c6b0432cd",
+          "_titulo": "Processos Disciplinares / Processos Disciplinares - out/2026"
+        },
+        "discentes": {
+          "resource_id": "2a38f467-08f5-47db-aedb-8a75043383f5",
+          "_titulo": "Auxílio Financeiro Discentes / Auxílio Financeiro a Discentes - Jul/26"
+        },
+        "cursos": {
+          "resource_id": "83a5acf9-819c-49ec-8840-6f506de602f8",
+          "_titulo": "Unidades Curriculares / Unidades Curriculares - Jul/26"
+        }
+      }
+    },
+    "unifesspa": {
+      "consumer": "CkanConsumer",
+      "main_url": "https://dados.unifesspa.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "1db79b95-ebb7-4d54-baca-18380dd834fd",
+          "_titulo": "Relação de servidores: cargos de chefia / Relação de servidores: cargos de chefia - Setembro 2026"
+        },
+        "discentes": {
+          "resource_id": "2d421723-d7d7-49a0-b08d-e7895234c9d8",
+          "_titulo": "Alunos com deficiência / Alunos com deficiência_ 2025_(2º Sem)"
+        },
+        "cursos": {
+          "resource_id": "98687a19-fe91-4bbb-830e-b711c99a0aab",
+          "_titulo": "Turmas de Graduação - [ano de ingresso + período de ingresso + curso] / Turmas de Graduação - 2025 (4º Tri)"
         }
       }
     },
@@ -685,6 +866,24 @@
           "resource": "https://dados.univasf.edu.br/dataset/48882b9a-10a7-44d5-b97f-65529ca4a008/resource/fab12c41-d477-4f14-b06b-f7afff657d2a/download/08_08___2024_03_estagios-por-curso_dados-2020-a-2024.csv",
           "data_type": "csv",
           "_titulo": "Estágios por curso / 2024_03_Estágios por curso_dados 2020 a 2024.csv"
+        }
+      }
+    },
+    "utfpr": {
+      "consumer": "CkanConsumer",
+      "main_url": "http://dados.utfpr.edu.br",
+      "colecoes": {
+        "docentes": {
+          "resource_id": "3475ec4b-c807-411f-a134-a07862eb403f",
+          "_titulo": "Dados dos servidores / Dados dos servidores da UTFPR"
+        },
+        "discentes": {
+          "resource_id": "06c98807-64e9-4939-9987-db15679fdd82",
+          "_titulo": "Alunos de graduação em Dupla-Diplomação / Alunos de graduação em Dupla Diplomação"
+        },
+        "cursos": {
+          "resource_id": "fd63c8e9-2295-4ee8-9e09-aaad17dc508d",
+          "_titulo": "Alunos Ativos Cursos de Graduação / Alunos ativos cursos de graduação"
         }
       }
     }
