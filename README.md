@@ -63,6 +63,8 @@ copy .env.exemplo .env        # e edite o .env no Bloco de Notas, colocando o to
 python coletar.py
 ```
 
+No **Git Bash** também funciona o `coletar.sh`; a ativação do ambiente é `source .venv/Scripts/activate`.
+
 Requisitos: Python 3.10 ou mais recente (no instalador, marque "Add python.exe to PATH") e Git. Se o PowerShell
 recusar o `activate`, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 

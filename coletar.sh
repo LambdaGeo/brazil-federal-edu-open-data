@@ -5,6 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# UTF-8 em todos os scripts Python (no Windows/Git Bash a saída por pipe usaria a codificação antiga)
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+
 # variáveis locais (ex.: DADOS_GOV_BR_CHAVE) — o .env não vai para o repositório
 if [ -f .env ]; then
   set -a; . ./.env; set +a
