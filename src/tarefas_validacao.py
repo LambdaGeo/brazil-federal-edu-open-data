@@ -8,7 +8,7 @@ Uso:
 
 Uma ou mais pessoas: importe a planilha de cada uma com --avaliador. Se dividiram as linhas, as partes são
 juntadas. Se classificaram as mesmas linhas, avaliar calcula a concordância entre elas (kappa) e grava as
-divergências em dados/validacao_divergencias.csv; depois da discussão, preencha a coluna "consenso" desse
+divergências em dados/validacao_divergencias.xlsx; na reunião de consenso, preencha as colunas amarelas desse
 arquivo e rode avaliar de novo: o consenso passa a ser a referência.
 
 gerar     sorteia a amostra da tarefa C (semente fixa), grava a classificação automática em
@@ -317,7 +317,7 @@ def importar(entrada, avaliador=None):
 
 
 # ---------------------------------------------------------------- avaliar
-DIVERGENCIAS = Path("dados/validacao_divergencias.csv")
+DIVERGENCIAS = Path("dados/validacao_divergencias.xlsx")
 COLS_HUM = ["id_amostra", "link_abre", "categoria_principal", "categoria_secundaria", "granularidade"]
 
 
@@ -371,24 +371,75 @@ def referencia_humana(out):
             f"{kappa_simples(list(ca), list(cb)):.2f}.",
             f"Acadêmico ou não: concordância {100 * (ca.map(acad) == cb.map(acad)).mean():.1f}%; kappa de Cohen "
             f"{kappa_simples(list(ca.map(acad)), list(cb.map(acad))):.2f}.", ""]
-    div = m[ca != cb]
-    consenso = {}
+    ga, gb = m[f"granularidade_{a_}"], m[f"granularidade_{b_}"]
+    out.insert(len(out) - 1, f"O que o conjunto traz: concordância {100 * (ga == gb).mean():.1f}%; kappa de Cohen "
+                             f"{kappa_simples(list(ga), list(gb)):.2f}.")
+    div = m[(ca != cb) | (ga != gb)]
+    traz_inv = {v: k for k, v in O_QUE_TRAZ.items()}
+    consenso_cat, consenso_traz = {}, {}
     if DIVERGENCIAS.exists():
-        antigo = pd.read_csv(DIVERGENCIAS, dtype=str).fillna("")
-        consenso = dict(zip(antigo.id_amostra, antigo.consenso))
-    pd.DataFrame({"id_amostra": div.id_amostra, f"categoria_{a_}": div[f"categoria_principal_{a_}"],
-                  f"categoria_{b_}": div[f"categoria_principal_{b_}"],
-                  "consenso": [consenso.get(i, "") for i in div.id_amostra]}).to_csv(DIVERGENCIAS, index=False)
-    pendentes = sum(1 for i in div.id_amostra if not consenso.get(i))
-    out += [f"Divergências: {len(div)} (em {DIVERGENCIAS}); sem consenso ainda: {pendentes}.", ""]
+        antigo = pd.read_excel(DIVERGENCIAS, dtype=str).fillna("")
+        consenso_cat = dict(zip(antigo.id_amostra, antigo.consenso_categoria))
+        consenso_traz = dict(zip(antigo.id_amostra, antigo.consenso_o_que_traz))
+    gab = pd.read_csv(GABARITO, dtype=str).set_index("id_amostra")
+    linhas_div = []
+    for _, r in div.iterrows():
+        i_ = r.id_amostra
+        cat_a, cat_b = r[f"categoria_principal_{a_}"], r[f"categoria_principal_{b_}"]
+        tr_a, tr_b = traz_inv.get(r[f"granularidade_{a_}"], ""), traz_inv.get(r[f"granularidade_{b_}"], "")
+        linhas_div.append({
+            "id_amostra": i_, "titulo": gab.titulo.get(i_, ""), "link": gab.link.get(i_, ""),
+            f"categoria_{a_}": cat_a, f"categoria_{b_}": cat_b,
+            "consenso_categoria": consenso_cat.get(i_) or (cat_a if cat_a == cat_b else ""),
+            f"o_que_traz_{a_}": tr_a, f"o_que_traz_{b_}": tr_b,
+            "consenso_o_que_traz": consenso_traz.get(i_) or (tr_a if tr_a == tr_b else ""),
+            "observacao": ""})
+    gravar_divergencias(linhas_div)
+    pendentes = sum(1 for l in linhas_div if not l["consenso_categoria"] or not l["consenso_o_que_traz"])
+    out += [f"Divergências: {len(div)} conjuntos (em {DIVERGENCIAS}); sem consenso ainda: {pendentes}.", ""]
     ref = m[["id_amostra", f"link_abre_{a_}", f"categoria_principal_{a_}", f"categoria_secundaria_{a_}",
              f"granularidade_{a_}"]].copy()
     ref.columns = COLS_HUM
-    ref["categoria_principal"] = [consenso.get(i) or c for i, c in zip(ref.id_amostra, ref.categoria_principal)]
+    ref["categoria_principal"] = [consenso_cat.get(i) or c for i, c in zip(ref.id_amostra, ref.categoria_principal)]
+    ref["granularidade"] = [O_QUE_TRAZ.get(consenso_traz.get(i, ""), g) for i, g in zip(ref.id_amostra, ref.granularidade)]
     if pendentes:
         out += [f"ATENÇÃO: {pendentes} divergências sem consenso; nelas, vale provisoriamente a classificação "
                 f"de {a_}.", ""]
     return ref
+
+
+def gravar_divergencias(linhas):
+    """Planilha da reunião de consenso: as duas respostas lado a lado e colunas amarelas para o consenso."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Divergências"
+    campos = list(linhas[0]) if linhas else ["id_amostra"]
+    ws.append(campos)
+    for c in ws[1]:
+        c.font, c.fill, c.border = NEGRITO, CABECALHO, BORDA
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+    for l in linhas:
+        ws.append([l[k] for k in campos])
+    n = len(linhas) + 1
+    preencher = {"consenso_categoria", "consenso_o_que_traz", "observacao"}
+    for row in ws.iter_rows(min_row=2, max_row=n):
+        for c in row:
+            campo = campos[c.column - 1]
+            c.font, c.border = FONTE, BORDA
+            c.fill = AMARELO if campo in preencher else CINZA
+            c.alignment = Alignment(wrap_text=campo in ("titulo", "observacao"), vertical="top")
+            if campo == "link" and c.value:
+                c.hyperlink, c.font = c.value, Font(name="Arial", size=10, color="0563C1", underline="single")
+    for j, campo in enumerate(campos, 1):
+        ws.column_dimensions[get_column_letter(j)].width = {"titulo": 40, "link": 30, "observacao": 40}.get(campo, 22)
+        opcoes = OPCOES_CATEGORIA if campo == "consenso_categoria" else (
+            list(O_QUE_TRAZ) if campo == "consenso_o_que_traz" else None)
+        if opcoes and n > 1:
+            dv = DataValidation(type="list", formula1='"' + ",".join(opcoes) + '"', allow_blank=True)
+            ws.add_data_validation(dv)
+            dv.add(f"{get_column_letter(j)}2:{get_column_letter(j)}{n}")
+    ws.freeze_panes = "C2"
+    wb.save(DIVERGENCIAS)
 
 
 def avaliar():

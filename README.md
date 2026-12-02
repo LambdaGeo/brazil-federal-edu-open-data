@@ -133,7 +133,7 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   python src/tarefas_validacao.py avaliar
   ```
   O `avaliar` calcula a concordância entre os avaliadores e grava as divergências em
-  `dados/validacao_divergencias.csv`; depois da reunião de consenso, preencha a coluna `consenso` e rode de novo.
+  `dados/validacao_divergencias.xlsx`; na reunião de consenso, preencha as colunas amarelas e rode de novo.
 - **Revisão da correspondência de colunas** (opcional): preencha `campo_revisado` em `dados/mapa_colunas.csv` e
   rode de novo `cobertura_canonica.py`; as revisões têm prioridade sobre as regras.
 
