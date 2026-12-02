@@ -20,6 +20,8 @@ def classe(status):
         return "Acessível e legível"
     if status in ("erro_conexao", "timeout"):
         return "Sem conexão ou tempo esgotado (inconclusivo)"
+    if status == "dominio_inexistente":
+        return "Domínio inexistente (portal desativado)"
     if status == "http_404":
         return "Recurso inexistente (404)"
     if str(status).startswith("http_5"):

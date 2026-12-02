@@ -29,10 +29,12 @@ import argparse
 import csv
 import io
 import json
+import socket
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
@@ -566,8 +568,18 @@ def fetch(url, params=None, stream=False, timeout=30, tries=2):
             err = "timeout"
         except requests.exceptions.RequestException as e:
             err = f"erro_conexao: {type(e).__name__}"
+            if not dominio_existe(url):  # portal desativado: falha definitiva, não instabilidade
+                return None, ssl_invalido, "dominio_inexistente: o nome do servidor não existe no DNS"
         time.sleep(2)
     return None, ssl_invalido, err
+
+
+def dominio_existe(url):
+    try:
+        socket.getaddrinfo(urlparse(url).hostname, 443)
+        return True
+    except (socket.gaierror, UnicodeError, TypeError):
+        return False
 
 
 def normaliza(cols):
