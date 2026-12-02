@@ -35,7 +35,7 @@ UFG,Universidade Federal de Goiás,Universidade,GO,em_funcionamento,ufg.br,https
 UFJ,Universidade Federal de Jataí,Universidade,GO,em_funcionamento,ufj.edu.br,,
 UFCAT,Universidade Federal de Catalão,Universidade,GO,em_funcionamento,ufcat.edu.br,,
 UFMT,Universidade Federal de Mato Grosso,Universidade,MT,em_funcionamento,ufmt.br,https://dados.ufmt.br/,portal do relatório 2023; config original apontava para a UFTM por engano
-UFR,Universidade Federal de Rondonópolis,Universidade,MT,em_funcionamento,ufr.edu.br,,
+UFR,Universidade Federal de Rondonópolis,Universidade,MT,em_funcionamento,ufr.edu.br,https://dados.ufr.edu.br,
 UFMS,Universidade Federal de Mato Grosso do Sul,Universidade,MS,em_funcionamento,ufms.br,https://dadosabertos.ufms.br,
 UFGD,Universidade Federal da Grande Dourados,Universidade,MS,em_funcionamento,ufgd.edu.br,http://dadosabertos.ufgd.edu.br,
 UFES,Universidade Federal do Espírito Santo,Universidade,ES,em_funcionamento,ufes.br,https://dados.ufes.br,
@@ -76,7 +76,7 @@ UFCI-RJ,Universidade Federal de Ciência e Inovação do Rio de Janeiro (ex-CEFE
 IFAC,Instituto Federal do Acre,Instituto,AC,em_funcionamento,ifac.edu.br,,
 IFAL,Instituto Federal de Alagoas,Instituto,AL,em_funcionamento,ifal.edu.br,https://dadosabertos.ifal.edu.br,
 IFAP,Instituto Federal do Amapá,Instituto,AP,em_funcionamento,ifap.edu.br,http://dados.ifap.edu.br,
-IFAM,Instituto Federal do Amazonas,Instituto,AM,em_funcionamento,ifam.edu.br,,
+IFAM,Instituto Federal do Amazonas,Instituto,AM,em_funcionamento,ifam.edu.br,https://portal.ifam.edu.br/acesso-%C3%A0-informa%C3%A7%C3%A3o/dados-abertos/,
 IFBA,Instituto Federal da Bahia,Instituto,BA,em_funcionamento,ifba.edu.br,https://dadosabertos.ifba.edu.br,
 IFBAIANO,Instituto Federal Baiano,Instituto,BA,em_funcionamento,ifbaiano.edu.br,https://ifbaiano.edu.br,
 IFCE,Instituto Federal do Ceará,Instituto,CE,em_funcionamento,ifce.edu.br,https://ifce.edu.br,
