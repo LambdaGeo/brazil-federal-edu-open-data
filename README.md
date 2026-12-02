@@ -1,225 +1,149 @@
-# Dados abertos nas instituições federais de ensino: persistência e qualidade (2020–2026)
+# Dados abertos nas instituições federais de ensino: diagnóstico dez anos após o Decreto 8.777/2016
 
-Código e resultados para reproduzir a auditoria de dados abertos das instituições federais de ensino
-brasileiras (universidades, institutos federais, CEFETs e UTFPR) usada no artigo
-um artigo (em avaliação) que faz um diagnóstico dos dados abertos dessas instituições dez anos após o
-Decreto 8.777/2016.
+Código, dados e resultados que reproduzem o artigo (em avaliação) que diagnostica os dados abertos das
+universidades e dos institutos federais brasileiros dez anos após o Decreto 8.777/2016.
 
-A pergunta do estudo: dez anos após o Decreto 8.777/2016, qual é o estado dos dados abertos das instituições
-federais de ensino, em termos de presença, volume, escopo, formato, atualidade, metadados e qualidade das
-coleções acadêmicas?
+**Pergunta:** qual é o estado dos dados abertos das instituições federais de ensino quanto a presença, volume,
+escopo, formato, atualidade, metadados e qualidade das coleções acadêmicas?
+
+O estudo combina duas fontes: os **portais próprios** das instituições (localizados e catalogados
+automaticamente) e o **Portal Brasileiro de Dados Abertos** (dados.gov.br). As coleções acadêmicas (cursos,
+docentes, discentes) encontradas nos portais próprios têm o conteúdo auditado. Nenhum registro individual é
+armazenado: os scripts guardam só metadados e indicadores agregados.
 
 ## Estrutura
 
 ```
+coletar.sh / coletar.py      rodada completa de coleta (bash / Python, inclusive Windows)
 src/
-  descobrir_portais.py     # acha portais (CKAN e páginas HTML), cataloga recursos, gera alvos.json
-  auditar_dados_abertos.py # acessa cada recurso e mede os indicadores
-  diagnostico.py           # indicadores do estado atual (tabelas do artigo + CSV por instituição)
-  gerar_resultados.py      # tabelas de persistência dos recursos de 2023 (análise complementar)
+  descobrir_portais.py       localiza portais próprios (CKAN e páginas) e cataloga conjuntos e recursos
+  auditar_dados_abertos.py   acessa cada recurso e mede registros, completude e colunas
+  coletar_dados_gov_br.py    organizações e conjuntos no dados.gov.br (token pessoal)
+  diagnostico.py             indicadores do estado atual (tabelas do artigo)
+  gerar_resultados.py        estabilidade dos recursos usados em 2023 (análise complementar)
+  cobertura_canonica.py      cobertura do conjunto mínimo de atributos das coleções acadêmicas
+  consolidar.py              junta rodadas de dias diferentes e mede a instabilidade entre elas
+  conferir_universo.py       confere o universo com o cadastro oficial do MEC (e-MEC)
+  tarefas_validacao.py       amostra e avaliação da validação humana da classificação temática
+  gerar_verificacao.py       planilha de verificação manual das instituições sem dados localizados
+  planilha_verificacao.py    converte essa planilha entre CSV e Excel
 dados/
-  universo.csv             # 113 instituições (74 universidades, 39 IFs): sigla, nome, tipo, UF,
-                           # situacao (em_funcionamento / em_implantacao), domínio, portal conhecido
-  universo_modelo.csv      # modelo do formato
-resultados/<data>/         # uma pasta por rodada de coleta
-  auditoria_<data>.csv         # os 121 recursos usados no ETL de 2023
-  auditoria_novas_<data>.csv   # recursos propostos pela descoberta
-  descoberta/                  # resumo.csv, catalogo.csv, probes.csv, alvos.json
-  diagnostico.md               # tabelas do diagnóstico usadas no manuscrito
-  diagnostico_instituicoes.csv # indicadores por instituição
-  tabelas_artigo.md            # tabelas de persistência (complementar)
-  logs/
-coletar.sh                 # roda uma rodada completa
+  universo.csv               113 instituições (74 universidades, 39 institutos), com situação e portal conhecido
+  orgs_dados_gov_br.csv      organização de cada instituição no dados.gov.br (revisada manualmente)
+  mapa_colunas.csv           correspondência nome de coluna -> atributo canônico (revisável)
+  verificacao_manual.csv     verificação manual das instituições sem dado aberto localizado
+  criacao_instituicoes_recentes.csv   leis de criação das instituições recentes, com fonte
+  validacao_gabarito.csv     classificação automática da amostra de validação (fora da planilha)
+resultados/<rodada>/         uma pasta por rodada de coleta
+resultados/conferencia_universo/   lista do e-MEC e conferência do universo
+docs/                        guias e planilhas das tarefas manuais
 ```
 
-## Como reproduzir
+## Instalação
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-./coletar.sh                      # cria resultados/<data de hoje>/
-```
-
-Para só regenerar as tabelas de uma rodada já coletada:
-
-```bash
-python src/diagnostico.py --rodada resultados/2026-12-01 --saida /tmp/diagnostico --referencia 2026-12-01
-python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-12-01.csv \
-  --novas resultados/2026-12-01/auditoria_novas_2026-12-01.csv \
-  --resumo resultados/2026-12-01/descoberta/resumo.csv --saida /tmp/tabelas.md
-```
-
-### No Windows
-
-O `coletar.py` faz o mesmo que o `coletar.sh` e funciona no Windows (e no Linux e macOS). No PowerShell:
-
-```powershell
-git clone https://github.com/LambdaGeo/paper-opendata-uni.git
-cd paper-opendata-uni
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.exemplo .env        # e edite o .env no Bloco de Notas, colocando o token do dados.gov.br
-python coletar.py
+source .venv/bin/activate          # Windows (Git Bash): source .venv/Scripts/activate
+pip install -r requirements.txt    # Windows (PowerShell): .venv\Scripts\activate
+cp .env.exemplo .env               # e coloque no .env o token do dados.gov.br
 ```
 
-No **Git Bash** também funciona o `coletar.sh`; a ativação do ambiente é `source .venv/Scripts/activate`.
+O token do dados.gov.br é pessoal: entre em dados.gov.br com a conta gov.br e abra **Minha Conta**. O `.env`
+está no `.gitignore` e nunca vai para o repositório. Sem token, a coleta funciona, mas pula o dados.gov.br.
 
-Requisitos: Python 3.10 ou mais recente (no instalador, marque "Add python.exe to PATH") e Git. Se o PowerShell
-recusar o `activate`, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+## Reproduzir o artigo
 
-**Duas máquinas no mesmo dia** gravariam na mesma pasta `resultados/<data>`. Nesse caso, use um rótulo em cada uma,
-por exemplo `python coletar.py 2026-12-04-win` e `python coletar.py 2026-12-04-ufma`; a data de referência é
-lida dos 10 primeiros caracteres do rótulo, e o `consolidar.py` trata as duas como rodadas separadas.
+### 1. Coletar (uma rodada por dia, em pelo menos três dias diferentes)
 
-## Indicadores
+```bash
+./coletar.sh                 # ou: python coletar.py   (grava em resultados/<data de hoje>/)
+```
 
-| Dimensão | Medida |
-|---|---|
-| Existência de portal | `status_descoberta`: ckan, pagina_com_links, pagina_sem_links, nao_localizado |
-| Volume e escopo | conjuntos e recursos por instituição; coleções acadêmicas por palavras-chave |
-| Metadados | licença, descrição e palavras-chave de cada conjunto (portais CKAN) |
-| Acessibilidade / persistência | resultado do acesso (ok, códigos HTTP, sem conexão, erro de leitura) e certificado inválido |
-| Volume | `total_registros` |
-| Completude | `pct_celulas_vazias` em amostra de até 1.000 linhas |
-| Atualidade | `criado` e `ultima_modificacao` (metadados CKAN ou cabeçalho HTTP) |
-| Interoperabilidade | `cobertura_canonica`: fração dos campos mínimos de cada coleção reconhecidos pelos nomes de coluna |
-| Formato | aberto e estruturado (CSV, JSON, ODS...), planilha proprietária (XLS/XLSX) ou não estruturado (PDF, DOC, TXT...) |
+Rode a partir de uma **rede brasileira**: vários servidores `.edu.br` recusam acessos de fora do país. Para duas
+rodadas no mesmo dia, use rótulos distintos (`./coletar.sh 2026-12-04-ufma`); a data é lida dos 10 primeiros
+caracteres. Cada rodada registra versões, commit e horários em `ambiente.txt`.
 
-Os scripts guardam apenas metadados e indicadores agregados. Nenhum registro individual
-(nome de docente ou discente, por exemplo) é armazenado.
-
-## Universo
-
-113 instituições federais de ensino (74 universidades, incluindo a UTFPR e as criadas ou transformadas até
-2026, e 39 institutos federais). Os indicadores usam como denominador as 110 em funcionamento; UNIND,
-UFESPORTE e UFFN estão marcadas como `em_implantacao`.
-
-Como análise complementar, `auditar_dados_abertos.py` traz embutidos os 121 recursos de 64 instituições usados
-pelo projeto DBacademic em 2023, o que permite verificar quantos continuam acessíveis.
-
-## Protocolo e limitações
-
-- **Rodadas:** o protocolo prevê pelo menos três rodadas em dias distintos. Um recurso só é considerado
-  indisponível se falhar em todas.
-- **Rede de origem:** a rodada `2026-12-01` foi executada em infraestrutura de nuvem fora da rede brasileira,
-  e vários servidores `.edu.br` recusaram as conexões. O resultado `erro_conexao` é tratado como
-  **inconclusivo**. As rodadas definitivas devem ser feitas a partir de rede brasileira.
-- **`nao_localizado`** significa que os métodos automáticos não acharam evidência, não que a instituição não
-  publique dados. `probes.csv` registra cada URL testada.
-- A classificação das coleções por palavras-chave (docentes, discentes, cursos...) é uma sugestão e precisa
-  de validação humana por amostragem. Em especial, coleções de "discentes" podem ser tabelas agregadas.
-- A cobertura canônica depende do dicionário de sinônimos em `auditar_dados_abertos.py`.
-- Cada rodada é um retrato da data em que foi feita.
-
-### Notas sobre a rodada 2026-12-01
-
-- O IFRR foi auditado depois da rodada principal, com a correção da chave `data_type` na configuração
-  (linha 304 de `auditar_dados_abertos.py`), e o resultado foi incorporado ao CSV.
-- A chave `ufmt` da configuração herdada de 2023 aponta para a UFTM; a anotação sai marcada "[revisar]".
-
-## Licença
-
-A definir.
-
-## Consolidação das rodadas
-
-O protocolo prevê pelo menos três rodadas em dias diferentes. `src/consolidar.py` junta as rodadas numa
-rodada consolidada, com a mesma estrutura de pastas, e roda o diagnóstico sobre ela:
+### 2. Consolidar as rodadas
 
 ```bash
 python src/consolidar.py --todas --saida-dir resultados/consolidado
 ```
 
 Regras: o portal de cada instituição vale pelo melhor resultado entre as rodadas (CKAN > página com links >
-página sem links > não localizado; no empate, a mais recente), e o catálogo vem dessa rodada; cada recurso
-auditado vale pelo resultado legível mais recente, ou pelo mais recente se nenhuma rodada o leu; no dados.gov.br
-vale a rodada mais recente com conjuntos abertos. Um portal ou recurso só é indisponível se falhar em todas as
-rodadas. `instabilidade.md`, `instabilidade_portais.csv` e `instabilidade_recursos.csv` registram o que mudou
-entre as rodadas.
+página sem links > não localizado; no empate, a mais recente), e o catálogo vem dessa rodada; cada recurso vale
+pelo resultado legível mais recente; no dados.gov.br vale a rodada mais recente com conjuntos abertos. Um portal
+ou recurso só é indisponível se falhar em todas as rodadas. `instabilidade.md` resume o que mudou entre elas.
 
-## Verificação manual
-
-Roteiro para quem for fazer a verificação: `docs/guia_verificacao_manual.docx` (também em
-[`.md`](docs/guia_verificacao_manual.md)), com a planilha `docs/verificacao_manual.xlsx` (listas suspensas,
-células a preencher em amarelo). `src/planilha_verificacao.py` gera a planilha a partir dos CSV e importa de volta
-a planilha preenchida.
-
-`dados/verificacao_manual.csv` lista as instituições em funcionamento sem nenhum conjunto aberto localizado,
-nem em portal próprio nem no dados.gov.br, com o que a coleta já encontrou sobre cada uma. A planilha é gerada
-a partir de uma rodada:
+### 3. Indicadores complementares
 
 ```bash
-python src/gerar_verificacao.py --rodada resultados/2026-12-01 --saida dados/verificacao_manual.csv
+python src/cobertura_canonica.py --rodada resultados/consolidado
+python src/conferir_universo.py --arquivo resultados/conferencia_universo/PDA_Lista_Instituicoes_Ensino_Superior_do_Brasil_EMEC.csv
+python src/tarefas_validacao.py avaliar      # depois de importar a planilha preenchida (ver abaixo)
 ```
 
-Para cada instituição, buscar no site institucional e na organização correspondente do dados.gov.br, e
-preencher:
+### Onde está cada resultado do artigo
 
-| Coluna | Valores |
+| No artigo | Arquivo gerado |
 |---|---|
-| `tem_portal_proprio` | `sim` / `nao` |
-| `url_portal` | endereço do portal ou da página de dados abertos |
-| `publica_no_dados_gov_br` | `sim` / `nao` / `so_catalogado` (conjuntos cadastrados, nenhum aberto) |
-| `tem_cursos`, `tem_docentes`, `tem_discentes` | `sim` / `nao` / `agregado` (só totais, sem registros individuais) |
-| `observacao`, `verificado_por`, `data_verificacao` | texto livre, iniciais, AAAA-MM-DD |
+| Tabela 1 (presença) e seção 4.1 | `diagnostico.md`, seções 1 e 1b, mais `dados/verificacao_manual.csv` |
+| Tabela 2 (coleções) e seção 4.2 | `diagnostico.md`, seções 2, 3 e 3b |
+| Tabela 3 (formatos) | `diagnostico.md`, seção 4 |
+| Tabela 4 (atualidade) | `diagnostico.md`, seções 1b e 5 |
+| Tabela 5 (metadados) | `diagnostico.md`, seção 6 |
+| Tabela 6 (coleções auditadas) e seção 4.6 | `diagnostico.md`, seção 7, e `cobertura_canonica.md` |
+| Seção 4.7 (estabilidade dos recursos de 2023) | `tabelas_artigo.md` |
+| Validação da classificação temática | `diagnostico.md` (seção 3b, grupos CKAN) e `resultados/validacao_tematica.md` |
+| Universo | `resultados/conferencia_universo/conferencia.md` |
 
-Se encontrar um portal, copie a URL para a coluna `portal_url` de `dados/universo.csv`: na próxima rodada a
-descoberta testa primeiro o endereço informado.
+Todos os resultados derivados são regenerados pelos scripts a partir dos arquivos brutos de cada rodada
+(`descoberta/`, `dados_gov_br/`, `auditoria_*.csv`).
 
-## Cobertura de campos canônicos
+## Universo
 
-`src/cobertura_canonica.py` recalcula a cobertura das coleções de cursos, docentes e discentes a partir dos nomes de
-coluna já auditados, com um conjunto mínimo de atributos por coleção (regras em `SCHEMA`). A correspondência nome a
-nome fica em `dados/mapa_colunas.csv`: para revisá-la, preencha `campo_revisado` (o campo correto, ou `-` se a coluna
-não corresponde a nenhum) e rode de novo; as revisões têm prioridade sobre as regras e são preservadas.
+113 instituições federais de ensino: 74 universidades (incluindo a UTFPR e as criadas ou transformadas até 2026) e
+39 institutos federais. O denominador são as **110 em funcionamento**; UNIND, UFESPORTE e UFFN estão marcadas como
+`em_implantacao`. A lista coincide com as instituições federais ativas do cadastro e-MEC (baixado em 2026-12-02),
+exceto o Colégio Pedro II, deixado de fora por ter a educação básica como atividade principal.
 
-```bash
-python src/cobertura_canonica.py --rodada resultados/2026-12-01-r2   # grava cobertura_canonica.md na rodada
-```
+## Indicadores
 
-## Validação da classificação e do universo (tarefas C e G)
+| Dimensão | Medida |
+|---|---|
+| Presença | portal próprio com dados (CKAN ou página com links) e conjuntos abertos no dados.gov.br |
+| Volume | conjuntos e recursos por instituição |
+| Escopo | coleções acadêmicas por palavras-chave nos títulos; comparação com os grupos CKAN de cada portal |
+| Formato | aberto e estruturado (CSV, JSON, ODS...), planilha proprietária (XLS/XLSX) ou não estruturado (PDF, TXT...) |
+| Atualidade | última modificação do conjunto (CKAN) ou dos dados (dados.gov.br) |
+| Metadados | licença, descrição e palavras-chave |
+| Qualidade das coleções | registros, células vazias e cobertura do conjunto mínimo de atributos |
+| Estabilidade | situação, em cada rodada, dos 121 recursos usados pelo projeto DBacademic em 2023 |
 
-`docs/tarefas_C_G.xlsx` e `docs/guia_tarefas_C_G.docx` (também em [`.md`](docs/guia_tarefas_C_G.md)): a tarefa C
-classifica à mão uma amostra estratificada de 100 conjuntos (semente fixa) para medir a precisão da classificação
-por palavras-chave; a tarefa G confere as 113 instituições na lista oficial. A classificação automática da amostra
-fica em `dados/validacao_gabarito.csv`, fora da planilha, para não influenciar quem classifica: envie ao aluno só a
-planilha e o guia.
+## Tarefas manuais
 
-```bash
-python src/tarefas_validacao.py importar --entrada tarefas_C_G_ABC.xlsx
-python src/tarefas_validacao.py avaliar      # resultados/validacao_tematica.md
-```
+- **Verificação das instituições sem dado aberto localizado** (`docs/guia_verificacao_manual.*`,
+  `docs/verificacao_manual.xlsx`): concluída; resultado em `dados/verificacao_manual.csv`. Portais encontrados
+  são copiados para a coluna `portal_url` de `dados/universo.csv`, e a próxima rodada os testa primeiro.
+- **Validação da classificação temática** (`docs/guia_tarefas_C_G.*`, `docs/tarefas_C_G.xlsx`): 100 conjuntos
+  sorteados (semente fixa), classificados sem acesso à classificação automática.
+  ```bash
+  python src/tarefas_validacao.py importar --entrada tarefas_C_G_ABC.xlsx
+  python src/tarefas_validacao.py avaliar
+  ```
+- **Revisão da correspondência de colunas** (opcional): preencha `campo_revisado` em `dados/mapa_colunas.csv` e
+  rode de novo `cobertura_canonica.py`; as revisões têm prioridade sobre as regras.
 
-## Portal Brasileiro de Dados Abertos (dados.gov.br)
+## Limitações
 
-Instituições sem portal próprio podem publicar só no dados.gov.br. A API do portal exige uma chave pessoal:
-entre em dados.gov.br com a conta gov.br, abra **Minha Conta** e copie a chave da API. Passe-a por variável de
-ambiente (nunca grave a chave em arquivo do repositório):
+- A disponibilidade varia de um dia para outro e até em poucas horas; por isso as rodadas em dias diferentes.
+- Falhas de conexão e tempo esgotado são **inconclusivas**; servidor cujo nome não existe mais no DNS é
+  `dominio_inexistente` (indisponível).
+- `nao_localizado` significa que os métodos automáticos não encontraram o portal; as instituições nessa situação
+  e sem conjuntos no dados.gov.br foram verificadas manualmente.
+- A classificação temática por palavras-chave é uma aproximação, validada por amostragem e pelos grupos CKAN.
+- A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
+  40 colunas de cada recurso.
 
-O mais simples é guardar o token num arquivo `.env` na raiz do repositório (ele está no `.gitignore` e nunca
-vai para o GitHub):
+## Licença
 
-```bash
-cp .env.exemplo .env      # e edite o .env colocando o token
-```
-
-O `coletar.sh` e o `coletar_dados_gov_br.py` leem o `.env` automaticamente. Também funciona por variável de
-ambiente:
-
-```bash
-export DADOS_GOV_BR_CHAVE='sua-chave'
-python src/coletar_dados_gov_br.py --universo dados/universo.csv --saida-dir resultados/<data>/dados_gov_br
-```
-
-Com a variável definida, o `coletar.sh` inclui essa etapa automaticamente, e o `diagnostico.py` cruza
-portal próprio com dados.gov.br. A organização de cada instituição no portal está em
-`dados/orgs_dados_gov_br.csv`, revisada manualmente (hospitais da EBSERH e nomes antigos, como CEFET-MG para a
-UFCI-MG, enganam a correspondência automática). Instituições novas no universo precisam ser acrescentadas ali.
-
-## Planos de Dados Abertos (painel da CGU)
-
-O Painel de Monitoramento de Dados Abertos da CGU (centralpaineis.cgu.gov.br/visualizar/dadosabertos) não
-oferece exportação aberta. A situação do PDA de cada instituição é registrada manualmente em
-`dados/pda_cgu.csv`: `situacao_pda` (publicado, vencido, em elaboração, sem PDA), `vigencia_pda`, `url_pda`,
-`data_consulta` (AAAA-MM-DD) e `observacao`.
+A definir.
