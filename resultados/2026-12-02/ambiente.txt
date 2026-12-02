@@ -1,0 +1,10 @@
+data_coleta: 2026-12-02
+inicio_utc: 2026-12-02T18:28:32Z
+python: Python 3.12.10
+commit: c8add7f
+odfpy==1.4.1
+openpyxl==3.1.5
+pandas==3.1.2
+requests==2.34.2
+tabulate==0.10.0
+fim_utc: 2026-12-02T18:42:24Z
