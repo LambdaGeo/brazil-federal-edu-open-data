@@ -1,0 +1,115 @@
+situacao,sigla_universo,nome_emec,sigla_emec,organizacao_emec
+nos_dois,FURG,UNIVERSIDADE FEDERAL DO RIO GRANDE,FURG,Universidade
+nos_dois,IFAC,"Instituto Federal de Educação, Ciência e Tecnologia do Acre",IFAC,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFAL,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE ALAGOAS",IFAL,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFAM,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA  DO AMAZONAS",IFAM,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFAP,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO AMAPÁ",IFAP,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFB,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIENCIA E TECNOLOGIA DE BRASILIA",IFB,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFBA,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DA BAHIA",IFBA,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFBAIANO,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA BAIANO",IFBAIANO,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFC,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA CATARINENSE",IF Catarinense,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFCE,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO CEARÁ",IFCE,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFES,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO ESPÍRITO SANTO",IFES,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFF,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA FLUMINENSE",IF Fluminense,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFFAR,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA FARROUPILHA",IFFarroupilha,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFG,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE GOIÁS",IFG,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFGOIANO,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA GOIANO",IF Goiano,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFMA,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO MARANHÃO",IFMA,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFMG,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE MINAS GERAIS",IFMG,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFMS,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE MATO GROSSO DO SUL",IFMS,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFMT,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE MATO GROSSO",IFMT,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFNMG,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO NORTE DE MINAS GERAIS",IFNMG,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFPA,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PARÁ",IFPA,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFPB,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA  DA PARAÍBA",IFPB,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFPE,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE PERNAMBUCO",IFPE,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFPI,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ",IFPI,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFPR,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PARANÁ",IFPR,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFRJ,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO RIO DE JANEIRO",IFRJ,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFRN,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO RIO GRANDE DO NORTE",IFRN,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFRO,INSTITUTO FEDERAL DE EDUCAÇÃO CIÊNCIA E TECNOLOGIA DE RONDÔNIA,IFRO,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFRR,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE RORAIMA",IFRR,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFRS,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO RIO GRANDE DO SUL",IFRS,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFS,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE SERGIPE",IFS,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSC,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA  DE SANTA CATARINA",IFSC,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSERTAOPB,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO SERTÃO PARAIBANO",IFSPB,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSERTAOPE,"Instituto Federal de Educação, Ciência e Tecnologia do Sertão Pernambucano",IF SERTÃO-PE,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSP,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE SÃO PAULO",IFSP,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSUDESTEMG,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO SUDESTE DE MINAS GERAIS",IFSEMG,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSUL,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA SUL-RIO-GRANDENSE",IFSul,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFSULDEMINAS,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO SUL DE MINAS GERAIS",IF SUL DE MINAS,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFTM,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA  DO TRIÂNGULO MINEIRO",IFTM,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,IFTO,"INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO TOCANTINS",IFTO,"Instituto Federal de Educação, Ciência e Tecnologia"
+nos_dois,UFABC,FUNDAÇÃO UNIVERSIDADE FEDERAL DO ABC,UFABC,Universidade
+nos_dois,UFAC,UNIVERSIDADE FEDERAL DO ACRE,UFAC,Universidade
+nos_dois,UFAL,UNIVERSIDADE FEDERAL DE ALAGOAS,UFAL,Universidade
+nos_dois,UFAM,UNIVERSIDADE FEDERAL DO AMAZONAS,UFAM,Universidade
+nos_dois,UFAPE,UNIVERSIDADE FEDERAL DO AGRESTE DE PERNAMBUCO,UFAPE,Universidade
+nos_dois,UFBA,UNIVERSIDADE FEDERAL DA BAHIA,UFBA,Universidade
+nos_dois,UFC,UNIVERSIDADE FEDERAL DO CEARÁ,UFC,Universidade
+nos_dois,UFCA,UNIVERSIDADE FEDERAL DO CARIRI,UFCA,Universidade
+nos_dois,UFCAT,UNIVERSIDADE FEDERAL DE CATALÃO,UFCAT,Universidade
+nos_dois,UFCG,UNIVERSIDADE FEDERAL DE CAMPINA GRANDE,UFCG,Universidade
+nos_dois,UFCI-MG,UNIVERSIDADE FEDERAL DE CIÊNCIA E INOVAÇÃO DE MINAS GERAIS,UFCIMG,Universidade
+nos_dois,UFCI-RJ,UNIVERSIDADE FEDERAL DE CIÊNCIA E INOVAÇÃO DO RIO DE JANEIRO,UFCIRJ,Universidade
+nos_dois,UFCSPA,FUNDAÇÃO UNIVERSIDADE FEDERAL DE CIÊNCIAS DA SAÚDE DE PORTO ALEGRE,UFCSPA,Universidade
+nos_dois,UFDPAR,UNIVERSIDADE FEDERAL DO DELTA DO PARNAIBA,UFDPAR,Universidade
+nos_dois,UFERSA,UNIVERSIDADE FEDERAL RURAL DO SEMI-ÁRIDO,UFERSA,Universidade
+nos_dois,UFES,UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO,UFES,Universidade
+nos_dois,UFF,UNIVERSIDADE FEDERAL FLUMINENSE,UFF,Universidade
+nos_dois,UFFS,UNIVERSIDADE FEDERAL DA FRONTEIRA SUL,UFFS,Universidade
+nos_dois,UFG,UNIVERSIDADE FEDERAL DE GOIÁS,UFG,Universidade
+nos_dois,UFGD,FUNDAÇÃO UNIVERSIDADE FEDERAL DA GRANDE DOURADOS,UFGD,Universidade
+nos_dois,UFJ,UNIVERSIDADE FEDERAL DE JATAÍ,UFJ,Universidade
+nos_dois,UFJF,UNIVERSIDADE FEDERAL DE JUIZ DE FORA,UFJF,Universidade
+nos_dois,UFLA,UNIVERSIDADE FEDERAL DE LAVRAS,UFLA,Universidade
+nos_dois,UFMA,UNIVERSIDADE FEDERAL DO MARANHÃO,UFMA,Universidade
+nos_dois,UFMG,UNIVERSIDADE FEDERAL DE MINAS GERAIS,UFMG,Universidade
+nos_dois,UFMS,UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL,UFMS,Universidade
+nos_dois,UFMT,UNIVERSIDADE FEDERAL DE MATO GROSSO,UFMT,Universidade
+nos_dois,UFNT,Universidade Federal do Norte do Tocantins,UFNT,Universidade
+nos_dois,UFOB,UNIVERSIDADE FEDERAL DO OESTE DA BAHIA,UFOB,Universidade
+nos_dois,UFOP,UNIVERSIDADE FEDERAL DE OURO PRETO,UFOP,Universidade
+nos_dois,UFOPA,UNIVERSIDADE FEDERAL DO OESTE DO PARÁ,UFOPA,Universidade
+nos_dois,UFPA,UNIVERSIDADE FEDERAL DO PARÁ,UFPA,Universidade
+nos_dois,UFPB,UNIVERSIDADE FEDERAL DA PARAÍBA,UFPB,Universidade
+nos_dois,UFPE,UNIVERSIDADE FEDERAL DE PERNAMBUCO,UFPE,Universidade
+nos_dois,UFPEL,UNIVERSIDADE FEDERAL DE PELOTAS,UFPEL,Universidade
+nos_dois,UFPI,UNIVERSIDADE FEDERAL DO PIAUÍ,UFPI,Universidade
+nos_dois,UFPR,UNIVERSIDADE FEDERAL DO PARANÁ,UFPR,Universidade
+nos_dois,UFR,Universidade Federal de Rondonópolis,UFR,Universidade
+nos_dois,UFRA,UNIVERSIDADE FEDERAL RURAL DA AMAZÔNIA,UFRA,Universidade
+nos_dois,UFRB,UNIVERSIDADE FEDERAL DO RECÔNCAVO DA BAHIA,UFRB,Universidade
+nos_dois,UFRGS,UNIVERSIDADE FEDERAL DO RIO GRANDE DO SUL,UFRGS,Universidade
+nos_dois,UFRJ,UNIVERSIDADE FEDERAL DO RIO DE JANEIRO,UFRJ,Universidade
+nos_dois,UFRN,UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE,UFRN,Universidade
+nos_dois,UFRPE,UNIVERSIDADE FEDERAL RURAL DE PERNAMBUCO,UFRPE,Universidade
+nos_dois,UFRR,UNIVERSIDADE FEDERAL DE RORAIMA,UFRR,Universidade
+nos_dois,UFRRJ,UNIVERSIDADE FEDERAL RURAL DO RIO DE JANEIRO,UFRRJ,Universidade
+nos_dois,UFS,UNIVERSIDADE FEDERAL DE SERGIPE,UFS,Universidade
+nos_dois,UFSB,UNIVERSIDADE FEDERAL DO SUL DA BAHIA,UFSB,Universidade
+nos_dois,UFSC,UNIVERSIDADE FEDERAL DE SANTA CATARINA,UFSC,Universidade
+nos_dois,UFSCAR,UNIVERSIDADE FEDERAL DE SÃO CARLOS,UFSCAR,Universidade
+nos_dois,UFSJ,UNIVERSIDADE FEDERAL DE SÃO JOÃO DEL REI,UFSJ,Universidade
+nos_dois,UFSM,UNIVERSIDADE FEDERAL DE SANTA MARIA,UFSM,Universidade
+nos_dois,UFT,FUNDAÇÃO UNIVERSIDADE FEDERAL DO TOCANTINS,UFT,Universidade
+nos_dois,UFTM,UNIVERSIDADE FEDERAL DO TRIÂNGULO MINEIRO,UFTM,Universidade
+nos_dois,UFU,UNIVERSIDADE FEDERAL DE UBERLÂNDIA,UFU,Universidade
+nos_dois,UFV,UNIVERSIDADE FEDERAL DE VIÇOSA,UFV,Universidade
+nos_dois,UFVJM,UNIVERSIDADE FEDERAL DOS VALES DO JEQUITINHONHA E MUCURI,UFVJM,Universidade
+nos_dois,UNB,UNIVERSIDADE DE BRASÍLIA,UNB,Universidade
+nos_dois,UNIFAL,UNIVERSIDADE FEDERAL DE ALFENAS,UNIFAL-MG,Universidade
+nos_dois,UNIFAP,UNIVERSIDADE FEDERAL DO AMAPÁ,UNIFAP,Universidade
+nos_dois,UNIFEI,UNIVERSIDADE FEDERAL DE ITAJUBÁ - UNIFEI,UNIFEI,Universidade
+nos_dois,UNIFESP,UNIVERSIDADE FEDERAL DE SÃO PAULO,UNIFESP,Universidade
+nos_dois,UNIFESSPA,UNIVERSIDADE FEDERAL DO SUL E SUDESTE DO PARÁ,UNIFESSPA,Universidade
+nos_dois,UNILA,UNIVERSIDADE FEDERAL DA INTEGRAÇÃO LATINO-AMERICANA,UNILA,Universidade
+nos_dois,UNILAB,UNIVERSIDADE DA INTEGRAÇÃO INTERNACIONAL DA LUSOFONIA AFRO-BRASILEIRA,UNILAB,Universidade
+nos_dois,UNIPAMPA,FUNDAÇÃO UNIVERSIDADE FEDERAL DO PAMPA - UNIPAMPA,UNIPAMPA,Universidade
+nos_dois,UNIR,FUNDAÇÃO UNIVERSIDADE FEDERAL DE RONDÔNIA,UNIR,Universidade
+nos_dois,UNIRIO,UNIVERSIDADE FEDERAL DO ESTADO DO RIO DE JANEIRO,UNIRIO,Universidade
+nos_dois,UNIVASF,FUNDAÇÃO UNIVERSIDADE FEDERAL DO VALE DO SÃO FRANCISCO,UNIVASF,Universidade
+nos_dois,UTFPR,UNIVERSIDADE TECNOLÓGICA FEDERAL DO PARANÁ,UTFPR,Universidade
+so_no_emec,,COLÉGIO PEDRO II,CP II,"Instituto Federal de Educação, Ciência e Tecnologia"
+so_no_universo,UFESPORTE,,,(universo: Universidade Federal do Esporte; em_implantacao)
+so_no_universo,UFFN,,,(universo: Universidade Federal da Fronteira Norte; em_implantacao)
+so_no_universo,UNIND,,,(universo: Universidade Federal Indígena; em_implantacao)

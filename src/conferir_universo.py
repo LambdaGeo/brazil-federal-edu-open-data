@@ -5,7 +5,8 @@ token em DADOS_GOV_BR_CHAVE ou no arquivo .env), filtra as instituições públi
 institutos federais ou CEFETs e compara com o universo do estudo.
 
 Uso:
-    python src/conferir_universo.py
+    python src/conferir_universo.py                       # baixa pelo dados.gov.br (token no .env)
+    python src/conferir_universo.py --arquivo lista.csv   # usa um arquivo já baixado
 
 Saídas em resultados/conferencia_universo/:
     emec_bruto.<ext>          arquivo original baixado
@@ -28,6 +29,15 @@ sys.path.insert(0, str(Path(__file__).parent))
 from coletar_dados_gov_br import carregar_env, get, paginar  # noqa: E402
 
 NOME_CONJUNTO = "sistema-e-mec---instituicoes-de-educacao-superior-do-brasil"
+# siglas do e-MEC que diferem das usadas no universo do estudo
+SIGLAS_EMEC = {"IF CATARINENSE": "IFC", "IFSEMG": "IFSUDESTEMG", "IF SUL DE MINAS": "IFSULDEMINAS",
+               "IF SERTAO-PE": "IFSERTAOPE", "IF FLUMINENSE": "IFF", "IFSPB": "IFSERTAOPB",
+               "IFFARROUPILHA": "IFFAR", "IF GOIANO": "IFGOIANO", "UFCIRJ": "UFCI-RJ", "UFCIMG": "UFCI-MG",
+               "CP II": "CPII"}
+# públicas com "Federal" no nome que não são federais
+NAO_FEDERAIS = {"UNDF"}
+# federais cujo nome não tem "Federal"
+FEDERAIS_SEM_PALAVRA = {"UNB", "UNILAB", "CP II"}
 SAIDA = Path("resultados/conferencia_universo")
 
 
@@ -95,20 +105,27 @@ def coluna(df, *padroes):
 
 
 def main():
-    carregar_env()
-    chave = os.environ.get("DADOS_GOV_BR_CHAVE", "").strip()
-    if not chave:
-        sys.exit("Defina DADOS_GOV_BR_CHAVE no .env (token em dados.gov.br > Minha Conta).")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arquivo", help="CSV do e-MEC já baixado (dispensa o token)")
+    a = ap.parse_args()
     SAIDA.mkdir(parents=True, exist_ok=True)
-
-    conj = localizar_conjunto(chave)
-    print("Conjunto:", conj.get("title"), "| id:", conj.get("id"))
-    detalhe = get(f"/conjuntos-dados/{conj['id']}", {}, chave) or {}
-    url, conteudo = baixar_recurso(detalhe)
+    if a.arquivo:
+        url, conteudo = a.arquivo, Path(a.arquivo).read_bytes()
+    else:
+        carregar_env()
+        chave = os.environ.get("DADOS_GOV_BR_CHAVE", "").strip()
+        if not chave:
+            sys.exit("Defina DADOS_GOV_BR_CHAVE no .env (token em dados.gov.br > Minha Conta) ou use --arquivo.")
+        conj = localizar_conjunto(chave)
+        print("Conjunto:", conj.get("title"), "| id:", conj.get("id"))
+        detalhe = get(f"/conjuntos-dados/{conj['id']}", {}, chave) or {}
+        url, conteudo = baixar_recurso(detalhe)
     df = ler_tabela(url, conteudo)
     print(f"Arquivo: {url} | {len(df)} linhas | colunas: {list(df.columns)}")
 
     c_nome = coluna(df, r"^no_ies$|nome.*(ies|instituic)|^nome$|^instituic")
+    c_sit = coluna(df, r"situacao")
     c_sigla = coluna(df, r"sigla")
     c_cat = coluna(df, r"categoria.*admin|^categoria|cat_adm|tp_categoria")
     c_org = coluna(df, r"organiza.*academ|org_acad|tp_organiza")
@@ -117,11 +134,21 @@ def main():
         sys.exit("Coluna de nome não identificada; envie a lista de colunas acima.")
 
     fed = df.copy()
-    if c_cat:
+    if c_sit:
+        fed = fed[fed[c_sit].map(n).isin(["ativa", "em atividade"])]
+    sig = fed[c_sigla].fillna("").map(lambda x: n(x).upper()) if c_sigla else pd.Series("", index=fed.index)
+    if c_cat and fed[c_cat].map(n).str.contains("federal").any():
         fed = fed[fed[c_cat].map(n).str.contains("federal", na=False)]
-    alvo = r"universidade|instituto federal|centro federal|cefet"
-    campo_tipo = fed[c_org].map(n) if c_org else fed[c_nome].map(n)
-    fed = fed[campo_tipo.str.contains(alvo, na=False) | fed[c_nome].map(n).str.contains(alvo, na=False)]
+    elif c_cat:  # categoria só distingue pública/privada: federais pelo nome
+        fed = fed[fed[c_cat].map(n).str.contains("public", na=False)]
+        sig = sig.loc[fed.index]
+        nome = fed[c_nome].map(n)
+        fed = fed[(nome.str.contains("federal") & ~nome.str.contains("distrito federal")) | sig.isin(FEDERAIS_SEM_PALAVRA)]
+    sig = sig.loc[fed.index]
+    fed = fed[~sig.isin(NAO_FEDERAIS)]
+    org = fed[c_org].map(n) if c_org else fed[c_nome].map(n)
+    fed = fed[org.str.contains(r"universidade|instituto federal|centro federal|cefet", na=False)
+              | fed[c_nome].map(n).str.contains(r"centro federal|cefet", na=False)]
     fed = fed.drop_duplicates(subset=[c_nome])
     fed.to_csv(SAIDA / "emec_federais.csv", index=False)
 
@@ -130,7 +157,8 @@ def main():
     linhas, achados = [], set()
     for _, r in fed.iterrows():
         nome, sigla = n(r[c_nome]), n(r[c_sigla]) if c_sigla else ""
-        sig_uni = chaves_uni.get(nome) or chaves_uni.get(sigla)
+        traduzida = SIGLAS_EMEC.get(sigla.upper())
+        sig_uni = chaves_uni.get(nome) or chaves_uni.get(sigla) or (traduzida if traduzida in set(uni.sigla) else None)
         if sig_uni:
             achados.add(sig_uni)
         linhas.append({"situacao": "nos_dois" if sig_uni else "so_no_emec", "sigla_universo": sig_uni or "",
