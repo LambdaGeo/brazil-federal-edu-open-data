@@ -194,7 +194,8 @@ def main():
             w.writerows(linhas)
     com = sum(r["tem_organizacao"] for r in resumo)
     print(f"\nGravado em {out}/ — {com} de {len(resumo)} instituições com organização no portal; "
-          f"{len(conjuntos)} conjuntos. Revise correspondencia.csv (linhas com 'revisar' ou 'sem_correspondencia').")
+          f"{len(conjuntos)} conjuntos. Instituições fora de dados/orgs_dados_gov_br.csv usam correspondência "
+          "automática: confira-as em correspondencia.csv e acrescente-as à tabela.")
 
 
 if __name__ == "__main__":
