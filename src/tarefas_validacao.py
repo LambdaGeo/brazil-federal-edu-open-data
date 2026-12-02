@@ -2,8 +2,14 @@
 
 Uso:
     python src/tarefas_validacao.py gerar --rodada resultados/2026-12-01-r2
-    python src/tarefas_validacao.py importar --entrada tarefas_C_G_ABC.xlsx
+    python src/tarefas_validacao.py importar --entrada tarefa_validacao_ABC.xlsx --avaliador ABC
+    python src/tarefas_validacao.py importar --entrada tarefa_validacao_XYZ.xlsx --avaliador XYZ
     python src/tarefas_validacao.py avaliar
+
+Uma ou mais pessoas: importe a planilha de cada uma com --avaliador. Se dividiram as linhas, as partes são
+juntadas. Se classificaram as mesmas linhas, avaliar calcula a concordância entre elas (kappa) e grava as
+divergências em dados/validacao_divergencias.csv; depois da discussão, preencha a coluna "consenso" desse
+arquivo e rode avaliar de novo: o consenso passa a ser a referência.
 
 gerar     sorteia a amostra da tarefa C (semente fixa), grava a classificação automática em
           dados/validacao_gabarito.csv (NÃO vai para a planilha, para não influenciar quem classifica) e
@@ -55,6 +61,26 @@ LEGENDA_CATEGORIAS = [
     ("outra_academica", "Outro tema de ensino ou pesquisa", "turmas, estágios, processo seletivo, editais, assistência estudantil"),
     ("nao_academica", "Gestão e assuntos administrativos", "contratos, orçamento, diárias, patrimônio, atas de conselho, servidores técnicos"),
 ]
+EXEMPLOS_RESOLVIDOS = [
+    ("Docentes ativos 2025", "docentes_professores", "individual (uma linha por professor)"),
+    ("Servidores por cargo (docentes e técnicos)", "docentes_professores",
+     "individual; anotar 'inclui técnicos' (só se der para separar os professores pelo cargo)"),
+    ("Relação de técnicos-administrativos", "nao_academica", "nao_se_aplica"),
+    ("Quantitativo de alunos por curso", "discentes_estudantes", "agregado (só totais)"),
+    ("Estudantes matriculados 2025.1", "discentes_estudantes", "individual"),
+    ("Cursos de graduação ofertados", "cursos", "individual (uma linha por curso)"),
+    ("Dissertações e teses defendidas", "tcc_dissertacoes_teses", "individual"),
+    ("Projetos de extensão aprovados", "projetos_pesquisa_extensao", "individual"),
+    ("Bolsistas de iniciação científica", "projetos_pesquisa_extensao", "individual"),
+    ("Grupos de pesquisa certificados", "grupos_pesquisa", "individual"),
+    ("Departamentos e centros acadêmicos", "unidades_academicas", "individual"),
+    ("Turmas ofertadas no semestre", "outra_academica", "individual"),
+    ("Editais de iniciação científica", "outra_academica", "nao_se_aplica (são editais, não projetos)"),
+    ("Auxílio estudantil pago", "outra_academica", "agregado ou individual, conforme o arquivo"),
+    ("Ata da sessão do CONSEPE nº 700", "nao_academica", "nao_se_aplica (ata de conselho, mesmo que cite cursos)"),
+    ("Contratos vigentes / Diárias e passagens", "nao_academica", "nao_se_aplica"),
+    ("Relatório de gestão da pró-reitoria de graduação", "nao_academica", "nao_se_aplica (é sobre a gestão)"),
+]
 DICA_CATEGORIA = ("Assunto principal do conjunto. Veja a aba Categorias. Ex.: dissertações = tcc_dissertacoes_teses; "
                   "atas de conselho = nao_academica; turmas ou estágios = outra_academica.")
 DICA_GRANULARIDADE = "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; nao_se_aplica = sem tabela."
@@ -64,8 +90,9 @@ SIM_NAO = ["sim", "nao"]
 GABARITO = Path("dados/validacao_gabarito.csv")
 SAIDA_C = Path("dados/validacao_tematica.csv")
 SAIDA_G = Path("dados/universo_conferencia.csv")
-PLANILHA = Path("docs/tarefas_C_G.xlsx")
-ABA_C, ABA_G = "C - Classificação", "G - Instituições"
+PLANILHA = Path("docs/tarefa_validacao.xlsx")
+ABA_C, ABA_G = "Classificação", "G - Instituições"
+ABAS_C_ANTIGAS = ("C - Classificação",)  # planilhas da versão anterior (tarefas C e G)
 
 CAMPOS_C = ["id_amostra", "fonte", "sigla", "titulo", "link"]
 PREENCHER_C = ["link_abre", "categoria_principal", "categoria_secundaria", "granularidade", "observacao",
@@ -170,27 +197,29 @@ def montar_aba(ws, campos, linhas, preencher, larguras):
 
 
 INSTRUCOES = [
-    ("Tarefas C e G — validação da classificação e conferência das instituições", TITULO),
+    ("Tarefa de validação — classificação temática de conjuntos de dados abertos", TITULO),
     ("", None),
-    ("O roteiro completo está no guia em Word (guia_tarefas_C_G.docx). Resumo:", FONTE),
-    ("• Preencha só as células AMARELAS. As cinza já vêm preenchidas: não altere, não apague colunas nem reordene.", FONTE),
-    ("• Nas colunas com seta, escolha o valor na lista. Datas no formato AAAA-MM-DD; em 'verificado_por', suas iniciais.", FONTE),
+    ("Para que serve: medir se a classificação automática dos conjuntos de dados (por palavras no título) está certa.", FONTE),
+    ("A sua classificação, feita com calma, é a referência. O roteiro completo, com exemplos, está no guia em Word.", FONTE),
     ("", None),
-    ("Aba C — Classificação (100 conjuntos de dados)", NEGRITO),
-    ("Abra o link de cada conjunto e diga de que trata. Decida pelo conteúdo (título, descrição e, se preciso, o arquivo),", FONTE),
-    ("não pelo nome do grupo ou da pró-reitoria que publicou. Não pesquise como o conjunto foi classificado antes.", FONTE),
-    ("• categoria_principal: o assunto principal. A aba 'Categorias' explica cada opção, com exemplos.", FONTE),
-    ("  Ex.: dissertações e teses = 'tcc_dissertacoes_teses'; turmas e estágios = 'outra_academica'; atas = 'nao_academica'.", FONTE),
-    ("• categoria_secundaria: só se o conjunto tratar claramente de um segundo assunto; senão, deixe em branco.", FONTE),
-    ("• granularidade: 'individual' (uma linha por pessoa, curso ou projeto), 'agregado' (só totais) ou 'nao_se_aplica'.", FONTE),
-    ("• link_abre: 'nao' se a página não abrir; nesse caso, preencha só observacao, verificado_por e data.", FONTE),
+    ("Como preencher (aba Classificação, 100 linhas)", NEGRITO),
+    ("1. Clique no link de cada linha e abra a página do conjunto de dados.", FONTE),
+    ("2. link_abre: 'sim' ou 'nao'. Se não abrir, tente de novo mais tarde; se continuar, marque 'nao' e siga em frente.", FONTE),
+    ("3. categoria_principal: o assunto principal do conjunto. Veja a aba Categorias, com explicação e exemplos.", FONTE),
+    ("4. categoria_secundaria: só se houver claramente um segundo assunto; na maioria das vezes, deixe em branco.", FONTE),
+    ("5. granularidade: 'individual' (uma linha por pessoa, curso ou projeto), 'agregado' (só totais) ou 'nao_se_aplica'.", FONTE),
+    ("6. observacao: o que ajudar a entender a decisão. Depois, suas iniciais em verificado_por e a data (AAAA-MM-DD).", FONTE),
     ("", None),
-    ("Aba G — Instituições (113)", NEGRITO),
-    ("Confira cada instituição na lista oficial (e-MEC: https://emec.mec.gov.br; Rede Federal:", FONTE),
-    ("https://www.gov.br/mec/pt-br/assuntos/ept/rede-federal) e anote ano e lei de criação.", FONTE),
-    ("• Se encontrar na lista oficial uma instituição federal que não está aqui, acrescente uma linha no fim da aba.", FONTE),
+    ("Em dupla: cada pessoa preenche a SUA cópia, sozinha, sem combinar respostas. As divergências são resolvidas", FONTE),
+    ("depois, numa reunião de consenso. Dúvidas durante o trabalho: consulte o guia ou o professor, não o colega.", FONTE),
     ("", None),
-    ("Exemplo de linha preenchida (aba C)", NEGRITO),
+    ("Regras importantes", NEGRITO),
+    ("• Preencha só as células AMARELAS; nas colunas com seta, escolha um valor da lista.", FONTE),
+    ("• Decida pelo CONTEÚDO (título, descrição, arquivos), não pelo grupo ou pela pró-reitoria que publicou.", FONTE),
+    ("• Não procure saber como o conjunto foi classificado automaticamente: isso invalidaria a validação.", FONTE),
+    ("• Na dúvida, escolha a opção mais próxima e explique em observacao.", FONTE),
+    ("", None),
+    ("Exemplo de linha preenchida", NEGRITO),
 ]
 EXEMPLO = {"id_amostra": "C000", "fonte": "portal_proprio", "sigla": "UFXX", "titulo": "Docentes ativos 2025",
            "link_abre": "sim", "categoria_principal": "docentes_professores", "categoria_secundaria": "",
@@ -202,8 +231,6 @@ def gerar(rodada):
     am = sortear(conjuntos_da_rodada(rodada))
     am[["id_amostra", "fonte", "sigla", "pacote_id", "titulo", "link", "estrato", "populacao_estrato",
         "categorias_automaticas"]].to_csv(GABARITO, index=False)
-    u = list(csv.DictReader(open("dados/universo.csv", encoding="utf-8")))
-
     wb = Workbook()
     ins = wb.active
     ins.title = "Instruções"
@@ -233,21 +260,37 @@ def gerar(rodada):
     leg.append(["Granularidade", "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; "
                 "nao_se_aplica = conjuntos não acadêmicos ou sem tabela", ""])
     leg.cell(leg.max_row, 1).font = NEGRITO
+    leg.append([])
+    leg.append(["Exemplos resolvidos", "", ""])
+    leg.cell(leg.max_row, 1).font = NEGRITO
+    leg.append(["título do conjunto (exemplo)", "categoria_principal", "granularidade / observação"])
+    for c in leg[leg.max_row]:
+        c.font, c.fill, c.border = NEGRITO, CABECALHO, BORDA
+    for ex in EXEMPLOS_RESOLVIDOS:
+        leg.append(list(ex))
+        for c in leg[leg.max_row]:
+            c.font, c.border = FONTE, BORDA
+            c.alignment = Alignment(wrap_text=True, vertical="top")
     for col, w in zip("ABC", (28, 48, 70)):
         leg.column_dimensions[col].width = w
     montar_aba(wb.create_sheet(ABA_C), CAMPOS_C, am.to_dict("records"), PREENCHER_C,
                {"titulo": 45, "link": 40, "observacao": 40, "categoria_principal": 20, "categoria_secundaria": 20})
-    montar_aba(wb.create_sheet(ABA_G), CAMPOS_G, u, PREENCHER_G,
-               {"nome": 40, "nome_oficial": 34, "fonte_url": 34, "observacao": 40, "lei_criacao": 20})
     wb.save(PLANILHA)
-    print(f"{PLANILHA}: {len(am)} conjuntos na aba C, {len(u)} instituições na aba G; gabarito em {GABARITO}")
+    print(f"{PLANILHA}: {len(am)} conjuntos; gabarito em {GABARITO}")
     print(am.groupby(["fonte", "estrato"]).size().unstack(0).to_string())
 
 
 # ---------------------------------------------------------------- importar
-def importar(entrada):
+def importar(entrada, avaliador=None):
     wb = load_workbook(entrada, data_only=True)
-    for aba, destino, campos in ((ABA_C, SAIDA_C, CAMPOS_C + PREENCHER_C), (ABA_G, SAIDA_G, CAMPOS_G + PREENCHER_G)):
+    aba_c = next((a for a in (ABA_C, *ABAS_C_ANTIGAS) if a in wb.sheetnames), None)
+    if not aba_c:
+        sys.exit(f"Aba de classificação não encontrada; abas: {wb.sheetnames}")
+    saida_c = SAIDA_C.with_name(f"validacao_tematica_{avaliador}.csv") if avaliador else SAIDA_C
+    tarefas = [(aba_c, saida_c, CAMPOS_C + PREENCHER_C)]
+    if ABA_G in wb.sheetnames:
+        tarefas.append((ABA_G, SAIDA_G, CAMPOS_G + PREENCHER_G))
+    for aba, destino, campos in tarefas:
         linhas = [["" if v is None else str(v).strip() for v in row] for row in wb[aba].iter_rows(values_only=True)]
         if linhas[0][:len(campos)] != campos:
             sys.exit(f"As colunas da aba '{aba}' foram alteradas; não importado.")
@@ -264,11 +307,71 @@ def importar(entrada):
 
 
 # ---------------------------------------------------------------- avaliar
+DIVERGENCIAS = Path("dados/validacao_divergencias.csv")
+COLS_HUM = ["id_amostra", "link_abre", "categoria_principal", "categoria_secundaria", "granularidade"]
+
+
+def acad(cat):
+    return bool(cat) and cat != "nao_academica"
+
+
+def kappa_simples(a, b):
+    n = len(a)
+    if not n:
+        return float("nan")
+    po = sum(x == y for x, y in zip(a, b)) / n
+    cats = set(a) | set(b)
+    pe = sum((list(a).count(c) / n) * (list(b).count(c) / n) for c in cats)
+    return (po - pe) / (1 - pe) if pe < 1 else float("nan")
+
+
+def referencia_humana(out):
+    """Junta as planilhas importadas. Retorna a classificação de referência e acrescenta a concordância a 'out'."""
+    arquivos = sorted(SAIDA_C.parent.glob("validacao_tematica_*.csv"))
+    if not arquivos:
+        return pd.read_csv(SAIDA_C, dtype=str).fillna("")[COLS_HUM]
+    tabs = {f.stem.removeprefix("validacao_tematica_"): pd.read_csv(f, dtype=str).fillna("") for f in arquivos}
+    for nome, t in tabs.items():
+        t.drop(t[(t.link_abre != "sim") | (t.categoria_principal == "")].index, inplace=True)
+    nomes = list(tabs)
+    ids = {n_: set(t.id_amostra) for n_, t in tabs.items()}
+    if len(nomes) == 1 or not any(ids[a_] & ids[b_] for k, a_ in enumerate(nomes) for b_ in nomes[k + 1:]):
+        out += [f"Avaliadores: {', '.join(nomes)} (linhas divididas entre eles).", ""]
+        return pd.concat(tabs.values(), ignore_index=True)[COLS_HUM]
+    # mesmas linhas classificadas por duas pessoas: concordância e divergências (usa os dois primeiros)
+    a_, b_ = nomes[:2]
+    m = tabs[a_][COLS_HUM].merge(tabs[b_][COLS_HUM], on="id_amostra", suffixes=(f"_{a_}", f"_{b_}"))
+    ca, cb = m[f"categoria_principal_{a_}"], m[f"categoria_principal_{b_}"]
+    out += [f"## Concordância entre avaliadores ({a_} e {b_}, {len(m)} conjuntos em comum)",
+            f"Categoria principal: concordância {100 * (ca == cb).mean():.1f}%; kappa de Cohen "
+            f"{kappa_simples(list(ca), list(cb)):.2f}.",
+            f"Acadêmico ou não: concordância {100 * (ca.map(acad) == cb.map(acad)).mean():.1f}%; kappa de Cohen "
+            f"{kappa_simples(list(ca.map(acad)), list(cb.map(acad))):.2f}.", ""]
+    div = m[ca != cb]
+    consenso = {}
+    if DIVERGENCIAS.exists():
+        antigo = pd.read_csv(DIVERGENCIAS, dtype=str).fillna("")
+        consenso = dict(zip(antigo.id_amostra, antigo.consenso))
+    pd.DataFrame({"id_amostra": div.id_amostra, f"categoria_{a_}": div[f"categoria_principal_{a_}"],
+                  f"categoria_{b_}": div[f"categoria_principal_{b_}"],
+                  "consenso": [consenso.get(i, "") for i in div.id_amostra]}).to_csv(DIVERGENCIAS, index=False)
+    pendentes = sum(1 for i in div.id_amostra if not consenso.get(i))
+    out += [f"Divergências: {len(div)} (em {DIVERGENCIAS}); sem consenso ainda: {pendentes}.", ""]
+    ref = m[["id_amostra", f"link_abre_{a_}", f"categoria_principal_{a_}", f"categoria_secundaria_{a_}",
+             f"granularidade_{a_}"]].copy()
+    ref.columns = COLS_HUM
+    ref["categoria_principal"] = [consenso.get(i) or c for i, c in zip(ref.id_amostra, ref.categoria_principal)]
+    if pendentes:
+        out += [f"ATENÇÃO: {pendentes} divergências sem consenso; nelas, vale provisoriamente a classificação "
+                f"de {a_}.", ""]
+    return ref
+
+
 def avaliar():
     gab = pd.read_csv(GABARITO)
-    hum = pd.read_csv(SAIDA_C, dtype=str).fillna("")
-    d = gab.merge(hum[["id_amostra", "link_abre", "categoria_principal", "categoria_secundaria", "granularidade"]],
-                  on="id_amostra")
+    out = []
+    hum = referencia_humana(out)
+    d = gab.merge(hum, on="id_amostra")
     d = d[(d.link_abre == "sim") & (d.categoria_principal != "")].copy()
     d["auto"] = d.categorias_automaticas.fillna("").map(lambda s: set(s.split(";")) - {""})
     d["humano"] = d.apply(lambda r: {CATEGORIAS_PLANILHA.get(r.categoria_principal, r.categoria_principal),
@@ -280,7 +383,7 @@ def avaliar():
     tam = d.groupby(["fonte", "estrato"]).id_amostra.transform("count")
     d["peso"] = d.populacao_estrato / tam
 
-    out = [f"# Validação da classificação temática ({len(d)} conjuntos classificados)", ""]
+    out = [f"# Validação da classificação temática ({len(d)} conjuntos classificados)", ""] + out
     # precisão por categoria: entre os que a regra pôs na categoria, quantos o humano também pôs
     linhas = []
     for c in ACADEMICAS:
@@ -319,9 +422,10 @@ def main():
     g.add_argument("--rodada", required=True)
     i = sub.add_parser("importar")
     i.add_argument("--entrada", required=True)
+    i.add_argument("--avaliador", help="iniciais de quem preencheu (uma planilha por pessoa)")
     sub.add_parser("avaliar")
     a = ap.parse_args()
-    {"gerar": lambda: gerar(a.rodada), "importar": lambda: importar(a.entrada), "avaliar": avaliar}[a.cmd]()
+    {"gerar": lambda: gerar(a.rodada), "importar": lambda: importar(a.entrada, a.avaliador), "avaliar": avaliar}[a.cmd]()
 
 
 if __name__ == "__main__":

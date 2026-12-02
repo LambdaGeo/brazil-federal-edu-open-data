@@ -124,12 +124,16 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
 - **Verificação das instituições sem dado aberto localizado** (`docs/guia_verificacao_manual.*`,
   `docs/verificacao_manual.xlsx`): concluída; resultado em `dados/verificacao_manual.csv`. Portais encontrados
   são copiados para a coluna `portal_url` de `dados/universo.csv`, e a próxima rodada os testa primeiro.
-- **Validação da classificação temática** (`docs/guia_tarefas_C_G.*`, `docs/tarefas_C_G.xlsx`): 100 conjuntos
-  sorteados (semente fixa), classificados sem acesso à classificação automática.
+- **Validação da classificação temática** (`docs/guia_tarefa_validacao.*`, `docs/tarefa_validacao.xlsx`): 100
+  conjuntos sorteados (semente fixa), classificados por dois avaliadores, de forma independente e sem acesso à
+  classificação automática (guardada em `dados/validacao_gabarito.csv`).
   ```bash
-  python src/tarefas_validacao.py importar --entrada tarefas_C_G_ABC.xlsx
+  python src/tarefas_validacao.py importar --entrada tarefa_validacao_ABC.xlsx --avaliador ABC
+  python src/tarefas_validacao.py importar --entrada tarefa_validacao_XYZ.xlsx --avaliador XYZ
   python src/tarefas_validacao.py avaliar
   ```
+  O `avaliar` calcula a concordância entre os avaliadores e grava as divergências em
+  `dados/validacao_divergencias.csv`; depois da reunião de consenso, preencha a coluna `consenso` e rode de novo.
 - **Revisão da correspondência de colunas** (opcional): preencha `campo_revisado` em `dados/mapa_colunas.csv` e
   rode de novo `cobertura_canonica.py`; as revisões têm prioridade sobre as regras.
 
