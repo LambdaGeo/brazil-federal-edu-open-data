@@ -150,4 +150,6 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
 
 ## Licença
 
-A definir.
+- **Código** (`.py`, `.sh`): MIT — ver [`LICENSE`](LICENSE).
+- **Dados e resultados** (`dados/`, `resultados/`, `docs/`): CC BY 4.0 — ver [`LICENSE-DADOS.md`](LICENSE-DADOS.md).
+  Dados de terceiros (cadastro e-MEC e metadados copiados dos portais) seguem os termos de quem os publicou.
