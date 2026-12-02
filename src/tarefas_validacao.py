@@ -62,29 +62,32 @@ LEGENDA_CATEGORIAS = [
     ("nao_academica", "Gestão e assuntos administrativos", "contratos, orçamento, diárias, patrimônio, atas de conselho, servidores técnicos"),
 ]
 EXEMPLOS_RESOLVIDOS = [
-    ("Docentes ativos 2025", "docentes_professores", "individual (uma linha por professor)"),
+    ("Docentes ativos 2025", "docentes_professores", "lista_de_registros (uma linha por professor)"),
+    ("Quantitativo de docentes por campus", "docentes_professores", "so_totais (só a quantidade, sem a lista)"),
     ("Servidores por cargo (docentes e técnicos)", "docentes_professores",
-     "individual; anotar 'inclui técnicos' (só se der para separar os professores pelo cargo)"),
-    ("Relação de técnicos-administrativos", "nao_academica", "nao_se_aplica"),
-    ("Quantitativo de alunos por curso", "discentes_estudantes", "agregado (só totais)"),
-    ("Estudantes matriculados 2025.1", "discentes_estudantes", "individual"),
-    ("Cursos de graduação ofertados", "cursos", "individual (uma linha por curso)"),
-    ("Dissertações e teses defendidas", "tcc_dissertacoes_teses", "individual"),
-    ("Projetos de extensão aprovados", "projetos_pesquisa_extensao", "individual"),
-    ("Bolsistas de iniciação científica", "projetos_pesquisa_extensao", "individual"),
-    ("Grupos de pesquisa certificados", "grupos_pesquisa", "individual"),
-    ("Departamentos e centros acadêmicos", "unidades_academicas", "individual"),
-    ("Turmas ofertadas no semestre", "outra_academica", "individual"),
-    ("Editais de iniciação científica", "outra_academica", "nao_se_aplica (são editais, não projetos)"),
-    ("Auxílio estudantil pago", "outra_academica", "agregado ou individual, conforme o arquivo"),
-    ("Ata da sessão do CONSEPE nº 700", "nao_academica", "nao_se_aplica (ata de conselho, mesmo que cite cursos)"),
-    ("Contratos vigentes / Diárias e passagens", "nao_academica", "nao_se_aplica"),
-    ("Relatório de gestão da pró-reitoria de graduação", "nao_academica", "nao_se_aplica (é sobre a gestão)"),
+     "lista_de_registros; anotar 'inclui técnicos' (só se der para separar os professores pelo cargo)"),
+    ("Relação de técnicos-administrativos", "nao_academica", "lista_de_registros"),
+    ("Quantitativo de alunos por curso", "discentes_estudantes", "so_totais"),
+    ("Estudantes matriculados 2025.1", "discentes_estudantes", "lista_de_registros"),
+    ("Cursos de graduação ofertados", "cursos", "lista_de_registros (uma linha por curso)"),
+    ("Dissertações e teses defendidas", "tcc_dissertacoes_teses", "lista_de_registros"),
+    ("Projetos de extensão aprovados", "projetos_pesquisa_extensao", "lista_de_registros"),
+    ("Bolsistas de iniciação científica", "projetos_pesquisa_extensao", "lista_de_registros"),
+    ("Grupos de pesquisa certificados", "grupos_pesquisa", "lista_de_registros"),
+    ("Departamentos e centros acadêmicos", "unidades_academicas", "lista_de_registros"),
+    ("Turmas ofertadas no semestre", "outra_academica", "lista_de_registros"),
+    ("Editais de iniciação científica", "outra_academica", "documento_ou_texto (são editais, não projetos)"),
+    ("Taxa de evasão por curso", "discentes_estudantes", "so_totais"),
+    ("Ata da sessão do CONSEPE nº 700", "nao_academica", "documento_ou_texto (ata de conselho, mesmo que cite cursos)"),
+    ("Contratos vigentes; diárias e passagens", "nao_academica", "lista_de_registros"),
+    ("Relatório de gestão da pró-reitoria de graduação", "nao_academica", "documento_ou_texto (é sobre a gestão)"),
 ]
 DICA_CATEGORIA = ("Assunto principal do conjunto. Veja a aba Categorias. Ex.: dissertações = tcc_dissertacoes_teses; "
                   "atas de conselho = nao_academica; turmas ou estágios = outra_academica.")
-DICA_GRANULARIDADE = "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; nao_se_aplica = sem tabela."
-GRANULARIDADE = ["individual", "agregado", "nao_se_aplica"]
+# "O que o conjunto traz": pergunta simples, respondida em todas as linhas; vira a granularidade na avaliação
+O_QUE_TRAZ = {"lista_de_registros": "individual", "so_totais": "agregado", "documento_ou_texto": "nao_se_aplica"}
+DICA_O_QUE_TRAZ = ("lista_de_registros = uma linha por pessoa, curso ou projeto; so_totais = só quantidades "
+                   "(ex.: número de docentes por campus); documento_ou_texto = ata, relatório, edital, sem tabela.")
 SIM_NAO = ["sim", "nao"]
 
 GABARITO = Path("dados/validacao_gabarito.csv")
@@ -95,14 +98,14 @@ ABA_C, ABA_G = "Classificação", "G - Instituições"
 ABAS_C_ANTIGAS = ("C - Classificação",)  # planilhas da versão anterior (tarefas C e G)
 
 CAMPOS_C = ["id_amostra", "fonte", "sigla", "titulo", "link"]
-PREENCHER_C = ["link_abre", "categoria_principal", "categoria_secundaria", "granularidade", "observacao",
+PREENCHER_C = ["link_abre", "categoria", "o_que_traz", "observacao",
                "verificado_por", "data_verificacao"]
 CAMPOS_G = ["sigla", "nome", "tipo", "uf", "situacao", "dominio"]
 PREENCHER_G = ["consta_na_lista_oficial", "nome_oficial", "sigla_oficial", "ano_criacao", "lei_criacao",
                "fonte_url", "observacao", "verificado_por", "data_verificacao"]
 LISTAS = {
-    "link_abre": SIM_NAO, "categoria_principal": OPCOES_CATEGORIA, "categoria_secundaria": OPCOES_CATEGORIA,
-    "granularidade": GRANULARIDADE, "consta_na_lista_oficial": SIM_NAO,
+    "link_abre": SIM_NAO, "categoria": OPCOES_CATEGORIA, "o_que_traz": list(O_QUE_TRAZ),
+    "consta_na_lista_oficial": SIM_NAO,
 }
 
 FONTE = Font(name="Arial", size=10)
@@ -184,8 +187,7 @@ def montar_aba(ws, campos, linhas, preencher, larguras):
     for j, campo in enumerate(todas, 1):
         ws.column_dimensions[get_column_letter(j)].width = larguras.get(campo, 16)
         if campo in LISTAS:
-            dica = {"categoria_principal": DICA_CATEGORIA, "categoria_secundaria": DICA_CATEGORIA,
-                    "granularidade": DICA_GRANULARIDADE}.get(campo)
+            dica = {"categoria": DICA_CATEGORIA, "o_que_traz": DICA_O_QUE_TRAZ}.get(campo)
             dv = DataValidation(type="list", formula1='"' + ",".join(LISTAS[campo]) + '"', allow_blank=True,
                                 showErrorMessage=True, errorTitle="Valor inválido", error="Escolha um valor da lista.",
                                 showInputMessage=bool(dica), promptTitle=campo[:32] if dica else None, prompt=dica)
@@ -205,10 +207,10 @@ INSTRUCOES = [
     ("Como preencher (aba Classificação, 100 linhas)", NEGRITO),
     ("1. Clique no link de cada linha e abra a página do conjunto de dados.", FONTE),
     ("2. link_abre: 'sim' ou 'nao'. Se não abrir, tente de novo mais tarde; se continuar, marque 'nao' e siga em frente.", FONTE),
-    ("3. categoria_principal: o assunto principal do conjunto. Veja a aba Categorias, com explicação e exemplos.", FONTE),
-    ("4. categoria_secundaria: só se houver claramente um segundo assunto; na maioria das vezes, deixe em branco.", FONTE),
-    ("5. granularidade: 'individual' (uma linha por pessoa, curso ou projeto), 'agregado' (só totais) ou 'nao_se_aplica'.", FONTE),
-    ("6. observacao: o que ajudar a entender a decisão. Depois, suas iniciais em verificado_por e a data (AAAA-MM-DD).", FONTE),
+    ("3. categoria: o assunto do conjunto. Veja a aba Categorias, com explicação e exemplos.", FONTE),
+    ("4. o_que_traz: o conjunto traz uma LISTA (uma linha por pessoa, curso ou projeto), SÓ TOTAIS (quantidades,", FONTE),
+    ("   como 'número de docentes por campus') ou é um DOCUMENTO (ata, relatório, edital)? Responda em todas as linhas.", FONTE),
+    ("5. observacao: o que ajudar a entender a decisão. Depois, suas iniciais em verificado_por e a data (AAAA-MM-DD).", FONTE),
     ("", None),
     ("Em dupla: cada pessoa preenche a SUA cópia, sozinha, sem combinar respostas. As divergências são resolvidas", FONTE),
     ("depois, numa reunião de consenso. Dúvidas durante o trabalho: consulte o guia ou o professor, não o colega.", FONTE),
@@ -222,8 +224,8 @@ INSTRUCOES = [
     ("Exemplo de linha preenchida", NEGRITO),
 ]
 EXEMPLO = {"id_amostra": "C000", "fonte": "portal_proprio", "sigla": "UFXX", "titulo": "Docentes ativos 2025",
-           "link_abre": "sim", "categoria_principal": "docentes_professores", "categoria_secundaria": "",
-           "granularidade": "individual", "observacao": "lista com nome, SIAPE, lotação e titulação",
+           "link_abre": "sim", "categoria": "docentes_professores", "o_que_traz": "lista_de_registros",
+           "observacao": "lista com nome, SIAPE, lotação e titulação",
            "verificado_por": "ABC", "data_verificacao": "2026-12-05"}
 
 
@@ -257,13 +259,21 @@ def gerar(rodada):
             c.font, c.border = FONTE, BORDA
             c.alignment = Alignment(wrap_text=True, vertical="top")
     leg.append([])
-    leg.append(["Granularidade", "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; "
-                "nao_se_aplica = conjuntos não acadêmicos ou sem tabela", ""])
+    leg.append(["O que o conjunto traz (coluna o_que_traz)", "", ""])
     leg.cell(leg.max_row, 1).font = NEGRITO
+    for linha in (("lista_de_registros", "Uma linha por pessoa, curso, projeto ou trabalho",
+                   "lista de docentes com nome e cargo; cursos com código e turno"),
+                  ("so_totais", "Só quantidades, contagens ou percentuais, sem os registros",
+                   "número de docentes por campus; alunos por curso; taxa de evasão"),
+                  ("documento_ou_texto", "Não é uma tabela de dados", "ata, relatório, edital, plano, portaria")):
+        leg.append(list(linha))
+        for c in leg[leg.max_row]:
+            c.font, c.border = FONTE, BORDA
+            c.alignment = Alignment(wrap_text=True, vertical="top")
     leg.append([])
     leg.append(["Exemplos resolvidos", "", ""])
     leg.cell(leg.max_row, 1).font = NEGRITO
-    leg.append(["título do conjunto (exemplo)", "categoria_principal", "granularidade / observação"])
+    leg.append(["título do conjunto (exemplo)", "categoria", "o_que_traz / observação"])
     for c in leg[leg.max_row]:
         c.font, c.fill, c.border = NEGRITO, CABECALHO, BORDA
     for ex in EXEMPLOS_RESOLVIDOS:
@@ -274,7 +284,7 @@ def gerar(rodada):
     for col, w in zip("ABC", (28, 48, 70)):
         leg.column_dimensions[col].width = w
     montar_aba(wb.create_sheet(ABA_C), CAMPOS_C, am.to_dict("records"), PREENCHER_C,
-               {"titulo": 45, "link": 40, "observacao": 40, "categoria_principal": 20, "categoria_secundaria": 20})
+               {"titulo": 45, "link": 40, "observacao": 40, "categoria": 26, "o_que_traz": 20})
     wb.save(PLANILHA)
     print(f"{PLANILHA}: {len(am)} conjuntos; gabarito em {GABARITO}")
     print(am.groupby(["fonte", "estrato"]).size().unstack(0).to_string())
@@ -325,12 +335,26 @@ def kappa_simples(a, b):
     return (po - pe) / (1 - pe) if pe < 1 else float("nan")
 
 
+def normalizar(t):
+    """Aceita a planilha nova (categoria, o_que_traz) e a antiga (categoria_principal/secundaria, granularidade)."""
+    if "categoria" in t.columns:
+        t["categoria_principal"] = t["categoria"]
+    if "categoria_secundaria" not in t.columns:
+        t["categoria_secundaria"] = ""
+    if "o_que_traz" in t.columns:
+        t["granularidade"] = t["o_que_traz"].map(lambda v: O_QUE_TRAZ.get(v, v))
+    if "granularidade" not in t.columns:
+        t["granularidade"] = ""
+    return t
+
+
 def referencia_humana(out):
     """Junta as planilhas importadas. Retorna a classificação de referência e acrescenta a concordância a 'out'."""
     arquivos = sorted(SAIDA_C.parent.glob("validacao_tematica_*.csv"))
     if not arquivos:
-        return pd.read_csv(SAIDA_C, dtype=str).fillna("")[COLS_HUM]
-    tabs = {f.stem.removeprefix("validacao_tematica_"): pd.read_csv(f, dtype=str).fillna("") for f in arquivos}
+        return normalizar(pd.read_csv(SAIDA_C, dtype=str).fillna(""))[COLS_HUM]
+    tabs = {f.stem.removeprefix("validacao_tematica_"): normalizar(pd.read_csv(f, dtype=str).fillna(""))
+            for f in arquivos}
     for nome, t in tabs.items():
         t.drop(t[(t.link_abre != "sim") | (t.categoria_principal == "")].index, inplace=True)
     nomes = list(tabs)
@@ -409,8 +433,11 @@ def avaliar():
         out += [f"## {fonte}",
                 f"Escopo acadêmico estimado: regra {100 * est_auto:.1f}%; humano {100 * est_hum:.1f}%.",
                 f"Concordância (ponderada): {100 * po:.1f}%; kappa de Cohen: {kappa:.2f}.", ""]
-    gr = d[d.hum_acad].granularidade.value_counts()
-    out += ["## Granularidade dos conjuntos acadêmicos (segundo o humano)", gr.to_frame("conjuntos").to_markdown(), ""]
+    d["categoria_ref"] = d.categoria_principal.map(lambda c: CATEGORIAS_PLANILHA.get(c, c))
+    gr = pd.crosstab(d[d.hum_acad].categoria_ref, d[d.hum_acad].granularidade, margins=True, margins_name="Total")
+    out += ["## O que os conjuntos acadêmicos trazem (lista de registros, só totais ou documento)",
+            "individual = lista de registros; agregado = só totais; nao_se_aplica = documento ou texto.",
+            gr.to_markdown(), ""]
     Path("resultados/validacao_tematica.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 
