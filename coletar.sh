@@ -15,7 +15,7 @@ OUT="resultados/$DATA"
 mkdir -p "$OUT/logs"
 
 {
-  echo "data_coleta: $DATA"
+  echo "data_coleta: ${DATA:0:10}"
   echo "inicio_utc: $(date -u +%FT%TZ)"
   echo "python: $(python --version 2>&1)"
   echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo 'sem git')"
@@ -44,7 +44,7 @@ echo "[4/4] Tabelas do artigo"
 python src/gerar_resultados.py --auditoria "$OUT/auditoria_$DATA.csv" \
   --novas "$OUT/auditoria_novas_$DATA.csv" --resumo "$OUT/descoberta/resumo.csv" \
   --saida "$OUT/tabelas_artigo.md" > /dev/null
-python src/diagnostico.py --rodada "$OUT" --saida "$OUT/diagnostico" --referencia "$DATA" > /dev/null
+python src/diagnostico.py --rodada "$OUT" --saida "$OUT/diagnostico" --referencia "${DATA:0:10}" > /dev/null
 
 echo "fim_utc: $(date -u +%FT%TZ)" >> "$OUT/ambiente.txt"
 echo "Concluído: $OUT"

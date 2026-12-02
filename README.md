@@ -49,6 +49,27 @@ python src/gerar_resultados.py --auditoria resultados/2026-12-01/auditoria_2026-
   --resumo resultados/2026-12-01/descoberta/resumo.csv --saida /tmp/tabelas.md
 ```
 
+### No Windows
+
+O `coletar.py` faz o mesmo que o `coletar.sh` e funciona no Windows (e no Linux e macOS). No PowerShell:
+
+```powershell
+git clone https://github.com/LambdaGeo/paper-opendata-uni.git
+cd paper-opendata-uni
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.exemplo .env        # e edite o .env no Bloco de Notas, colocando o token do dados.gov.br
+python coletar.py
+```
+
+Requisitos: Python 3.10 ou mais recente (no instalador, marque "Add python.exe to PATH") e Git. Se o PowerShell
+recusar o `activate`, rode antes `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+**Duas máquinas no mesmo dia** gravariam na mesma pasta `resultados/<data>`. Nesse caso, use um rótulo em cada uma,
+por exemplo `python coletar.py 2026-12-04-win` e `python coletar.py 2026-12-04-ufma`; a data de referência é
+lida dos 10 primeiros caracteres do rótulo, e o `consolidar.py` trata as duas como rodadas separadas.
+
 ## Indicadores
 
 | Dimensão | Medida |
