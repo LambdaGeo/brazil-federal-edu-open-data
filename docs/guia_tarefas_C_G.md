@@ -40,22 +40,23 @@ repositório, nos resultados ou com colegas. Se você souber a resposta automát
 2. Preencha **link_abre**: `sim` ou `nao`. Se não abrir, tente de novo mais tarde. Se continuar sem abrir,
    marque `nao`, preencha só `observacao`, `verificado_por` e `data_verificacao`, e passe para a próxima.
 3. Leia o título, a descrição e, se ainda tiver dúvida, os nomes dos arquivos ou as primeiras linhas de um deles.
-4. Escolha a **categoria_principal**, isto é, o assunto principal do conjunto:
+4. Escolha a **categoria_principal**, isto é, o assunto principal do conjunto. A mesma tabela está na aba
+   **Categorias** da planilha, e ao clicar na célula aparece um lembrete:
 
    | Valor | Use quando o conjunto trata de… | Exemplos |
    |---|---|---|
    | `cursos` | cursos oferecidos | cursos de graduação, cursos técnicos, matriz curricular |
-   | `docentes` | professores | docentes ativos, titulação dos professores |
-   | `discentes` | estudantes | alunos matriculados, ingressantes, egressos |
-   | `projetos_pesquisa` | projetos de pesquisa, extensão ou iniciação científica | projetos de extensão, bolsistas de IC |
+   | `docentes_professores` | professores | docentes ativos, titulação dos professores |
+   | `discentes_estudantes` | estudantes | alunos matriculados, ingressantes, egressos |
+   | `projetos_pesquisa_extensao` | projetos de pesquisa, extensão ou iniciação científica | projetos de extensão, bolsistas de IC |
    | `grupos_pesquisa` | grupos de pesquisa | grupos certificados no CNPq |
-   | `monografias` | trabalhos acadêmicos | TCCs, dissertações, teses |
-   | `unidades` | unidades acadêmicas | departamentos, centros, campi |
+   | `tcc_dissertacoes_teses` | trabalhos acadêmicos de conclusão | TCCs, monografias, dissertações, teses |
+   | `unidades_academicas` | unidades acadêmicas | departamentos, centros, campi |
    | `outra_academica` | outro tema de ensino ou pesquisa | turmas, estágios, processo seletivo, editais de IC |
    | `nao_academica` | gestão e assuntos administrativos | contratos, orçamento, diárias, patrimônio, atas de conselho |
 
 5. **categoria_secundaria**: preencha só se o conjunto tratar claramente de um segundo assunto (por exemplo,
-   "docentes e técnicos por campus" → principal `docentes`, secundária `unidades`). Na maioria dos casos, deixe
+   "docentes e técnicos por campus" → principal `docentes_professores`, secundária `unidades_academicas`). Na maioria dos casos, deixe
    em branco.
 6. **granularidade**:
    - `individual`: uma linha por pessoa, curso ou projeto (por exemplo, uma lista de docentes com nome);
@@ -68,7 +69,7 @@ repositório, nos resultados ou com colegas. Se você souber a resposta automát
 - **Atas e resoluções de conselhos** (CONSEPE, CONSUNI, Conselho Diretor): `nao_academica`, mesmo que falem de
   cursos ou de ensino. O conjunto é sobre o funcionamento do conselho.
 - **Listas de servidores**: se a lista permite separar os professores (por exemplo, tem uma coluna de cargo com
-  "professor"), use `docentes` e anote "inclui técnicos" em `observacao`. Se for só de técnicos-administrativos ou
+  "professor"), use `docentes_professores` e anote "inclui técnicos" em `observacao`. Se for só de técnicos-administrativos ou
   não permitir separar, use `nao_academica`.
 - **Assistência estudantil, bolsas e auxílios para estudantes**: `outra_academica`.
 - **Dados sobre a própria gestão acadêmica** (por exemplo, "relatório de gestão da pró-reitoria de graduação"):
@@ -81,7 +82,7 @@ repositório, nos resultados ou com colegas. Se você souber a resposta automát
 | Coluna | Valor |
 |---|---|
 | link_abre | sim |
-| categoria_principal | docentes |
+| categoria_principal | docentes_professores |
 | categoria_secundaria | (vazio) |
 | granularidade | individual |
 | observacao | lista com nome, SIAPE, lotação e titulação |

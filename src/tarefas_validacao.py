@@ -31,7 +31,33 @@ POR_CATEGORIA = 5   # por categoria acadêmica e por fonte
 NAO_ACADEMICOS = 15  # por fonte
 ACADEMICAS = ["cursos", "docentes", "discentes", "projetos_pesquisa", "grupos_pesquisa", "monografias",
               "unidades"]
-OPCOES_CATEGORIA = ACADEMICAS + ["outra_academica", "nao_academica"]
+# Na planilha, nomes autoexplicativos; na avaliação, traduzidos para as categorias internas
+CATEGORIAS_PLANILHA = {
+    "cursos": "cursos",
+    "docentes_professores": "docentes",
+    "discentes_estudantes": "discentes",
+    "projetos_pesquisa_extensao": "projetos_pesquisa",
+    "grupos_pesquisa": "grupos_pesquisa",
+    "tcc_dissertacoes_teses": "monografias",
+    "unidades_academicas": "unidades",
+    "outra_academica": "outra_academica",
+    "nao_academica": "nao_academica",
+}
+OPCOES_CATEGORIA = list(CATEGORIAS_PLANILHA)
+LEGENDA_CATEGORIAS = [
+    ("cursos", "Cursos oferecidos", "cursos de graduação, cursos técnicos, matriz curricular, PPC"),
+    ("docentes_professores", "Professores", "docentes ativos, titulação dos professores, servidores com cargo de professor"),
+    ("discentes_estudantes", "Estudantes", "alunos matriculados, ingressantes, egressos, concluintes"),
+    ("projetos_pesquisa_extensao", "Projetos de pesquisa, extensão ou iniciação científica", "projetos de extensão, bolsistas de IC"),
+    ("grupos_pesquisa", "Grupos de pesquisa", "grupos certificados no CNPq"),
+    ("tcc_dissertacoes_teses", "Trabalhos acadêmicos de conclusão", "TCCs, monografias, dissertações, teses"),
+    ("unidades_academicas", "Unidades acadêmicas", "departamentos, centros, campi, institutos"),
+    ("outra_academica", "Outro tema de ensino ou pesquisa", "turmas, estágios, processo seletivo, editais, assistência estudantil"),
+    ("nao_academica", "Gestão e assuntos administrativos", "contratos, orçamento, diárias, patrimônio, atas de conselho, servidores técnicos"),
+]
+DICA_CATEGORIA = ("Assunto principal do conjunto. Veja a aba Categorias. Ex.: dissertações = tcc_dissertacoes_teses; "
+                  "atas de conselho = nao_academica; turmas ou estágios = outra_academica.")
+DICA_GRANULARIDADE = "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; nao_se_aplica = sem tabela."
 GRANULARIDADE = ["individual", "agregado", "nao_se_aplica"]
 SIM_NAO = ["sim", "nao"]
 
@@ -131,8 +157,11 @@ def montar_aba(ws, campos, linhas, preencher, larguras):
     for j, campo in enumerate(todas, 1):
         ws.column_dimensions[get_column_letter(j)].width = larguras.get(campo, 16)
         if campo in LISTAS:
+            dica = {"categoria_principal": DICA_CATEGORIA, "categoria_secundaria": DICA_CATEGORIA,
+                    "granularidade": DICA_GRANULARIDADE}.get(campo)
             dv = DataValidation(type="list", formula1='"' + ",".join(LISTAS[campo]) + '"', allow_blank=True,
-                                showErrorMessage=True, errorTitle="Valor inválido", error="Escolha um valor da lista.")
+                                showErrorMessage=True, errorTitle="Valor inválido", error="Escolha um valor da lista.",
+                                showInputMessage=bool(dica), promptTitle=campo[:32] if dica else None, prompt=dica)
             ws.add_data_validation(dv)
             dv.add(f"{get_column_letter(j)}2:{get_column_letter(j)}{n + (30 if ws.title == ABA_G else 0)}")
     ws.row_dimensions[1].height = 30
@@ -150,8 +179,8 @@ INSTRUCOES = [
     ("Aba C — Classificação (100 conjuntos de dados)", NEGRITO),
     ("Abra o link de cada conjunto e diga de que trata. Decida pelo conteúdo (título, descrição e, se preciso, o arquivo),", FONTE),
     ("não pelo nome do grupo ou da pró-reitoria que publicou. Não pesquise como o conjunto foi classificado antes.", FONTE),
-    ("• categoria_principal: o assunto principal. Use 'outra_academica' para temas de ensino ou pesquisa fora da lista", FONTE),
-    ("  (por exemplo, turmas, estágios, processo seletivo) e 'nao_academica' para gestão, contratos, orçamento, atas etc.", FONTE),
+    ("• categoria_principal: o assunto principal. A aba 'Categorias' explica cada opção, com exemplos.", FONTE),
+    ("  Ex.: dissertações e teses = 'tcc_dissertacoes_teses'; turmas e estágios = 'outra_academica'; atas = 'nao_academica'.", FONTE),
     ("• categoria_secundaria: só se o conjunto tratar claramente de um segundo assunto; senão, deixe em branco.", FONTE),
     ("• granularidade: 'individual' (uma linha por pessoa, curso ou projeto), 'agregado' (só totais) ou 'nao_se_aplica'.", FONTE),
     ("• link_abre: 'nao' se a página não abrir; nesse caso, preencha só observacao, verificado_por e data.", FONTE),
@@ -164,7 +193,7 @@ INSTRUCOES = [
     ("Exemplo de linha preenchida (aba C)", NEGRITO),
 ]
 EXEMPLO = {"id_amostra": "C000", "fonte": "portal_proprio", "sigla": "UFXX", "titulo": "Docentes ativos 2025",
-           "link_abre": "sim", "categoria_principal": "docentes", "categoria_secundaria": "",
+           "link_abre": "sim", "categoria_principal": "docentes_professores", "categoria_secundaria": "",
            "granularidade": "individual", "observacao": "lista com nome, SIAPE, lotação e titulação",
            "verificado_por": "ABC", "data_verificacao": "2026-12-05"}
 
@@ -191,6 +220,21 @@ def gerar(rodada):
     for j in range(1, len(EXEMPLO) + 1):
         ins.column_dimensions[get_column_letter(j)].width = 18
 
+    leg = wb.create_sheet("Categorias")
+    leg.append(["valor na planilha", "o que é", "exemplos"])
+    for c in leg[1]:
+        c.font, c.fill, c.border = NEGRITO, CABECALHO, BORDA
+    for linha in LEGENDA_CATEGORIAS:
+        leg.append(list(linha))
+        for c in leg[leg.max_row]:
+            c.font, c.border = FONTE, BORDA
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    leg.append([])
+    leg.append(["Granularidade", "individual = uma linha por pessoa, curso ou projeto; agregado = só totais; "
+                "nao_se_aplica = conjuntos não acadêmicos ou sem tabela", ""])
+    leg.cell(leg.max_row, 1).font = NEGRITO
+    for col, w in zip("ABC", (28, 48, 70)):
+        leg.column_dimensions[col].width = w
     montar_aba(wb.create_sheet(ABA_C), CAMPOS_C, am.to_dict("records"), PREENCHER_C,
                {"titulo": 45, "link": 40, "observacao": 40, "categoria_principal": 20, "categoria_secundaria": 20})
     montar_aba(wb.create_sheet(ABA_G), CAMPOS_G, u, PREENCHER_G,
@@ -227,7 +271,9 @@ def avaliar():
                   on="id_amostra")
     d = d[(d.link_abre == "sim") & (d.categoria_principal != "")].copy()
     d["auto"] = d.categorias_automaticas.fillna("").map(lambda s: set(s.split(";")) - {""})
-    d["humano"] = d.apply(lambda r: {r.categoria_principal, r.categoria_secundaria} - {""}, axis=1)
+    d["humano"] = d.apply(lambda r: {CATEGORIAS_PLANILHA.get(r.categoria_principal, r.categoria_principal),
+                                     CATEGORIAS_PLANILHA.get(r.categoria_secundaria, r.categoria_secundaria)} - {""},
+                          axis=1)
     d["auto_acad"] = d.auto.map(bool)
     d["hum_acad"] = d.humano.map(lambda h: bool(h - {"nao_academica"}))
     # peso de cada conjunto: população do estrato / tamanho da amostra do estrato
