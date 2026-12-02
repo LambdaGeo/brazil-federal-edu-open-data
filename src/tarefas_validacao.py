@@ -13,7 +13,7 @@ arquivo e rode avaliar de novo: o consenso passa a ser a referência.
 
 gerar     sorteia a amostra da tarefa C (semente fixa), grava a classificação automática em
           dados/validacao_gabarito.csv (NÃO vai para a planilha, para não influenciar quem classifica) e
-          gera docs/tarefas_C_G.xlsx com as abas de instruções, C e G.
+          gera docs/tarefa_validacao.xlsx (instruções, categorias com exemplos e classificação).
 importar  lê a planilha preenchida e grava dados/validacao_tematica.csv e dados/universo_conferencia.csv.
 avaliar   compara a classificação humana com a automática e grava resultados/validacao_tematica.md.
 """
