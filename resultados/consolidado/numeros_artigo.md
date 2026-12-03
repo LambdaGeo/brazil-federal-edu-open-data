@@ -77,3 +77,15 @@ Total de recursos (todas as fontes do catálogo): 17498; fontes: {'ckan': 17489,
 | não especificada ou ausente               |         519 |  24.5 |
 | outras                                    |          16 |   0.8 |
 Conjuntos com palavra-chave: 1568 de 2121 (73.9%).
+
+## Mediana por instituição (portais CKAN)
+|                                               |   count |   25% |   50% |   75% |
+|:----------------------------------------------|--------:|------:|------:|------:|
+| % recursos em formato aberto e estruturado    |      53 |  60.6 |  79.7 |  93.9 |
+| % conjuntos sem licença                       |      53 |   0   |   0   |  10.5 |
+| % conjuntos sem modificação há mais de 3 anos |      53 |   0   |   4.2 |  28.9 |
+| % conjuntos acadêmicos                        |      53 |  37.5 |  46.7 |  58.8 |
+Conjuntos sem licença: 519; maior portal: 322; portais com mais da metade nessa situação: 11.
+Conjuntos mais de 3 anos: 596; maior portal: 242; portais com mais da metade nessa situação: 10.
+
+Recursos de 2023 com falha confirmada: 48; a instituição ainda publica a mesma coleção: 23; o próprio recurso continua no catálogo: 7; coleção não encontrada: 25. Inconclusivos: 12.

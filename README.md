@@ -79,7 +79,7 @@ ou recurso só é indisponível se falhar em todas as rodadas. `instabilidade.md
 
 ```bash
 python src/cobertura_canonica.py --rodada resultados/consolidado
-python src/numeros_artigo.py --rodada resultados/consolidado
+python src/numeros_artigo.py --rodada resultados/consolidado --referencia 2026-12-03
 python src/conferir_universo.py --arquivo resultados/conferencia_universo/PDA_Lista_Instituicoes_Ensino_Superior_do_Brasil_EMEC.csv
 python src/tarefas_validacao.py avaliar      # depois de importar a planilha preenchida (ver abaixo)
 ```

@@ -45,6 +45,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rodada", required=True)
     ap.add_argument("--manual", default="dados/verificacao_manual.csv")
+    ap.add_argument("--referencia", help="data de referência para a atualidade (padrão: hoje)")
     a = ap.parse_args()
     rod = Path(a.rodada)
     out = [f"# Números do artigo — {rod.name}", ""]
@@ -160,6 +161,44 @@ def main():
             md(lic.to_frame("conjuntos").assign(pct=lambda d: (100 * d.conjuntos / len(pac)).round(1))),
             f"Conjuntos com palavra-chave: {int((pac.pacote_n_tags.fillna(0) > 0).sum())} de {len(pac)} "
             f"({100 * (pac.pacote_n_tags.fillna(0) > 0).mean():.1f}%).", ""]
+
+    # ---- Indicadores por instituição (mediana entre portais CKAN), para não deixar os portais maiores dominarem
+    ck2 = ck.assign(cat=ck.formato.map(normaliza_formato).map(categoria_formato))
+    pac2 = pac.assign(lic=pac.licenca.map(licenca_cat))
+    ref = pd.Timestamp(a.referencia, tz="UTC") if a.referencia else pd.Timestamp.now(tz="UTC")
+    pac2["velho"] = (ref - pd.to_datetime(pac2.pacote_modificado, errors="coerce", utc=True)).dt.days / 365.25 > 3
+    acad = ck.groupby(["sigla", "pacote_id"]).categorias_sugeridas.apply(
+        lambda s_: bool(set(";".join(s_.fillna("")).split(";")) - {""})).groupby("sigla").mean()
+    ind = {"% recursos em formato aberto e estruturado": ck2.groupby("sigla").cat.apply(lambda s_: (s_ == "aberto e estruturado").mean()),
+           "% conjuntos sem licença": pac2.groupby("sigla").lic.apply(lambda s_: (s_ == "não especificada ou ausente").mean()),
+           "% conjuntos sem modificação há mais de 3 anos": pac2.groupby("sigla").velho.mean(),
+           "% conjuntos acadêmicos": acad}
+    out += ["## Mediana por instituição (portais CKAN)",
+            md(pd.DataFrame({k: (100 * v).describe()[["count", "25%", "50%", "75%"]].round(1) for k, v in ind.items()}).T)]
+    for nome, cond in (("sem licença", pac2.lic == "não especificada ou ausente"), ("mais de 3 anos", pac2.velho)):
+        cont = pac2[cond].groupby("sigla").size().sort_values(ascending=False)
+        maior = pac2.groupby("sigla").apply(lambda d: cond[d.index].mean())
+        out += [f"Conjuntos {nome}: {int(cond.sum())}; maior portal: {int(cont.iloc[0])}; "
+                f"portais com mais da metade nessa situação: {int((maior > 0.5).sum())}."]
+    out += [""]
+
+    # ---- Recursos de 2023 que falharam: a coleção continua publicada em 2026?
+    aud = sorted(rod.glob("auditoria_*.csv"))
+    aud = [x for x in aud if "novas" not in x.name]
+    if aud:
+        a23 = pd.read_csv(aud[0])
+        a23["inst"] = a23.instituicao.str.upper()
+        inconc = a23.status.astype(str).str.startswith(("erro_conexao", "timeout"))
+        falha = a23[(a23.status != "ok") & ~inconc].copy()
+        rid = falha.url_alvo.str.extract(r"resource_id=([0-9a-f-]{36})")[0].fillna(
+            falha.url_alvo.str.extract(r"/resource/([0-9a-f-]{36})")[0])
+        no_cat = rid.isin(set(c.recurso_id.dropna()))
+        e2 = c.assign(cat=c.categorias_sugeridas.fillna("").str.split(";")).explode("cat")
+        pres = set(zip(e2.sigla.str.upper(), e2.cat))
+        mesma = pd.Series([(i, k) in pres for i, k in zip(falha.inst, falha.colecao)], index=falha.index)
+        out += [f"Recursos de 2023 com falha confirmada: {len(falha)}; a instituição ainda publica a mesma coleção: "
+                f"{int(mesma.sum())}; o próprio recurso continua no catálogo: {int(no_cat.sum())}; "
+                f"coleção não encontrada: {int((~mesma).sum())}. Inconclusivos: {int(inconc.sum())}.", ""]
 
     (rod / "numeros_artigo.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
