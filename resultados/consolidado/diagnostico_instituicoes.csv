@@ -1,0 +1,111 @@
+sigla,nome,tipo,uf,status_descoberta,portal_url_melhor,conjuntos,recursos,pct_recursos_formato_aberto,conjuntos_mod_12m,tem_cursos,tem_docentes,tem_discentes
+FURG,Universidade Federal do Rio Grande,Universidade,RS,nao_localizado,,,,,,False,False,False
+IFAC,Instituto Federal do Acre,Instituto,AC,ckan,https://dados.ifac.edu.br,56.0,125.0,86.4,5.0,True,True,True
+IFAL,Instituto Federal de Alagoas,Instituto,AL,ckan,https://dadosabertos.ifal.edu.br,48.0,239.0,90.4,8.0,True,True,True
+IFAM,Instituto Federal do Amazonas,Instituto,AM,pagina_com_links,https://portal.ifam.edu.br/acesso-%C3%A0-informa%C3%A7%C3%A3o/dados-abertos/,,,100.0,,False,True,True
+IFAP,Instituto Federal do Amapá,Instituto,AP,pagina_sem_links,https://www.ifap.edu.br/acesso-a-informacao/dados-abertos/,,,,,False,False,False
+IFB,Instituto Federal de Brasília,Instituto,DF,nao_localizado,,,,,,False,False,False
+IFBA,Instituto Federal da Bahia,Instituto,BA,ckan,https://dadosabertos.ifba.edu.br,92.0,195.0,74.9,,True,True,True
+IFBAIANO,Instituto Federal Baiano,Instituto,BA,pagina_sem_links,https://ifbaiano.edu.br/portal/,,,,,False,False,False
+IFC,Instituto Federal Catarinense,Instituto,SC,ckan,https://dadosabertos.ifc.edu.br,32.0,111.0,54.1,32.0,True,True,True
+IFCE,Instituto Federal do Ceará,Instituto,CE,nao_localizado,,,,,,False,False,False
+IFES,Instituto Federal do Espírito Santo,Instituto,ES,pagina_sem_links,https://www.ifes.edu.br/,,,,,False,False,False
+IFF,Instituto Federal Fluminense,Instituto,RJ,ckan,https://dados.iff.edu.br,13.0,43.0,95.3,,True,True,False
+IFFAR,Instituto Federal Farroupilha,Instituto,RS,pagina_sem_links,https://dados.iffarroupilha.edu.br/doc/v1/,,,,,False,False,False
+IFG,Instituto Federal de Goiás,Instituto,GO,nao_localizado,,,,,,False,False,False
+IFGOIANO,Instituto Federal Goiano,Instituto,GO,nao_localizado,,,,,,False,False,False
+IFMA,Instituto Federal do Maranhão,Instituto,MA,nao_localizado,,,,,,False,False,False
+IFMG,Instituto Federal de Minas Gerais,Instituto,MG,ckan,https://dadosabertos.ifmg.edu.br,24.0,90.0,78.9,5.0,True,True,True
+IFMS,Instituto Federal de Mato Grosso do Sul,Instituto,MS,ckan,http://dados.ifms.edu.br,27.0,125.0,97.6,1.0,True,True,True
+IFMT,Instituto Federal de Mato Grosso,Instituto,MT,nao_localizado,,,,,,False,False,False
+IFNMG,Instituto Federal do Norte de Minas Gerais,Instituto,MG,pagina_sem_links,https://www.ifnmg.edu.br/dadosabertos,,,,,False,False,False
+IFPA,Instituto Federal do Pará,Instituto,PA,ckan,https://pda.ifpa.edu.br,41.0,370.0,79.7,23.0,True,True,True
+IFPB,Instituto Federal da Paraíba,Instituto,PB,pagina_sem_links,https://www.ifpb.edu.br/acesso-a-informacao/dados-abertos,,,,,False,False,False
+IFPE,Instituto Federal de Pernambuco,Instituto,PE,pagina_sem_links,https://portal.ifpe.edu.br,,,,,False,False,False
+IFPI,Instituto Federal do Piauí,Instituto,PI,ckan,https://dados.ifpi.edu.br,21.0,168.0,87.5,16.0,True,True,False
+IFPR,Instituto Federal do Paraná,Instituto,PR,ckan,https://dadosabertos.ifpr.edu.br,42.0,740.0,93.9,12.0,True,True,True
+IFRJ,Instituto Federal do Rio de Janeiro,Instituto,RJ,nao_localizado,,,,,,False,False,False
+IFRN,Instituto Federal do Rio Grande do Norte,Instituto,RN,ckan,https://dados.ifrn.edu.br,15.0,44.0,100.0,15.0,True,True,True
+IFRO,Instituto Federal de Rondônia,Instituto,RO,nao_localizado,,,,,,False,False,False
+IFRR,Instituto Federal de Roraima,Instituto,RR,ckan,https://dados.ifrr.edu.br,29.0,64.0,84.4,,True,True,False
+IFRS,Instituto Federal do Rio Grande do Sul,Instituto,RS,ckan,https://dados.ifrs.edu.br,7.0,21.0,71.4,,False,False,False
+IFS,Instituto Federal de Sergipe,Instituto,SE,pagina_sem_links,https://www.ifs.edu.br/dados-abertos,,,,,False,False,False
+IFSC,Instituto Federal de Santa Catarina,Instituto,SC,ckan,https://dados.ifsc.edu.br,15.0,31.0,51.6,15.0,True,True,True
+IFSERTAOPB,Instituto Federal do Sertão Paraibano,Instituto,PB,nao_localizado,,,,,,False,False,False
+IFSERTAOPE,Instituto Federal do Sertão Pernambucano,Instituto,PE,pagina_sem_links,https://ifsertaope.edu.br/,,,,,False,False,False
+IFSP,Instituto Federal de São Paulo,Instituto,SP,nao_localizado,,,,,,False,False,False
+IFSUDESTEMG,Instituto Federal do Sudeste de Minas Gerais,Instituto,MG,ckan,https://dados.ifsudestemg.edu.br,48.0,48.0,100.0,48.0,True,True,True
+IFSUL,Instituto Federal Sul-rio-grandense,Instituto,RS,pagina_sem_links,http://www.ifsul.edu.br/,,,,,False,False,False
+IFSULDEMINAS,Instituto Federal do Sul de Minas Gerais,Instituto,MG,nao_localizado,,,,,,False,False,False
+IFTM,Instituto Federal do Triângulo Mineiro,Instituto,MG,ckan,https://dadosabertos.iftm.edu.br,56.0,3208.0,100.0,5.0,True,True,True
+IFTO,Instituto Federal do Tocantins,Instituto,TO,ckan,https://dados.ifto.edu.br,4.0,12.0,66.7,1.0,True,True,False
+UFABC,Universidade Federal do ABC,Universidade,SP,pagina_sem_links,https://dados.ufabc.edu.br/,,,,,False,False,False
+UFAC,Universidade Federal do Acre,Universidade,AC,pagina_sem_links,https://www.ufac.br/transparencia/sobre/dados-abertos/,,,,,False,False,False
+UFAL,Universidade Federal de Alagoas,Universidade,AL,nao_localizado,,,,,,False,False,False
+UFAM,Universidade Federal do Amazonas,Universidade,AM,ckan,https://dadosabertos.ufam.edu.br,82.0,82.0,0.0,,True,True,True
+UFAPE,Universidade Federal do Agreste de Pernambuco,Universidade,PE,nao_localizado,,,,,,False,False,False
+UFBA,Universidade Federal da Bahia,Universidade,BA,ckan,https://dados.ufba.br,14.0,27.0,51.9,12.0,True,True,False
+UFC,Universidade Federal do Ceará,Universidade,CE,ckan,https://dados.ufc.br,92.0,215.0,91.6,91.0,True,True,True
+UFCA,Universidade Federal do Cariri,Universidade,CE,ckan,https://dados.ufca.edu.br,19.0,63.0,84.1,11.0,True,False,False
+UFCAT,Universidade Federal de Catalão,Universidade,GO,nao_localizado,,,,,,False,False,False
+UFCG,Universidade Federal de Campina Grande,Universidade,PB,pagina_sem_links,https://www.gov.br/ufcg/pt-br/acesso-a-informacao,,,,,False,False,False
+UFCI-MG,Universidade Federal de Ciência e Inovação de Minas Gerais (ex-CEFET-MG),Universidade,MG,pagina_sem_links,https://www.dados.cefetmg.br/,,,,,False,False,False
+UFCI-RJ,Universidade Federal de Ciência e Inovação do Rio de Janeiro (ex-CEFET/RJ),Universidade,RJ,ckan,https://dados.cefet-rj.br,29.0,193.0,29.0,29.0,True,True,True
+UFCSPA,Universidade Federal de Ciências da Saúde de Porto Alegre,Universidade,RS,ckan,https://dados.ufcspa.edu.br,32.0,91.0,64.8,24.0,True,True,True
+UFDPAR,Universidade Federal do Delta do Parnaíba,Universidade,PI,ckan,https://dadosabertos.ufdpar.edu.br,15.0,40.0,37.5,11.0,True,True,True
+UFERSA,Universidade Federal Rural do Semi-Árido,Universidade,RN,ckan,https://dadosabertos.ufersa.edu.br,13.0,44.0,100.0,13.0,True,True,True
+UFES,Universidade Federal do Espírito Santo,Universidade,ES,ckan,https://dados.ufes.br,5.0,376.0,100.0,5.0,True,True,True
+UFF,Universidade Federal Fluminense,Universidade,RJ,ckan,https://dados.uff.br,23.0,621.0,93.6,3.0,True,True,False
+UFFS,Universidade Federal da Fronteira Sul,Universidade,SC,ckan,https://dados.uffs.edu.br,24.0,48.0,100.0,21.0,True,True,True
+UFG,Universidade Federal de Goiás,Universidade,GO,ckan,https://dados.ufg.br,34.0,384.0,64.1,5.0,True,True,True
+UFGD,Universidade Federal da Grande Dourados,Universidade,MS,ckan,http://dadosabertos.ufgd.edu.br,34.0,220.0,84.5,9.0,True,True,True
+UFJ,Universidade Federal de Jataí,Universidade,GO,nao_localizado,,,,,,False,False,False
+UFJF,Universidade Federal de Juiz de Fora,Universidade,MG,ckan,https://dados.ufjf.br,31.0,153.0,73.9,25.0,True,True,True
+UFLA,Universidade Federal de Lavras,Universidade,MG,pagina_sem_links,https://dados.gov.br/dados/busca,,,,,False,False,False
+UFMA,Universidade Federal do Maranhão,Universidade,MA,ckan,https://dadosabertos.ufma.br,39.0,235.0,82.6,,True,True,True
+UFMG,Universidade Federal de Minas Gerais,Universidade,MG,ckan,https://dados.ufmg.br,26.0,318.0,48.7,25.0,True,True,True
+UFMS,Universidade Federal de Mato Grosso do Sul,Universidade,MS,ckan,https://dadosabertos.ufms.br,39.0,427.0,98.4,37.0,True,True,True
+UFMT,Universidade Federal de Mato Grosso,Universidade,MT,ckan,https://dados.ufmt.br,327.0,637.0,3.5,26.0,False,False,True
+UFNT,Universidade Federal do Norte do Tocantins,Universidade,TO,pagina_sem_links,https://ufnt.edu.br/acesso-a-informacao/dados-abertos/,,,,,False,False,False
+UFOB,Universidade Federal do Oeste da Bahia,Universidade,BA,pagina_sem_links,https://ufob.edu.br/,,,,,False,False,False
+UFOP,Universidade Federal de Ouro Preto,Universidade,MG,ckan,http://dados.ufop.br,70.0,523.0,70.7,55.0,True,True,True
+UFOPA,Universidade Federal do Oeste do Pará,Universidade,PA,pagina_sem_links,https://dados.ufopa.edu.br/,,,,,False,False,False
+UFPA,Universidade Federal do Pará,Universidade,PA,ckan,https://dados.ufpa.br,13.0,33.0,60.6,,True,False,False
+UFPB,Universidade Federal da Paraíba,Universidade,PB,ckan,https://dadosabertos.ufpb.br,24.0,88.0,68.2,24.0,True,True,True
+UFPE,Universidade Federal de Pernambuco,Universidade,PE,ckan,https://dados.ufpe.br,17.0,282.0,42.6,16.0,True,True,True
+UFPEL,Universidade Federal de Pelotas,Universidade,RS,ckan,http://dados.ufpel.edu.br,34.0,370.0,82.2,19.0,True,True,True
+UFPI,Universidade Federal do Piauí,Universidade,PI,pagina_sem_links,https://ufpi.br/dados-abertos,,,,,False,False,False
+UFPR,Universidade Federal do Paraná,Universidade,PR,pagina_sem_links,https://ufpr.br/transparencia/,,,,,False,False,False
+UFR,Universidade Federal de Rondonópolis,Universidade,MT,nao_localizado,,,,,,False,False,False
+UFRA,Universidade Federal Rural da Amazônia,Universidade,PA,nao_localizado,,,,,,False,False,False
+UFRB,Universidade Federal do Recôncavo da Bahia,Universidade,BA,ckan,http://dados.ufrb.edu.br,55.0,152.0,10.5,55.0,True,False,True
+UFRGS,Universidade Federal do Rio Grande do Sul,Universidade,RS,pagina_sem_links,https://www1.ufrgs.br/aplicacoesyii2/frontend/web/dadosabertos/,,,,,False,False,False
+UFRJ,Universidade Federal do Rio de Janeiro,Universidade,RJ,pagina_com_links,https://ufrj.br/acesso-a-informacao/dados-abertos/,,,0.0,,False,False,False
+UFRN,Universidade Federal do Rio Grande do Norte,Universidade,RN,ckan,https://dados.ufrn.br,89.0,629.0,85.5,88.0,True,True,True
+UFRPE,Universidade Federal Rural de Pernambuco,Universidade,PE,nao_localizado,,,,,,False,False,False
+UFRR,Universidade Federal de Roraima,Universidade,RR,nao_localizado,,,,,,False,False,False
+UFRRJ,Universidade Federal Rural do Rio de Janeiro,Universidade,RJ,nao_localizado,,,,,,False,False,False
+UFS,Universidade Federal de Sergipe,Universidade,SE,ckan,https://dados.ufs.br,30.0,185.0,74.6,24.0,True,True,True
+UFSB,Universidade Federal do Sul da Bahia,Universidade,BA,nao_localizado,,,,,,False,False,False
+UFSC,Universidade Federal de Santa Catarina,Universidade,SC,nao_localizado,,,,,,False,False,False
+UFSCAR,Universidade Federal de São Carlos,Universidade,SP,ckan,https://dados.ufscar.br,9.0,10.0,90.0,8.0,True,True,True
+UFSJ,Universidade Federal de São João del-Rei,Universidade,MG,nao_localizado,,,,,,False,False,False
+UFSM,Universidade Federal de Santa Maria,Universidade,RS,nao_localizado,,,,,,False,False,False
+UFT,Universidade Federal do Tocantins,Universidade,TO,pagina_sem_links,https://www.uft.edu.br/acesso-a-informacao/dados-abertos,,,,,False,False,False
+UFTM,Universidade Federal do Triângulo Mineiro,Universidade,MG,pagina_sem_links,https://antigo.uftm.edu.br/dados-abertos,,,,,False,False,False
+UFU,Universidade Federal de Uberlândia,Universidade,MG,pagina_sem_links,https://dados.ufu.br/,,,,,False,False,False
+UFV,Universidade Federal de Viçosa,Universidade,MG,ckan,https://dados.ufv.br,55.0,185.0,60.5,46.0,True,True,True
+UFVJM,Universidade Federal dos Vales do Jequitinhonha e Mucuri,Universidade,MG,nao_localizado,,,,,,False,False,False
+UNB,Universidade de Brasília,Universidade,DF,ckan,https://dados.unb.br,65.0,3097.0,99.0,21.0,True,True,True
+UNIFAL,Universidade Federal de Alfenas,Universidade,MG,nao_localizado,,,,,,False,False,False
+UNIFAP,Universidade Federal do Amapá,Universidade,AP,nao_localizado,,,,,,False,False,False
+UNIFEI,Universidade Federal de Itajubá,Universidade,MG,nao_localizado,,,,,,False,False,False
+UNIFESP,Universidade Federal de São Paulo,Universidade,SP,ckan,http://dadosabertos.unifesp.br,48.0,675.0,14.8,39.0,True,True,True
+UNIFESSPA,Universidade Federal do Sul e Sudeste do Pará,Universidade,PA,ckan,https://dados.unifesspa.edu.br,38.0,1201.0,96.3,14.0,True,True,True
+UNILA,Universidade Federal da Integração Latino-Americana,Universidade,PR,ckan,https://dados.unila.edu.br,33.0,100.0,66.0,32.0,True,True,True
+UNILAB,Universidade da Integração Internacional da Lusofonia Afro-Brasileira,Universidade,CE,pagina_sem_links,https://unilab.edu.br/dadosabertos/,,,,,False,False,False
+UNIPAMPA,Universidade Federal do Pampa,Universidade,RS,ckan,https://dados.unipampa.edu.br,4.0,13.0,100.0,4.0,True,False,True
+UNIR,Fundação Universidade Federal de Rondônia,Universidade,RO,nao_localizado,,,,,,False,False,False
+UNIRIO,Universidade Federal do Estado do Rio de Janeiro,Universidade,RJ,ckan,http://dados.unirio.br,6.0,13.0,76.9,,True,False,False
+UNIVASF,Universidade Federal do Vale do São Francisco,Universidade,PE,ckan,http://dados.univasf.edu.br,66.0,87.0,98.9,4.0,True,True,True
+UTFPR,Universidade Tecnológica Federal do Paraná,Universidade,PR,ckan,http://dados.utfpr.edu.br,17.0,38.0,55.3,,True,True,True

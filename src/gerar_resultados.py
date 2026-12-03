@@ -61,7 +61,7 @@ def main():
 
     # T3: qualidade dos recursos legíveis
     ok = pd.concat([a[a.status == "ok"].assign(origem="Recursos de 2023"),
-                    b[b.status == "ok"].assign(origem="Recursos descobertos em 2026")])
+                    b[b.status == "ok"].assign(origem="Recursos descobertos em 2026")], ignore_index=True)
     ok["ano_mod"] = pd.to_datetime(ok.ultima_modificacao, errors="coerce", utc=True).dt.year
     q = ok.groupby("origem").agg(
         n=("status", "size"),

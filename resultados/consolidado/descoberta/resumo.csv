@@ -1,0 +1,114 @@
+sigla,nome,tipo,uf,situacao,dominio,status_descoberta,portal_url_melhor,n_probes,n_conjuntos_ckan,n_recursos,n_docentes,n_discentes,n_cursos,observacao
+FURG,Universidade Federal do Rio Grande,Universidade,RS,em_funcionamento,furg.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFAC,Instituto Federal do Acre,Instituto,AC,em_funcionamento,ifac.edu.br,ckan,https://dados.ifac.edu.br,1,56.0,125,44,31,22,
+IFAL,Instituto Federal de Alagoas,Instituto,AL,em_funcionamento,ifal.edu.br,ckan,https://dadosabertos.ifal.edu.br,1,48.0,239,38,18,52,
+IFAM,Instituto Federal do Amazonas,Instituto,AM,em_funcionamento,ifam.edu.br,pagina_com_links,https://portal.ifam.edu.br/acesso-%C3%A0-informa%C3%A7%C3%A3o/dados-abertos/,1,,8,1,1,0,
+IFAP,Instituto Federal do Amapá,Instituto,AP,em_funcionamento,ifap.edu.br,pagina_sem_links,https://www.ifap.edu.br/acesso-a-informacao/dados-abertos/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFB,Instituto Federal de Brasília,Instituto,DF,em_funcionamento,ifb.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFBA,Instituto Federal da Bahia,Instituto,BA,em_funcionamento,ifba.edu.br,ckan,https://dadosabertos.ifba.edu.br,1,93.0,195,12,30,27,
+IFBAIANO,Instituto Federal Baiano,Instituto,BA,em_funcionamento,ifbaiano.edu.br,pagina_sem_links,https://ifbaiano.edu.br/portal/,14,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFC,Instituto Federal Catarinense,Instituto,SC,em_funcionamento,ifc.edu.br,ckan,https://dadosabertos.ifc.edu.br,2,32.0,111,8,4,2,
+IFCE,Instituto Federal do Ceará,Instituto,CE,em_funcionamento,ifce.edu.br,nao_localizado,,14,,0,0,0,0,nenhum método achou evidência
+IFES,Instituto Federal do Espírito Santo,Instituto,ES,em_funcionamento,ifes.edu.br,pagina_sem_links,https://www.ifes.edu.br/,14,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFF,Instituto Federal Fluminense,Instituto,RJ,em_funcionamento,iff.edu.br,ckan,https://dados.iff.edu.br,1,13.0,43,14,0,4,
+IFFAR,Instituto Federal Farroupilha,Instituto,RS,em_funcionamento,iffarroupilha.edu.br,pagina_sem_links,https://dados.iffarroupilha.edu.br/doc/v1/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFG,Instituto Federal de Goiás,Instituto,GO,em_funcionamento,ifg.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFGOIANO,Instituto Federal Goiano,Instituto,GO,em_funcionamento,ifgoiano.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFMA,Instituto Federal do Maranhão,Instituto,MA,em_funcionamento,ifma.edu.br,nao_localizado,,10,,0,0,0,0,nenhum método achou evidência
+IFMG,Instituto Federal de Minas Gerais,Instituto,MG,em_funcionamento,ifmg.edu.br,ckan,https://dadosabertos.ifmg.edu.br,1,24.0,90,9,9,34,
+IFMS,Instituto Federal de Mato Grosso do Sul,Instituto,MS,em_funcionamento,ifms.edu.br,ckan,http://dados.ifms.edu.br,1,27.0,125,14,36,2,
+IFMT,Instituto Federal de Mato Grosso,Instituto,MT,em_funcionamento,ifmt.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFNMG,Instituto Federal do Norte de Minas Gerais,Instituto,MG,em_funcionamento,ifnmg.edu.br,pagina_sem_links,https://www.ifnmg.edu.br/dadosabertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFPA,Instituto Federal do Pará,Instituto,PA,em_funcionamento,ifpa.edu.br,ckan,https://pda.ifpa.edu.br,1,41.0,370,180,18,2,
+IFPB,Instituto Federal da Paraíba,Instituto,PB,em_funcionamento,ifpb.edu.br,pagina_sem_links,https://www.ifpb.edu.br/acesso-a-informacao/dados-abertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFPE,Instituto Federal de Pernambuco,Instituto,PE,em_funcionamento,ifpe.edu.br,pagina_sem_links,https://portal.ifpe.edu.br,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFPI,Instituto Federal do Piauí,Instituto,PI,em_funcionamento,ifpi.edu.br,ckan,https://dados.ifpi.edu.br,1,21.0,168,1,0,4,
+IFPR,Instituto Federal do Paraná,Instituto,PR,em_funcionamento,ifpr.edu.br,ckan,https://dadosabertos.ifpr.edu.br,1,42.0,740,171,45,27,
+IFRJ,Instituto Federal do Rio de Janeiro,Instituto,RJ,em_funcionamento,ifrj.edu.br,nao_localizado,,8,,0,0,0,0,nenhum método achou evidência
+IFRN,Instituto Federal do Rio Grande do Norte,Instituto,RN,em_funcionamento,ifrn.edu.br,ckan,https://dados.ifrn.edu.br,1,15.0,44,4,4,4,
+IFRO,Instituto Federal de Rondônia,Instituto,RO,em_funcionamento,ifro.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFRR,Instituto Federal de Roraima,Instituto,RR,em_funcionamento,ifrr.edu.br,ckan,https://dados.ifrr.edu.br,1,29.0,64,23,0,4,
+IFRS,Instituto Federal do Rio Grande do Sul,Instituto,RS,em_funcionamento,ifrs.edu.br,ckan,https://dados.ifrs.edu.br,1,7.0,21,0,0,0,
+IFS,Instituto Federal de Sergipe,Instituto,SE,em_funcionamento,ifs.edu.br,pagina_sem_links,https://www.ifs.edu.br/dados-abertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFSC,Instituto Federal de Santa Catarina,Instituto,SC,em_funcionamento,ifsc.edu.br,ckan,https://dados.ifsc.edu.br,1,15.0,31,3,2,8,
+IFSERTAOPB,Instituto Federal do Sertão Paraibano,Instituto,PB,em_funcionamento,,nao_localizado,,0,,0,0,0,0,sem domínio nem portal_url
+IFSERTAOPE,Instituto Federal do Sertão Pernambucano,Instituto,PE,em_funcionamento,ifsertao-pe.edu.br,pagina_sem_links,https://ifsertaope.edu.br/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFSP,Instituto Federal de São Paulo,Instituto,SP,em_funcionamento,ifsp.edu.br,nao_localizado,,14,,0,0,0,0,nenhum método achou evidência
+IFSUDESTEMG,Instituto Federal do Sudeste de Minas Gerais,Instituto,MG,em_funcionamento,ifsudestemg.edu.br,ckan,https://dados.ifsudestemg.edu.br,1,48.0,48,2,9,26,
+IFSUL,Instituto Federal Sul-rio-grandense,Instituto,RS,em_funcionamento,ifsul.edu.br,pagina_sem_links,http://www.ifsul.edu.br/,14,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+IFSULDEMINAS,Instituto Federal do Sul de Minas Gerais,Instituto,MG,em_funcionamento,ifsuldeminas.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+IFTM,Instituto Federal do Triângulo Mineiro,Instituto,MG,em_funcionamento,iftm.edu.br,ckan,https://dadosabertos.iftm.edu.br,2,56.0,3208,194,29,49,
+IFTO,Instituto Federal do Tocantins,Instituto,TO,em_funcionamento,ifto.edu.br,ckan,https://dados.ifto.edu.br,1,4.0,12,3,0,3,
+UFABC,Universidade Federal do ABC,Universidade,SP,em_funcionamento,ufabc.edu.br,pagina_sem_links,https://dados.ufabc.edu.br/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFAC,Universidade Federal do Acre,Universidade,AC,em_funcionamento,ufac.br,pagina_sem_links,https://www.ufac.br/transparencia/sobre/dados-abertos/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFAL,Universidade Federal de Alagoas,Universidade,AL,em_funcionamento,ufal.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFAM,Universidade Federal do Amazonas,Universidade,AM,em_funcionamento,ufam.edu.br,ckan,https://dadosabertos.ufam.edu.br,2,82.0,82,5,15,16,
+UFAPE,Universidade Federal do Agreste de Pernambuco,Universidade,PE,em_funcionamento,ufape.edu.br,nao_localizado,,10,,0,0,0,0,nenhum método achou evidência
+UFBA,Universidade Federal da Bahia,Universidade,BA,em_funcionamento,ufba.br,ckan,https://dados.ufba.br,1,14.0,27,10,0,2,
+UFC,Universidade Federal do Ceará,Universidade,CE,em_funcionamento,ufc.br,ckan,https://dados.ufc.br,1,121.0,215,15,22,10,
+UFCA,Universidade Federal do Cariri,Universidade,CE,em_funcionamento,ufca.edu.br,ckan,https://dados.ufca.edu.br,1,19.0,63,0,0,8,
+UFCAT,Universidade Federal de Catalão,Universidade,GO,em_funcionamento,ufcat.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFCG,Universidade Federal de Campina Grande,Universidade,PB,em_funcionamento,ufcg.edu.br,pagina_sem_links,https://www.gov.br/ufcg/pt-br/acesso-a-informacao,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFCI-MG,Universidade Federal de Ciência e Inovação de Minas Gerais (ex-CEFET-MG),Universidade,MG,em_funcionamento,cefetmg.br,pagina_sem_links,https://www.dados.cefetmg.br/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFCI-RJ,Universidade Federal de Ciência e Inovação do Rio de Janeiro (ex-CEFET/RJ),Universidade,RJ,em_funcionamento,cefet-rj.br,ckan,https://dados.cefet-rj.br,1,29.0,193,17,71,89,
+UFCSPA,Universidade Federal de Ciências da Saúde de Porto Alegre,Universidade,RS,em_funcionamento,ufcspa.edu.br,ckan,https://dados.ufcspa.edu.br,1,32.0,91,6,2,8,
+UFDPAR,Universidade Federal do Delta do Parnaíba,Universidade,PI,em_funcionamento,ufdpar.edu.br,ckan,https://dadosabertos.ufdpar.edu.br,2,15.0,40,3,6,3,
+UFERSA,Universidade Federal Rural do Semi-Árido,Universidade,RN,em_funcionamento,ufersa.edu.br,ckan,https://dadosabertos.ufersa.edu.br,1,13.0,44,2,14,12,
+UFES,Universidade Federal do Espírito Santo,Universidade,ES,em_funcionamento,ufes.br,ckan,https://dados.ufes.br,1,5.0,376,112,20,20,
+UFESPORTE,Universidade Federal do Esporte,Universidade,DF,em_implantacao,,nao_localizado,,0,,0,0,0,0,sem domínio nem portal_url
+UFF,Universidade Federal Fluminense,Universidade,RJ,em_funcionamento,uff.br,ckan,https://dados.uff.br,1,23.0,621,226,0,42,
+UFFN,Universidade Federal da Fronteira Norte,Universidade,AP,em_implantacao,,nao_localizado,,0,,0,0,0,0,sem domínio nem portal_url
+UFFS,Universidade Federal da Fronteira Sul,Universidade,SC,em_funcionamento,uffs.edu.br,ckan,https://dados.uffs.edu.br,1,24.0,48,2,6,8,
+UFG,Universidade Federal de Goiás,Universidade,GO,em_funcionamento,ufg.br,ckan,https://dados.ufg.br,1,34.0,384,24,22,16,
+UFGD,Universidade Federal da Grande Dourados,Universidade,MS,em_funcionamento,ufgd.edu.br,ckan,http://dadosabertos.ufgd.edu.br,1,34.0,220,57,62,21,
+UFJ,Universidade Federal de Jataí,Universidade,GO,em_funcionamento,ufj.edu.br,nao_localizado,,10,,0,0,0,0,nenhum método achou evidência
+UFJF,Universidade Federal de Juiz de Fora,Universidade,MG,em_funcionamento,ufjf.br,ckan,https://dados.ufjf.br,1,31.0,153,6,64,9,
+UFLA,Universidade Federal de Lavras,Universidade,MG,em_funcionamento,ufla.br,pagina_sem_links,https://dados.gov.br/dados/busca,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFMA,Universidade Federal do Maranhão,Universidade,MA,em_funcionamento,ufma.br,ckan,https://dadosabertos.ufma.br,1,39.0,235,41,76,26,
+UFMG,Universidade Federal de Minas Gerais,Universidade,MG,em_funcionamento,ufmg.br,ckan,https://dados.ufmg.br,1,26.0,318,41,32,24,
+UFMS,Universidade Federal de Mato Grosso do Sul,Universidade,MS,em_funcionamento,ufms.br,ckan,https://dadosabertos.ufms.br,1,39.0,427,157,58,110,
+UFMT,Universidade Federal de Mato Grosso,Universidade,MT,em_funcionamento,ufmt.br,ckan,https://dados.ufmt.br,1,327.0,637,0,6,0,
+UFNT,Universidade Federal do Norte do Tocantins,Universidade,TO,em_funcionamento,ufnt.edu.br,pagina_sem_links,https://ufnt.edu.br/acesso-a-informacao/dados-abertos/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFOB,Universidade Federal do Oeste da Bahia,Universidade,BA,em_funcionamento,ufob.edu.br,pagina_sem_links,https://ufob.edu.br/,14,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFOP,Universidade Federal de Ouro Preto,Universidade,MG,em_funcionamento,ufop.br,ckan,http://dados.ufop.br,1,70.0,523,111,87,52,
+UFOPA,Universidade Federal do Oeste do Pará,Universidade,PA,em_funcionamento,ufopa.edu.br,pagina_sem_links,https://dados.ufopa.edu.br/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFPA,Universidade Federal do Pará,Universidade,PA,em_funcionamento,ufpa.br,ckan,https://dados.ufpa.br,1,13.0,33,0,0,3,
+UFPB,Universidade Federal da Paraíba,Universidade,PB,em_funcionamento,ufpb.br,ckan,https://dadosabertos.ufpb.br,1,24.0,88,15,12,50,
+UFPE,Universidade Federal de Pernambuco,Universidade,PE,em_funcionamento,ufpe.br,ckan,https://dados.ufpe.br,1,17.0,282,24,30,139,
+UFPEL,Universidade Federal de Pelotas,Universidade,RS,em_funcionamento,ufpel.edu.br,ckan,http://dados.ufpel.edu.br,1,34.0,370,18,116,11,
+UFPI,Universidade Federal do Piauí,Universidade,PI,em_funcionamento,ufpi.br,pagina_sem_links,https://ufpi.br/dados-abertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFPR,Universidade Federal do Paraná,Universidade,PR,em_funcionamento,ufpr.br,pagina_sem_links,https://ufpr.br/transparencia/,12,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFR,Universidade Federal de Rondonópolis,Universidade,MT,em_funcionamento,ufr.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFRA,Universidade Federal Rural da Amazônia,Universidade,PA,em_funcionamento,ufra.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFRB,Universidade Federal do Recôncavo da Bahia,Universidade,BA,em_funcionamento,ufrb.edu.br,ckan,http://dados.ufrb.edu.br,1,55.0,152,0,10,11,
+UFRGS,Universidade Federal do Rio Grande do Sul,Universidade,RS,em_funcionamento,ufrgs.br,pagina_sem_links,https://www1.ufrgs.br/aplicacoesyii2/frontend/web/dadosabertos/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFRJ,Universidade Federal do Rio de Janeiro,Universidade,RJ,em_funcionamento,ufrj.br,pagina_com_links,https://ufrj.br/acesso-a-informacao/dados-abertos/,6,,1,0,0,0,
+UFRN,Universidade Federal do Rio Grande do Norte,Universidade,RN,em_funcionamento,ufrn.br,ckan,https://dados.ufrn.br,1,89.0,629,91,181,64,
+UFRPE,Universidade Federal Rural de Pernambuco,Universidade,PE,em_funcionamento,ufrpe.br,nao_localizado,,14,,0,0,0,0,nenhum método achou evidência
+UFRR,Universidade Federal de Roraima,Universidade,RR,em_funcionamento,ufrr.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFRRJ,Universidade Federal Rural do Rio de Janeiro,Universidade,RJ,em_funcionamento,ufrrj.br,nao_localizado,,7,,0,0,0,0,nenhum método achou evidência
+UFS,Universidade Federal de Sergipe,Universidade,SE,em_funcionamento,ufs.br,ckan,https://dados.ufs.br,1,30.0,185,12,58,3,
+UFSB,Universidade Federal do Sul da Bahia,Universidade,BA,em_funcionamento,ufsb.edu.br,nao_localizado,,14,,0,0,0,0,nenhum método achou evidência
+UFSC,Universidade Federal de Santa Catarina,Universidade,SC,em_funcionamento,ufsc.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFSCAR,Universidade Federal de São Carlos,Universidade,SP,em_funcionamento,ufscar.br,ckan,https://dados.ufscar.br,1,9.0,10,1,5,3,
+UFSJ,Universidade Federal de São João del-Rei,Universidade,MG,em_funcionamento,ufsj.edu.br,nao_localizado,,14,,0,0,0,0,nenhum método achou evidência
+UFSM,Universidade Federal de Santa Maria,Universidade,RS,em_funcionamento,ufsm.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UFT,Universidade Federal do Tocantins,Universidade,TO,em_funcionamento,uft.edu.br,pagina_sem_links,https://www.uft.edu.br/acesso-a-informacao/dados-abertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFTM,Universidade Federal do Triângulo Mineiro,Universidade,MG,em_funcionamento,uftm.edu.br,pagina_sem_links,https://antigo.uftm.edu.br/dados-abertos,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFU,Universidade Federal de Uberlândia,Universidade,MG,em_funcionamento,ufu.br,pagina_sem_links,https://dados.ufu.br/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UFV,Universidade Federal de Viçosa,Universidade,MG,em_funcionamento,ufv.br,ckan,https://dados.ufv.br,1,55.0,185,23,21,7,
+UFVJM,Universidade Federal dos Vales do Jequitinhonha e Mucuri,Universidade,MG,em_funcionamento,ufvjm.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UNB,Universidade de Brasília,Universidade,DF,em_funcionamento,unb.br,ckan,https://dados.unb.br,2,65.0,3097,10,20,14,
+UNIFAL,Universidade Federal de Alfenas,Universidade,MG,em_funcionamento,unifal-mg.edu.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UNIFAP,Universidade Federal do Amapá,Universidade,AP,em_funcionamento,unifap.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UNIFEI,Universidade Federal de Itajubá,Universidade,MG,em_funcionamento,unifei.edu.br,nao_localizado,,10,,0,0,0,0,nenhum método achou evidência
+UNIFESP,Universidade Federal de São Paulo,Universidade,SP,em_funcionamento,unifesp.br,ckan,http://dadosabertos.unifesp.br,1,48.0,675,217,228,247,
+UNIFESSPA,Universidade Federal do Sul e Sudeste do Pará,Universidade,PA,em_funcionamento,unifesspa.edu.br,ckan,https://dados.unifesspa.edu.br,2,38.0,1201,387,39,40,
+UNILA,Universidade Federal da Integração Latino-Americana,Universidade,PR,em_funcionamento,unila.edu.br,ckan,https://dados.unila.edu.br,1,33.0,100,12,33,12,
+UNILAB,Universidade da Integração Internacional da Lusofonia Afro-Brasileira,Universidade,CE,em_funcionamento,unilab.edu.br,pagina_sem_links,https://unilab.edu.br/dadosabertos/,13,,0,0,0,0,página sobre dados abertos sem links diretos de arquivo; revisar manualmente
+UNIND,Universidade Federal Indígena,Universidade,DF,em_implantacao,,nao_localizado,,0,,0,0,0,0,sem domínio nem portal_url
+UNIPAMPA,Universidade Federal do Pampa,Universidade,RS,em_funcionamento,unipampa.edu.br,ckan,https://dados.unipampa.edu.br,1,4.0,13,0,4,2,
+UNIR,Fundação Universidade Federal de Rondônia,Universidade,RO,em_funcionamento,unir.br,nao_localizado,,13,,0,0,0,0,nenhum método achou evidência
+UNIRIO,Universidade Federal do Estado do Rio de Janeiro,Universidade,RJ,em_funcionamento,unirio.br,ckan,http://dados.unirio.br,1,6.0,13,0,0,2,
+UNIVASF,Universidade Federal do Vale do São Francisco,Universidade,PE,em_funcionamento,univasf.edu.br,ckan,http://dados.univasf.edu.br,1,66.0,87,15,12,3,
+UTFPR,Universidade Tecnológica Federal do Paraná,Universidade,PR,em_funcionamento,utfpr.edu.br,ckan,http://dados.utfpr.edu.br,1,17.0,38,6,10,6,
