@@ -16,6 +16,8 @@ dados.gov.br: 2702 conjuntos abertos em 92 instituições; mediana por institui�
 
 Conjuntos CKAN criados em 2024 ou depois: 811 de 2121 (38.2%).
 
+Sobreposição (títulos idênticos) nas 49 instituições com portal CKAN e dados.gov.br: 1463 de 1579 conjuntos federais (92.7%); mediana por instituição 100%; abaixo de dois terços: IFBA, IFPI, UFJF, UFPA, UNB, UNILA. Conjuntos distintos estimados: 3360.
+
 dados.gov.br: conjuntos com ao menos uma coleção acadêmica: 1052 de 2702 (38.9%).
 
 ## Tabela 2 — instituições por coleção

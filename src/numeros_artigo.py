@@ -10,7 +10,9 @@ Saída: <rodada>/numeros_artigo.md (Tabelas 1, 2, 3 e 5 e os números do texto d
 estão em diagnostico.md, cobertura_canonica.md, tabelas_artigo.md e instabilidade.md.
 """
 import argparse
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -92,6 +94,21 @@ def main():
     ano = pd.to_datetime(pac.pacote_criado, errors="coerce", utc=True).dt.year
     out += [f"Conjuntos CKAN criados em 2024 ou depois: {int((ano >= 2024).sum())} de {len(pac)} "
             f"({100 * (ano >= 2024).mean():.1f}%).", ""]
+
+    # ---- Sobreposição: conjuntos do dados.gov.br com o mesmo título de um conjunto do portal CKAN próprio
+    def norm(t):
+        t = "".join(ch for ch in unicodedata.normalize("NFKD", str(t)) if not unicodedata.combining(ch)).lower()
+        return re.sub(r"[^a-z0-9]+", " ", t).strip()
+    tp = pac.assign(t=pac.pacote_titulo.map(norm)).groupby("sigla").t.apply(set)
+    tg = cg.assign(t=cg.titulo.map(norm)).groupby("sigla").t.apply(set)
+    ambos = sorted(set(tp.index) & set(tg.index))
+    sob = pd.DataFrame([(s_, len(tg[s_]), len(tg[s_] & tp[s_])) for s_ in ambos], columns=["sigla", "gov", "iguais"])
+    sob["pct"] = 100 * sob.iguais / sob.gov
+    baixa = sob[sob.pct < 200 / 3].sigla.tolist()
+    out += [f"Sobreposição (títulos idênticos) nas {len(sob)} instituições com portal CKAN e dados.gov.br: "
+            f"{int(sob.iguais.sum())} de {int(sob.gov.sum())} conjuntos federais ({100 * sob.iguais.sum() / sob.gov.sum():.1f}%); "
+            f"mediana por instituição {sob.pct.median():.0f}%; abaixo de dois terços: {', '.join(baixa)}. "
+            f"Conjuntos distintos estimados: {len(pac) + len(cg) - int(sob.iguais.sum())}.", ""]
 
     # ---- Escopo: portais próprios (catálogo) e dados.gov.br (títulos)
     cg = cg.assign(cats=cg.titulo.fillna("").map(lambda t: set(categorias(t))))
