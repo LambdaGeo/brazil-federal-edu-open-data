@@ -24,6 +24,7 @@ src/
   cobertura_canonica.py      cobertura do conjunto mínimo de atributos das coleções acadêmicas
   consolidar.py              junta rodadas de dias diferentes e mede a instabilidade entre elas
   numeros_artigo.py          números do artigo que combinam as duas fontes e a verificação manual
+  figura_distribuicao.py     Figura 1 (distribuição por instituição de licença e atualidade)
   conferir_universo.py       confere o universo com o cadastro oficial do MEC (e-MEC)
   tarefas_validacao.py       amostra e avaliação da validação humana da classificação temática
   gerar_verificacao.py       planilha de verificação manual das instituições sem dados localizados
@@ -80,6 +81,7 @@ ou recurso só é indisponível se falhar em todas as rodadas. `instabilidade.md
 ```bash
 python src/cobertura_canonica.py --rodada resultados/consolidado
 python src/numeros_artigo.py --rodada resultados/consolidado --referencia 2026-12-03
+python src/figura_distribuicao.py --rodada resultados/consolidado --referencia 2026-12-03
 python src/conferir_universo.py --arquivo resultados/conferencia_universo/PDA_Lista_Instituicoes_Ensino_Superior_do_Brasil_EMEC.csv
 python src/tarefas_validacao.py avaliar      # depois de importar a planilha preenchida (ver abaixo)
 ```
@@ -92,6 +94,7 @@ python src/tarefas_validacao.py avaliar      # depois de importar a planilha pre
 | Tabela 2 (coleções) e seção 4.2 | `numeros_artigo.md` e `diagnostico.md`, seções 2, 3 e 3b |
 | Tabela 3 (formatos) | `numeros_artigo.md` e `diagnostico.md`, seção 4 |
 | Tabela 4 (atualidade) | `diagnostico.md`, seções 1b e 5 |
+| Figura 1 (distribuição por instituição) | `figura_distribuicao.png` e `.csv` |
 | Tabela 5 (metadados) | `numeros_artigo.md` e `diagnostico.md`, seção 6 |
 | Tabela 6 (coleções auditadas) e seção 4.6 | `diagnostico.md`, seção 7, e `cobertura_canonica.md` |
 | Seção 4.7 (estabilidade) | `tabelas_artigo.md` e `instabilidade.md` |
