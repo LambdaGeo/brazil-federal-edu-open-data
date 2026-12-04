@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes dados, cite o artigo e este repositório."
+title: "Dados abertos nas instituições federais de ensino: diagnóstico dez anos após o Decreto 8.777/2016"
+type: software
+authors:
+  - given-names: Suelen Melo
+    family-names: de Sousa
+    affiliation: Universidade Federal do Maranhão (UFMA)
+    orcid: "https://orcid.org/0009-0003-3563-0416"
+  - given-names: Jessica Leocadio
+    family-names: Costa
+    affiliation: Universidade Federal do Maranhão (UFMA)
+    orcid: "https://orcid.org/0009-0002-2403-1277"
+  - given-names: André Moura
+    family-names: Lima
+    affiliation: Universidade Federal do Maranhão (UFMA)
+    orcid: "https://orcid.org/0009-0001-7423-3021"
+  - given-names: Sérgio Souza
+    family-names: Costa
+    affiliation: Universidade Federal do Maranhão (UFMA)
+    orcid: "https://orcid.org/0000-0002-0232-4549"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - dados abertos
+  - governo aberto
+  - instituições federais de ensino
+  - Decreto 8.777/2016
+  - CKAN
+  - dados.gov.br

@@ -153,6 +153,19 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
 - A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
   40 colunas de cada recurso.
 
+## Autores
+
+- Suelen Melo de Sousa — UFMA — [0009-0003-3563-0416](https://orcid.org/0009-0003-3563-0416)
+- Jessica Leocadio Costa — UFMA — [0009-0002-2403-1277](https://orcid.org/0009-0002-2403-1277)
+- André Moura Lima — UFMA — [0009-0001-7423-3021](https://orcid.org/0009-0001-7423-3021)
+- Sérgio Souza Costa — UFMA — [0000-0002-0232-4549](https://orcid.org/0000-0002-0232-4549)
+
+## Como citar
+
+O artigo está em avaliação; a referência completa e o DOI deste repositório serão acrescentados após a
+publicação. Os metadados de citação estão em [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão "Cite this
+repository").
+
 ## Licença
 
 - **Código** (`.py`, `.sh`): MIT — ver [`LICENSE`](LICENSE).
