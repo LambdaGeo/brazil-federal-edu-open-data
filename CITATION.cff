@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Se usar este código ou estes dados, cite o artigo e este repositório."
 title: "Dados abertos nas instituições federais de ensino: diagnóstico dez anos após o Decreto 8.777/2016"
 type: software
+repository-code: "https://github.com/LambdaGeo/brazil-federal-edu-open-data"
 authors:
   - given-names: Suelen Melo
     family-names: de Sousa

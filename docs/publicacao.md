@@ -4,10 +4,9 @@ Passos para tornar o repositório público e gerar o DOI quando o artigo for ace
 
 1. **Validação temática concluída**: planilhas importadas, `avaliar` executado e os arquivos de `dados/` e
    `resultados/` da validação versionados.
-2. **Renomear o repositório** (sugestão: `brazil-federal-edu-open-data`) em Settings → General. O GitHub
+2. **Renomear o repositório** para `brazil-federal-edu-open-data`, na organização LambdaGeo, em Settings → General. O GitHub
    redireciona o nome antigo, mas o link no artigo deve usar o novo.
-3. **Atualizar `CITATION.cff` e o README**: conferir autores, acrescentar `repository-code` com o endereço do
-   repositório já com o nome novo, `version`, `date-released` e, em `preferred-citation`, a referência do artigo
+3. **Atualizar `CITATION.cff` e o README**: conferir autores, acrescentar `version`, `date-released` e, em `preferred-citation`, a referência do artigo
    (revista, volume, número, páginas, DOI).
 4. **Tornar público** em Settings → General → Danger Zone → Change visibility.
 5. **Ligar o Zenodo ao GitHub**: em zenodo.org, entrar com a conta do GitHub, abrir GitHub nas configurações da
