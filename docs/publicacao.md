@@ -6,8 +6,9 @@ Passos para tornar o repositório público e gerar o DOI quando o artigo for ace
    `resultados/` da validação versionados.
 2. **Renomear o repositório** (sugestão: `brazil-federal-edu-open-data`) em Settings → General. O GitHub
    redireciona o nome antigo, mas o link no artigo deve usar o novo.
-3. **Atualizar `CITATION.cff` e o README**: conferir autores, acrescentar `version`, `date-released` e, em
-   `preferred-citation`, a referência do artigo (revista, volume, número, páginas, DOI).
+3. **Atualizar `CITATION.cff` e o README**: conferir autores, acrescentar `repository-code` com o endereço do
+   repositório já com o nome novo, `version`, `date-released` e, em `preferred-citation`, a referência do artigo
+   (revista, volume, número, páginas, DOI).
 4. **Tornar público** em Settings → General → Danger Zone → Change visibility.
 5. **Ligar o Zenodo ao GitHub**: em zenodo.org, entrar com a conta do GitHub, abrir GitHub nas configurações da
    conta e ativar o repositório. O Zenodo lê os metadados do `CITATION.cff`.
