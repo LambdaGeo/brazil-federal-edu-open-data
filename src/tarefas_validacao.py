@@ -2,6 +2,7 @@
 
 Uso:
     python src/tarefas_validacao.py gerar --rodada resultados/2026-12-01-r2
+    python src/tarefas_validacao.py planilha        # só remonta a planilha em branco, com a mesma amostra
     python src/tarefas_validacao.py importar --entrada tarefa_validacao_ABC.xlsx --avaliador ABC
     python src/tarefas_validacao.py importar --entrada tarefa_validacao_XYZ.xlsx --avaliador XYZ
     python src/tarefas_validacao.py avaliar
@@ -82,12 +83,8 @@ EXEMPLOS_RESOLVIDOS = [
     ("Contratos vigentes; diárias e passagens", "nao_academica", "lista_de_registros"),
     ("Relatório de gestão da pró-reitoria de graduação", "nao_academica", "documento_ou_texto (é sobre a gestão)"),
 ]
-DICA_CATEGORIA = ("Assunto principal do conjunto. Veja a aba Categorias. Ex.: dissertações = tcc_dissertacoes_teses; "
-                  "atas de conselho = nao_academica; turmas ou estágios = outra_academica.")
 # "O que o conjunto traz": pergunta simples, respondida em todas as linhas; vira a granularidade na avaliação
 O_QUE_TRAZ = {"lista_de_registros": "individual", "so_totais": "agregado", "documento_ou_texto": "nao_se_aplica"}
-DICA_O_QUE_TRAZ = ("lista_de_registros = uma linha por pessoa, curso ou projeto; so_totais = só quantidades "
-                   "(ex.: número de docentes por campus); documento_ou_texto = ata, relatório, edital, sem tabela.")
 SIM_NAO = ["sim", "nao"]
 
 GABARITO = Path("dados/validacao_gabarito.csv")
@@ -187,10 +184,16 @@ def montar_aba(ws, campos, linhas, preencher, larguras):
     for j, campo in enumerate(todas, 1):
         ws.column_dimensions[get_column_letter(j)].width = larguras.get(campo, 16)
         if campo in LISTAS:
-            dica = {"categoria": DICA_CATEGORIA, "o_que_traz": DICA_O_QUE_TRAZ}.get(campo)
-            dv = DataValidation(type="list", formula1='"' + ",".join(LISTAS[campo]) + '"', allow_blank=True,
-                                showErrorMessage=True, errorTitle="Valor inválido", error="Escolha um valor da lista.",
-                                showInputMessage=bool(dica), promptTitle=campo[:32] if dica else None, prompt=dica)
+            # opções numa aba oculta, referidas por intervalo e sem mensagem de entrada: a lista escrita na própria
+            # regra, com mensagem, se perdia ao abrir a planilha no Google Planilhas
+            lst = ws.parent["Listas"] if "Listas" in ws.parent.sheetnames else ws.parent.create_sheet("Listas")
+            lst.sheet_state = "hidden"
+            col = get_column_letter(list(LISTAS).index(campo) + 1)
+            for k, v in enumerate(LISTAS[campo], 1):
+                lst[f"{col}{k}"] = v
+            dv = DataValidation(type="list", formula1=f"Listas!${col}$1:${col}${len(LISTAS[campo])}",
+                                allow_blank=True, showErrorMessage=True, errorTitle="Valor inválido",
+                                error="Escolha um valor da lista.")
             ws.add_data_validation(dv)
             dv.add(f"{get_column_letter(j)}2:{get_column_letter(j)}{n + (30 if ws.title == ABA_G else 0)}")
     ws.row_dimensions[1].height = 30
@@ -207,10 +210,14 @@ INSTRUCOES = [
     ("Como preencher (aba Classificação, 100 linhas)", NEGRITO),
     ("1. Clique no link de cada linha e abra a página do conjunto de dados.", FONTE),
     ("2. link_abre: 'sim' ou 'nao'. Se não abrir, tente de novo mais tarde; se continuar, marque 'nao' e siga em frente.", FONTE),
-    ("3. categoria: o assunto do conjunto. Veja a aba Categorias, com explicação e exemplos.", FONTE),
+    ("3. categoria: escolha UMA das nove opções da lista (seta na célula). Não escreva o assunto com suas palavras", FONTE),
+    ("   (por exemplo, 'Ata' ou 'Servidores'): encaixe o conjunto na opção mais próxima. A aba Categorias explica", FONTE),
+    ("   cada opção e traz exemplos resolvidos; leia-a antes de começar.", FONTE),
     ("4. o_que_traz: o conjunto traz uma LISTA (uma linha por pessoa, curso ou projeto), SÓ TOTAIS (quantidades,", FONTE),
-    ("   como 'número de docentes por campus') ou é um DOCUMENTO (ata, relatório, edital)? Responda em todas as linhas.", FONTE),
-    ("5. observacao: o que ajudar a entender a decisão. Depois, suas iniciais em verificado_por e a data (AAAA-MM-DD).", FONTE),
+    ("   como 'número de docentes por campus') ou é um DOCUMENTO (ata, relatório, edital)? Responda em todas as linhas,", FONTE),
+    ("   mesmo quando o arquivo não abrir: decida pelo título e pela descrição e anote a dúvida em observacao.", FONTE),
+    ("5. observacao: o que ajudar a entender a decisão. Depois, suas iniciais em verificado_por e a data no formato", FONTE),
+    ("   AAAA-MM-DD (por exemplo, 2026-12-10), em todas as linhas feitas.", FONTE),
     ("", None),
     ("Em dupla: cada pessoa preenche a SUA cópia, sozinha, sem combinar respostas. As divergências são resolvidas", FONTE),
     ("depois, numa reunião de consenso. Dúvidas durante o trabalho: consulte o guia ou o professor, não o colega.", FONTE),
@@ -220,6 +227,11 @@ INSTRUCOES = [
     ("• Decida pelo CONTEÚDO (título, descrição, arquivos), não pelo grupo ou pela pró-reitoria que publicou.", FONTE),
     ("• Não procure saber como o conjunto foi classificado automaticamente: isso invalidaria a validação.", FONTE),
     ("• Na dúvida, escolha a opção mais próxima e explique em observacao.", FONTE),
+    ("", None),
+    ("Programa e entrega", NEGRITO),
+    ("• Prefira Excel ou LibreOffice no computador. No Google Planilhas, confira se as colunas link_abre, categoria e", FONTE),
+    ("  o_que_traz mostram a seta da lista; se não mostrarem, avise o professor antes de continuar.", FONTE),
+    ("• Devolva o arquivo em .xlsx (não em .csv), com o seu nome no arquivo.", FONTE),
     ("", None),
     ("Exemplo de linha preenchida", NEGRITO),
 ]
@@ -233,6 +245,17 @@ def gerar(rodada):
     am = sortear(conjuntos_da_rodada(rodada))
     am[["id_amostra", "fonte", "sigla", "pacote_id", "titulo", "link", "estrato", "populacao_estrato",
         "categorias_automaticas"]].to_csv(GABARITO, index=False)
+    montar_planilha(am)
+    print(am.groupby(["fonte", "estrato"]).size().unstack(0).to_string())
+
+
+def planilha():
+    """Remonta a planilha em branco a partir da amostra já sorteada (sem sortear de novo)."""
+    am = pd.read_csv(GABARITO, dtype=str).fillna("")
+    montar_planilha(am)
+
+
+def montar_planilha(am):
     wb = Workbook()
     ins = wb.active
     ins.title = "Instruções"
@@ -287,7 +310,6 @@ def gerar(rodada):
                {"titulo": 45, "link": 40, "observacao": 40, "categoria": 26, "o_que_traz": 20})
     wb.save(PLANILHA)
     print(f"{PLANILHA}: {len(am)} conjuntos; gabarito em {GABARITO}")
-    print(am.groupby(["fonte", "estrato"]).size().unstack(0).to_string())
 
 
 # ---------------------------------------------------------------- importar
@@ -501,9 +523,10 @@ def main():
     i = sub.add_parser("importar")
     i.add_argument("--entrada", required=True)
     i.add_argument("--avaliador", help="iniciais de quem preencheu (uma planilha por pessoa)")
+    sub.add_parser("planilha")
     sub.add_parser("avaliar")
     a = ap.parse_args()
-    {"gerar": lambda: gerar(a.rodada), "importar": lambda: importar(a.entrada, a.avaliador), "avaliar": avaliar}[a.cmd]()
+    {"gerar": lambda: gerar(a.rodada), "planilha": planilha, "importar": lambda: importar(a.entrada, a.avaliador), "avaliar": avaliar}[a.cmd]()
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ confiável. O resultado entra no artigo como uma tabela de validação do métod
 | Arquivo | `tarefa_validacao.xlsx` (cada pessoa recebe a sua cópia) |
 | Linhas | as mesmas 100 linhas para as duas pessoas |
 | Tempo estimado | 4 a 5 horas por pessoa (pode ser feito em várias sessões) |
-| Ao terminar | cada pessoa salva como `tarefa_validacao_SUASINICIAIS.xlsx` e envia ao professor |
+| Ao terminar | cada pessoa salva como `tarefa_validacao_SUASINICIAIS.xlsx` e envia ao professor, em .xlsx (não em .csv) |
 | Depois | uma reunião curta das duas, só para os casos em que discordaram |
 
 ## A regra mais importante: classifique às cegas
@@ -58,8 +58,10 @@ Na aba Classificação:
 
 - As colunas **cinza** já vêm preenchidas (código da linha, fonte, instituição, título e link). Não altere.
 - As colunas **amarelas** são as que você preenche.
-- Nas colunas com **seta**, escolha um valor da lista; o Excel recusa outros valores. Ao clicar na célula,
-  aparece um lembrete.
+- Nas colunas com **seta** (`link_abre`, `categoria` e `o_que_traz`), escolha um valor da lista; o programa recusa
+  outros valores. Não digite com as suas palavras: um valor fora da lista não pode ser lido na análise.
+- Prefira **Excel ou LibreOffice no computador**. Se usar o Google Planilhas, confira antes de começar se essas três
+  colunas mostram a seta da lista. Se não mostrarem, avise o professor antes de continuar.
 - Não apague colunas nem mude a ordem das linhas. Pode usar os filtros do cabeçalho à vontade.
 
 ## Passo a passo para cada linha
@@ -70,12 +72,14 @@ Na aba Classificação:
    para a próxima linha.
 3. **Olhe o conteúdo**: leia o título e a descrição. Se ainda houver dúvida, veja os nomes dos arquivos ou abra
    um deles e olhe as primeiras linhas.
-4. **categoria**: o assunto do conjunto (tabela "As categorias", abaixo). Se tratar de mais de um assunto,
-   escolha o principal.
-5. **o_que_traz**: o que o conjunto oferece (tabela "O que o conjunto traz", abaixo). Responda em todas as linhas.
+4. **categoria**: escolha **uma das nove opções da lista** (tabela "As categorias", abaixo). Não descreva o assunto
+   com as suas palavras, como "Ata" ou "Servidores": encaixe o conjunto na opção mais próxima. Se tratar de mais de
+   um assunto, escolha o principal.
+5. **o_que_traz**: o que o conjunto oferece (tabela "O que o conjunto traz", abaixo). Responda em todas as linhas,
+   mesmo quando o arquivo não abrir: decida pelo título e pela descrição e anote a dúvida em `observacao`.
 6. **observacao**: escreva o que ajudar a entender a sua decisão, principalmente nos casos difíceis.
 7. **verificado_por**: suas iniciais. **data_verificacao**: a data, no formato AAAA-MM-DD (por exemplo,
-   2026-12-05).
+   2026-12-05). Preencha os dois em todas as linhas feitas.
 
 ## As categorias
 
