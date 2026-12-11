@@ -131,12 +131,15 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   são copiados para a coluna `portal_url` de `dados/universo.csv`, e a próxima rodada os testa primeiro.
 - **Validação da classificação temática** (`docs/guia_tarefa_validacao.*`, `docs/tarefa_validacao.xlsx`): 100
   conjuntos sorteados (amostra estratificada, semente fixa), classificados por uma avaliadora, sem acesso à
-  classificação automática (guardada em `dados/validacao_gabarito.csv`). Concluída: 87 conjuntos válidos; planilha
-  original, cópia normalizada e o que mudou em `dados/planilhas_validacao/`; resultado em
-  `resultados/validacao_tematica.md`.
+  classificação automática (guardada em `dados/validacao_gabarito.csv`); uma segunda avaliadora classificou parte da
+  amostra, para medir a concordância entre elas. Concluída: 87 conjuntos válidos na referência e 30 em dupla
+  codificação; planilhas e o que mudou em `dados/planilhas_validacao/`; resultados em
+  `resultados/validacao_tematica.md` e `resultados/validacao_concordancia_parcial.md`.
   ```bash
   python src/tarefas_validacao.py importar --entrada dados/planilhas_validacao/tarefa_validacao_Suelen_normalizada.xlsx --avaliador Suelen
   python src/tarefas_validacao.py avaliar
+  python src/concordancia_parcial.py dados/planilhas_validacao/tarefa_validacao_Suelen_normalizada.xlsx \
+      dados/planilhas_validacao/tarefa_validacao_JLC_parcial.xlsx Suelen JLC
   ```
   O script aceita mais avaliadores: com dois ou mais nas mesmas linhas, calcula a concordância entre eles e grava as
   divergências em `dados/validacao_divergencias.xlsx` para a reunião de consenso.
@@ -150,8 +153,8 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   `dominio_inexistente` (indisponível).
 - `nao_localizado` significa que os métodos automáticos não encontraram o portal; as instituições nessa situação
   e sem conjuntos no dados.gov.br foram verificadas manualmente.
-- A classificação temática por palavras-chave é uma aproximação, validada por amostragem (uma avaliadora, sem
-  medida de concordância entre avaliadores) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no
+- A classificação temática por palavras-chave é uma aproximação, validada por amostragem (uma avaliadora como
+  referência; concordância entre avaliadoras medida só numa subamostra de 30 conjuntos) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no
   dados.gov.br.
 - A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
   40 colunas de cada recurso.
