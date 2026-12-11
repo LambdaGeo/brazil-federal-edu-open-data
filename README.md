@@ -130,15 +130,16 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   `docs/verificacao_manual.xlsx`): concluída; resultado em `dados/verificacao_manual.csv`. Portais encontrados
   são copiados para a coluna `portal_url` de `dados/universo.csv`, e a próxima rodada os testa primeiro.
 - **Validação da classificação temática** (`docs/guia_tarefa_validacao.*`, `docs/tarefa_validacao.xlsx`): 100
-  conjuntos sorteados (semente fixa), classificados por dois avaliadores, de forma independente e sem acesso à
-  classificação automática (guardada em `dados/validacao_gabarito.csv`).
+  conjuntos sorteados (amostra estratificada, semente fixa), classificados por uma avaliadora, sem acesso à
+  classificação automática (guardada em `dados/validacao_gabarito.csv`). Concluída: 87 conjuntos válidos; planilha
+  original, cópia normalizada e o que mudou em `dados/planilhas_validacao/`; resultado em
+  `resultados/validacao_tematica.md`.
   ```bash
-  python src/tarefas_validacao.py importar --entrada tarefa_validacao_ABC.xlsx --avaliador ABC
-  python src/tarefas_validacao.py importar --entrada tarefa_validacao_XYZ.xlsx --avaliador XYZ
+  python src/tarefas_validacao.py importar --entrada dados/planilhas_validacao/tarefa_validacao_Suelen_normalizada.xlsx --avaliador Suelen
   python src/tarefas_validacao.py avaliar
   ```
-  O `avaliar` calcula a concordância entre os avaliadores e grava as divergências em
-  `dados/validacao_divergencias.xlsx`; na reunião de consenso, preencha as colunas amarelas e rode de novo.
+  O script aceita mais avaliadores: com dois ou mais nas mesmas linhas, calcula a concordância entre eles e grava as
+  divergências em `dados/validacao_divergencias.xlsx` para a reunião de consenso.
 - **Revisão da correspondência de colunas** (opcional; não realizada para o artigo): preencha `campo_revisado` em `dados/mapa_colunas.csv` e
   rode de novo `cobertura_canonica.py`; as revisões têm prioridade sobre as regras.
 
@@ -149,7 +150,9 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   `dominio_inexistente` (indisponível).
 - `nao_localizado` significa que os métodos automáticos não encontraram o portal; as instituições nessa situação
   e sem conjuntos no dados.gov.br foram verificadas manualmente.
-- A classificação temática por palavras-chave é uma aproximação, validada por amostragem e pelos grupos CKAN.
+- A classificação temática por palavras-chave é uma aproximação, validada por amostragem (uma avaliadora, sem
+  medida de concordância entre avaliadores) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no
+  dados.gov.br.
 - A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
   40 colunas de cada recurso.
 
