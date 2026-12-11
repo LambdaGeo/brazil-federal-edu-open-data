@@ -91,14 +91,14 @@ python src/tarefas_validacao.py avaliar      # depois de importar a planilha pre
 | No artigo | Arquivo gerado |
 |---|---|
 | Tabela 1 (presença) e seção 4.1 | `numeros_artigo.md` (com `dados/verificacao_manual.csv`) e `diagnostico.md`, seções 1 e 1b |
-| Tabela 2 (coleções) e seção 4.2 | `numeros_artigo.md` e `diagnostico.md`, seções 2, 3 e 3b |
-| Tabela 3 (formatos) | `numeros_artigo.md` e `diagnostico.md`, seção 4 |
-| Tabela 4 (atualidade) | `diagnostico.md`, seções 1b e 5 |
+| Tabela 2 (validação humana) e seções 3.5 e 4.2 | `resultados/validacao_tematica.md`, `resultados/validacao_concordancia_parcial.md` e `diagnostico.md`, seção 3b (grupos CKAN) |
+| Tabela 3 (coleções) e seção 4.2 | `numeros_artigo.md` e `diagnostico.md`, seções 2, 3 e 3b |
+| Tabela 4 (formatos) | `numeros_artigo.md` e `diagnostico.md`, seção 4 |
+| Tabela 5 (atualidade) | `diagnostico.md`, seções 1b e 5 |
 | Figura 1 (distribuição por instituição) | `figura_distribuicao.png` e `.csv` |
-| Tabela 5 (metadados) | `numeros_artigo.md` e `diagnostico.md`, seção 6 |
-| Tabela 6 (coleções auditadas) e seção 4.6 | `diagnostico.md`, seção 7, e `cobertura_canonica.md` |
+| Tabela 6 (metadados) | `numeros_artigo.md` e `diagnostico.md`, seção 6 |
+| Tabela 7 (coleções auditadas) e seção 4.6 | `diagnostico.md`, seção 7, e `cobertura_canonica.md` |
 | Seção 4.7 (estabilidade) | `tabelas_artigo.md` e `instabilidade.md` |
-| Validação da classificação temática | `diagnostico.md` (seção 3b, grupos CKAN) e `resultados/validacao_tematica.md` |
 | Universo | `resultados/conferencia_universo/conferencia.md` |
 
 Todos os resultados derivados são regenerados pelos scripts a partir dos arquivos brutos de cada rodada
