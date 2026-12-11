@@ -1,0 +1,101 @@
+id_amostra,fonte,sigla,titulo,link,link_abre,categoria,o_que_traz,observacao,verificado_por,data_verificacao
+C001,portal_proprio,IFSUDESTEMG,Dissertações,https://dados.ifsudestemg.edu.br/dataset/b64f92ce-edfc-4d69-960a-0408342082bc,sim,tcc_dissertacoes_teses,lista_de_registros,,,
+C002,dados_gov_br,UFRR,Titulares das Unidades UFRR,https://dados.gov.br/dados/conjuntos-dados/titulares-das-unidades-ufrr,sim,docentes_professores,,não abriu o arquivo,Suelen,2026-12-03 00:00:00
+C003,dados_gov_br,UFOB,Servidores - UFOB,https://dados.gov.br/dados/conjuntos-dados/servidores---ufob,sim,,lista_de_registros,Planilha excel,Suelen,2026-12-03 00:00:00
+C004,dados_gov_br,IFG,Programas - Editais de iniciação científica (in09),https://dados.gov.br/dados/conjuntos-dados/programas-editais-de-iniciacao-cientifica,sim,,documento_ou_texto,,Suelen,2026-12-03 00:00:00
+C005,dados_gov_br,UFERSA,Quantitativos de Alunos - Graduação,https://dados.gov.br/dados/conjuntos-dados/quantitativos-de-alunos-graduacao,sim,discentes_estudantes,so_totais,,Suelen,2026-12-03 00:00:00
+C006,portal_proprio,UFMT,ATA SESSÃO CONSEPE N.º 728,https://dados.ufmt.br/dataset/47daab49-b8ae-4619-b0f1-e7dcf22a336f,sim,nao_academica,documento_ou_texto,,Suelen,2026-12-03 00:00:00
+C007,portal_proprio,IFBA,Processos Seletivos Cursos Técnicos – Oferta e Demanda,https://dadosabertos.ifba.edu.br/dataset/3e5e0bf2-4795-466c-a474-edea15a21f66,sim,,so_totais,,Suelen,2026-12-03 00:00:00
+C008,portal_proprio,UFAM,"""Patrimônio Genético Nacional"" que foram envolvidas em pesquisas realizadas na UFAM por ano",https://dadosabertos.ufam.edu.br/dataset/3fc794a6-4217-4038-9b9d-b0ac7335efc3,nao,,,,Suelen,2026-12-03 00:00:00
+C009,dados_gov_br,UFRB,Despesas de Pessoal - Por Centro,https://dados.gov.br/dados/conjuntos-dados/despesas-de-pessoal-por-centro,sim,,so_totais,,Suelen,2026-12-03 00:00:00
+C010,portal_proprio,IFPA,Afastamentos e Licenças,https://pda.ifpa.edu.br/dataset/11f8325e-810f-49de-9c0d-f7a5811f7c5f,sim,,lista_de_registros,,Suelen,2026-12-03 00:00:00
+C011,portal_proprio,IFPR,Processos seletivos para professores PSS substitutos e temporários,https://dadosabertos.ifpr.edu.br/dataset/ddfa1b12-4196-4ea5-a452-384b1ae5e8c8,sim,,so_totais,,Suelen,2026-12-03 00:00:00
+C012,portal_proprio,IFPR,Grupos de Pesquisa,https://dadosabertos.ifpr.edu.br/dataset/21b5b490-00ea-43d9-a643-f4447d90ae63,sim,grupos_pesquisa,lista_de_registros,,Suelen,2026-12-03 00:00:00
+C013,dados_gov_br,UFV,Avaliação Institucional UFV,https://dados.gov.br/dados/conjuntos-dados/avaliacao-institucional-ufv,sim,,,Não abriu o arquivo,Suelen,2026-12-03 00:00:00
+C014,portal_proprio,UFMT,ATA SESSÃO CONSUNI N.º 331,https://dados.ufmt.br/dataset/bf88b112-b33d-4a5a-8ce1-2b080734f313,sim,nao_academica,documento_ou_texto,,Suelen,2026-12-03 00:00:00
+C015,dados_gov_br,UFV,Grupos de pesquisa,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ufv,sim,grupos_pesquisa,,Não abriu o arquivo,Não abriu o arquivo,2026-12-03 00:00:00
+C016,portal_proprio,UFMT,ATA SESSÃO CONSUNI N.º 336,https://dados.ufmt.br/dataset/82919e3b-a96f-4a9b-aa61-5168f0dd38f5,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C017,portal_proprio,IFRN,TCCs,https://dados.ifrn.edu.br/dataset/288bbf74-7b3a-4230-9285-d0242d202d1f,sim,tcc_dissertacoes_teses,lista_de_registros,,,2026-12-09 00:00:00
+C018,portal_proprio,UFMT,Ata Consepe 804/2025,https://dados.ufmt.br/dataset/a2edb376-3b90-4e22-a9ac-a1b29c33df7e,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C019,dados_gov_br,IFMS,Despesas com Ações de Desenvolvimento,https://dados.gov.br/dados/conjuntos-dados/despesas-com-acoes-de-desenvolvimento,sim,,,Não consegui identificar os dados,,2026-12-09 00:00:00
+C020,portal_proprio,UFMG,Orçamento,https://dados.ufmg.br/dataset/5608a3d4-753a-4b55-aa4b-ee79e378cd32,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C021,portal_proprio,UFMT,ATA CD 501,https://dados.ufmt.br/dataset/19212164-381d-49ac-94ca-4cf6a57ea62c,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C022,dados_gov_br,UFRA,Grupos de Pesquisa Ufra,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ufra,sim,grupos_pesquisa,,Não abriu o arquivo,,2026-12-09 00:00:00
+C023,dados_gov_br,UFCSPA,Cursos de Extensão,https://dados.gov.br/dados/conjuntos-dados/cursos-de-extensao,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-09 00:00:00
+C024,dados_gov_br,UNIVASF,Quantitativo geral de alunos,https://dados.gov.br/dados/conjuntos-dados/quantitativo-geral-de-alunos1,sim,discentes_estudantes,,Não abriu o arquivo,,2026-12-09 00:00:00
+C025,dados_gov_br,UFTM,Aquisições realizadas sem processo licitatório,https://dados.gov.br/dados/conjuntos-dados/aquisies-realizadas-sem-processo-licitatrio,sim,nao_academica,,,,2026-12-11 00:00:00
+C026,portal_proprio,UFFS,Matriculados nas Turmas da Graduação,https://dados.uffs.edu.br/dataset/a5116f75-c1b1-4039-ba7b-7c1209c162be,sim,discentes_estudantes,,Erro 500,,2026-12-11 00:00:00
+C027,portal_proprio,UFJF,Teses e dissertações defendidas,https://dados.ufjf.br/dataset/27160c55-7635-4008-b939-3f62ab0e074d,sim,tcc_dissertacoes_teses,,Não abriu o arquivo,,2026-12-11 00:00:00
+C028,portal_proprio,UFAM,Downloads de teses e dissertações na TEDE,https://dadosabertos.ufam.edu.br/dataset/f825564a-fd94-4d76-b1a2-e252871fe79b,sim,,,Não abriu o arquivo,,2026-12-11 00:00:00
+C029,portal_proprio,UFMT,Ata CD 515/2025,https://dados.ufmt.br/dataset/105b34ac-43f7-4161-99fe-e848e9abca7c,sim,nao_academica,documento_ou_texto,,,2026-12-11 00:00:00
+C030,portal_proprio,IFBA,Bolsas de Extensão PIBIEX-IFBA-2021,https://dadosabertos.ifba.edu.br/dataset/0d70051d-c202-44bd-803c-6e1b4898645e,sim,nao_academica,so_totais,,,2026-12-11 00:00:00
+C031,portal_proprio,UFRN,Produtos de Extensão,https://dados.ufrn.br/dataset/1898890f-b500-4bc3-afa0-2c4742aa4acf,sim,projetos_pesquisa_extensao,so_totais,,,2026-12-11 00:00:00
+C032,dados_gov_br,UFSJ,Unidades,https://dados.gov.br/dados/conjuntos-dados/unidades-administrativas,sim,unidades_academicas,,ERRO,,2026-12-11 00:00:00
+C033,portal_proprio,UFMT,ATA CONSUNI 343,https://dados.ufmt.br/dataset/2bc663f8-f7ae-426c-9143-9007d73221ce,sim,nao_academica,documento_ou_texto,,,2026-12-11 00:00:00
+C034,portal_proprio,IFPR,Cursos de Pós-graduação,https://dadosabertos.ifpr.edu.br/dataset/d0a0578a-5cc5-4284-817d-fab54669c729,sim,cursos,lista_de_registros,,,2026-12-11 00:00:00
+C035,dados_gov_br,UFABC,Relação de alunos regulares de graduação,https://dados.gov.br/dados/conjuntos-dados/relacao-de-alunos-regulares-de-graduacao,sim,discentes_estudantes,lista_de_registros,,,2026-12-11 00:00:00
+C036,dados_gov_br,IFSULDEMINAS,Unidades Organizacionais,https://dados.gov.br/dados/conjuntos-dados/unidades-organizacionais,sim,outra_academica,,ERRO,,2026-12-11 00:00:00
+C037,portal_proprio,IFRS,Ações de Extensão,https://dados.ifrs.edu.br/dataset/3290455e-555d-4d84-a3dc-7db91ad92ebf,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-11 00:00:00
+C038,dados_gov_br,IFRR,Execução do orçamento anual - junho/2022,https://dados.gov.br/dados/conjuntos-dados/execucao-do-orcamento-anual-junho-2022,sim,nao_academica,lista_de_registros,,,2026-12-11 00:00:00
+C039,dados_gov_br,IFPA,Projetos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/projetos-de-pesquisa14,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-11 00:00:00
+C040,dados_gov_br,UFAL,Alunos Formados nos Cursos de Graduação da UFAL,https://dados.gov.br/dados/conjuntos-dados/alunos-formados-nos-cursos-de-graduao-da-ufal,sim,discentes_estudantes,,ERRO 404,,2026-12-11 00:00:00
+C041,portal_proprio,IFF,Projetos de extensão 2021,https://dados.iff.edu.br/dataset/4da258a0-f0c7-40cb-8971-bfb7e0c7d45e,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-11 00:00:00
+C042,dados_gov_br,IFS,Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/projetos-com-recursos-externos,sim,grupos_pesquisa,documento_ou_texto,,,2026-12-11 00:00:00
+C043,portal_proprio,IFPA,Laboratórios do IFPA,https://pda.ifpa.edu.br/dataset/c183e8c4-1cde-4488-af55-ca4fcd399aae,sim,outra_academica,lista_de_registros,,,2026-12-11 00:00:00
+C044,portal_proprio,UNIFESP,Discentes Ingresso e Cursos,http://dadosabertos.unifesp.br/dataset/93b05220-e073-4b0f-bad3-3b3262f85597,sim,discentes_estudantes,lista_de_registros,,,2026-12-11 00:00:00
+C045,portal_proprio,IFRN,Projetos de Pesquisa,https://dados.ifrn.edu.br/dataset/4f19bb99-6fa5-41e7-b85b-eca052f3cc36,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-11 00:00:00
+C046,portal_proprio,UNIVASF,Quantitativo de inscrições em cursos de idiomas,http://dados.univasf.edu.br/dataset/de04614b-614b-40a9-9c9d-d2b4704b703a,sim,nao_academica,,403 Forbidden,,2026-12-11 00:00:00
+C047,dados_gov_br,IFRN,Professor x Campus,https://dados.gov.br/dados/conjuntos-dados/professor-x-campus,sim,docentes_professores,lista_de_registros,,,2026-12-09 00:00:00
+C048,portal_proprio,UFRN,Dados Sócio-Econômicos de Discentes,https://dados.ufrn.br/dataset/8e0cb3ac-b6fa-48ef-a1ee-f2df0b893b72,sim,discentes_estudantes,so_totais,,,2026-12-09 00:00:00
+C049,dados_gov_br,IFAL,Programa de Gestão e Desempenho (PGD),https://dados.gov.br/dados/conjuntos-dados/programa-de-gestao-e-desempenho-pgd,sim,nao_academica,so_totais,,,2026-12-09 00:00:00
+C050,portal_proprio,UFRB,Relação de Bolsistas PROPAAE - 2019,http://dados.ufrb.edu.br/dataset/58415645-d7a1-436f-8150-3c7704837a93,sim,outra_academica,lista_de_registros,,,2026-12-09 00:00:00
+C051,portal_proprio,UNIFESSPA,Relação dos grupos de pesquisa,https://dados.unifesspa.edu.br/dataset/1d875428-8400-4644-9ce6-099dc4d45230,sim,grupos_pesquisa,lista_de_registros,,,2026-12-09 00:00:00
+C052,dados_gov_br,IFSUDESTEMG,Monografias,https://dados.gov.br/dados/conjuntos-dados/monografias,sim,tcc_dissertacoes_teses,lista_de_registros,,,2026-12-09 00:00:00
+C053,dados_gov_br,UFTM,Cursos ofertados pelo Cefores,https://dados.gov.br/dados/conjuntos-dados/cursos-ofertados-pelo-cefores,sim,cursos,lista_de_registros,,,2026-12-09 00:00:00
+C054,portal_proprio,UFAM,Grupos de Pesquisa da UFAM certificados no CNPq,https://dadosabertos.ufam.edu.br/dataset/3a693d49-edd4-4e51-b382-18b00be7eeca,nao,,,,,2026-12-09 00:00:00
+C055,dados_gov_br,UFAM,"Discentes ""jubilados"" nos cursos de graduação",https://dados.gov.br/dados/conjuntos-dados/discentes-jubilados-nos-cursos-de-graduacao,sim,discentes_estudantes,,Arquivo não abriu,,2026-12-09 00:00:00
+C056,portal_proprio,UNB,Unidade,https://dados.unb.br/dataset/517349f4-ac72-4258-aa01-775115196be8,sim,,,Não consegui indentificar,,2026-12-09 00:00:00
+C057,dados_gov_br,IFAL,"Banco de TCC, monografias, teses e dissertações",https://dados.gov.br/dados/conjuntos-dados/banco-de-tcc-monografias-teses-e-dissertacoes,sim,tcc_dissertacoes_teses,lista_de_registros,,,2026-12-09 00:00:00
+C058,dados_gov_br,IFTM,Cursos e minicursos de extensão,https://dados.gov.br/dados/conjuntos-dados/cursos-e-minicursos-de-extensao,sim,projetos_pesquisa_extensao,so_totais,,,2026-12-09 00:00:00
+C059,dados_gov_br,IFPR,Registro de Diplomas,https://dados.gov.br/dados/conjuntos-dados/registro-de-diplomas1,sim,outra_academica,lista_de_registros,,,2026-12-09 00:00:00
+C060,dados_gov_br,UFMG,Assistência Estudantil,https://dados.gov.br/dados/conjuntos-dados/assistencia-estudantil-ufmg,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C061,portal_proprio,UFMA,Defesas de Dissertação e Tese,https://dadosabertos.ufma.br/dataset/884b4d69-428b-457e-91c2-3e86f8bc2852,sim,tcc_dissertacoes_teses,,Arquivo não abriu,,2026-12-09 00:00:00
+C062,portal_proprio,UFMT,ATA CONSUNI 403/2025,https://dados.ufmt.br/dataset/9d224499-c008-4745-a275-ee9262600141,sim,nao_academica,documento_ou_texto,,,2026-12-09 00:00:00
+C063,portal_proprio,UNIVASF,Bolsistas PIBIC-EM,http://dados.univasf.edu.br/dataset/0584a303-50cd-4bdd-9c74-76fe04e41d13,sim,outra_academica,,Arquivo não abriu,,2026-12-09 00:00:00
+C064,portal_proprio,UFRN,Unidades Acadêmicas,https://dados.ufrn.br/dataset/5a430fa2-a29a-457d-94a5-269281c4c885,sim,unidades_academicas,lista_de_registros,,,2026-12-09 00:00:00
+C065,dados_gov_br,UNB,BOLSISTAS DE INICIAÇÃO CIENTÍFICA UnB,https://dados.gov.br/dados/conjuntos-dados/bolsistas-de-iniciacao-cientifica-unb,sim,outra_academica,lista_de_registros,,,2026-12-09 00:00:00
+C066,portal_proprio,UTFPR,Grupo de Pesquisa da Pós Graduação,http://dados.utfpr.edu.br/dataset/b62fe0e9-863f-44f0-bc4f-25d800e50bbf,sim,outra_academica,lista_de_registros,,,2026-12-09 00:00:00
+C067,dados_gov_br,UFU,Servidores inativos - UFU,https://dados.gov.br/dados/conjuntos-dados/servidores-inativos---ufu,sim,nao_academica,lista_de_registros,,,2026-12-09 00:00:00
+C068,portal_proprio,IFBA,Cursos Ofertados-Graduação,https://dadosabertos.ifba.edu.br/dataset/4f9103e2-a020-4e2e-91b0-6efd70978b95,sim,cursos,so_totais,,,2026-12-09 00:00:00
+C069,dados_gov_br,IFRS,Bolsas de Extensão,https://dados.gov.br/dados/conjuntos-dados/bolsas-de-extensao,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
+C070,dados_gov_br,UNIVASF,Bolsistas PIBIC-EM,https://dados.gov.br/dados/conjuntos-dados/bolsistas-pibic-em,sim,outra_academica,,ERRO,,2026-12-09 00:00:00
+C071,dados_gov_br,IFNMG,Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/grupos-de-pesquisa-ifnmg,sim,grupos_pesquisa,lista_de_registros,,,2026-12-09 00:00:00
+C072,dados_gov_br,UFVJM,Quadro de referência de servidores docentes,https://dados.gov.br/dados/conjuntos-dados/quadro-de-referencia-de-servidores-docentes,sim,nao_academica,,Manutenção do Sistema,,2026-12-09 00:00:00
+C073,dados_gov_br,IFSULDEMINAS,Cargos e Funções (Descontinuado),https://dados.gov.br/dados/conjuntos-dados/cargos-e-funcoes,sim,nao_academica,,ERRO,,2026-12-09 00:00:00
+C074,dados_gov_br,UFAM,Downloads de teses e dissertações na TEDE,https://dados.gov.br/dados/conjuntos-dados/downloads-de-teses-e-dissertacoes-na-tede,sim,tcc_dissertacoes_teses,,ERRO,,2026-12-09 00:00:00
+C075,dados_gov_br,UFF,Concursos de docentes,https://dados.gov.br/dados/conjuntos-dados/concursos2,sim,docentes_professores,,Arquivo não abriu,,2026-12-09 00:00:00
+C076,portal_proprio,IFRR,Servidores do IFRR,https://dados.ifrr.edu.br/dataset/dfe82e10-95b0-4d0f-a318-e43b88bed69f,nao,,,ERRO,,2026-12-09 00:00:00
+C077,portal_proprio,IFBA,Bolsas por modalidade e fonte de fomento 2020,https://dadosabertos.ifba.edu.br/dataset/862c0178-ec3b-432d-a337-51067962ded0,sim,nao_academica,so_totais,,,2026-12-09 00:00:00
+C078,dados_gov_br,IFSUDESTEMG,Extensão,https://dados.gov.br/dados/conjuntos-dados/projetos-extensao1,sim,projetos_pesquisa_extensao,,Não consegui identificar,,2026-12-09 00:00:00
+C079,dados_gov_br,UFU,Bolsistas PROEXC - UFU,https://dados.gov.br/dados/conjuntos-dados/bolsistas-proexc---ufu,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-09 00:00:00
+C080,portal_proprio,IFAL,Servidores beneficiados pelo programa de incentivo à qualificação,https://dadosabertos.ifal.edu.br/dataset/4dba4faf-5137-48a9-9e22-f21c9c6f1241,sim,nao_academica,lista_de_registros,,,2026-12-09 00:00:00
+C081,portal_proprio,UFCA,Lista de requisição de materiais,https://dados.ufca.edu.br/dataset/d2d72df9-b0bb-487a-952d-4e8688506e86,sim,nao_academica,so_totais,,,2026-12-09 00:00:00
+C082,dados_gov_br,UFJF,Bolsas de graduação,https://dados.gov.br/dados/conjuntos-dados/bolsas-de-graduao,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
+C083,portal_proprio,UFMG,Dados de Educação Superior,https://dados.ufmg.br/dataset/04ad7676-c58f-4b61-987e-de92b288d2cf,sim,discentes_estudantes,so_totais,,,2026-12-09 00:00:00
+C084,portal_proprio,UNIFESP,Telefones e e-mails Unidades,http://dadosabertos.unifesp.br/dataset/fc108ba6-cf2b-480d-9d2b-81faee193a6f,sim,nao_academica,lista_de_registros,,,2026-12-09 00:00:00
+C085,portal_proprio,UFOP,Grupos de Pesquisa,http://dados.ufop.br/dataset/5bf7be63-4ca3-4a7d-8450-12ed5bc672c3,sim,grupos_pesquisa,lista_de_registros,,,2026-12-09 00:00:00
+C086,dados_gov_br,UFMA,Defesas de Dissertação e Tese,https://dados.gov.br/dados/conjuntos-dados/defesas-de-dissertacao-e-tese,sim,tcc_dissertacoes_teses,so_totais,,,2026-12-09 00:00:00
+C087,portal_proprio,UFPEL,UFPEL - Projetos de Extensão,http://dados.ufpel.edu.br/dataset/83aefcf1-79ac-49fc-826c-949a28288a3a,sim,projetos_pesquisa_extensao,lista_de_registros,,,2026-12-09 00:00:00
+C088,dados_gov_br,UFRR,Eleições UFRR,https://dados.gov.br/dados/conjuntos-dados/eleicoes-ufrr,sim,nao_academica,,Arquivo não abriu,,2026-12-09 00:00:00
+C089,dados_gov_br,IFB,Alunos Certificados/Diplomados IFB,https://dados.gov.br/dados/conjuntos-dados/alunos-certificadosdiplomados-ifb,sim,outra_academica,lista_de_registros,,,2026-12-09 00:00:00
+C090,dados_gov_br,IFFAR,Membros dos Grupos de Pesquisa,https://dados.gov.br/dados/conjuntos-dados/membros-dos-grupos-de-pesquisa-iffar,sim,grupos_pesquisa,lista_de_registros,,,2026-12-09 00:00:00
+C091,dados_gov_br,UFOB,Estudantes matriculados e ativos,https://dados.gov.br/dados/conjuntos-dados/estudantes-matriculados-e-ativos,sim,discentes_estudantes,lista_de_registros,,,2026-12-09 00:00:00
+C092,dados_gov_br,IFSP,Orçamento sob responsabilidade do Campus,https://dados.gov.br/dados/conjuntos-dados/orcamento-sob-responsabilidade-do-campus,sim,nao_academica,so_totais,,,2026-12-09 00:00:00
+C093,portal_proprio,UFRB,Lista das Resoluções emitidas pelos Conselhos,http://dados.ufrb.edu.br/dataset/2d68bc45-543e-48b4-bb70-88982ed4a41f,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
+C094,dados_gov_br,IFG,Auxílios Estudantis (in19),https://dados.gov.br/dados/conjuntos-dados/auxlios-estudantis,sim,discentes_estudantes,so_totais,,,2026-12-09 00:00:00
+C095,portal_proprio,UFCA,Estrutura organizacional (Controle setorial)(Todos),https://dados.ufca.edu.br/dataset/99960371-b509-4df4-b8f4-cec8b13995e5,sim,nao_academica,lista_de_registros,,,2026-12-09 00:00:00
+C096,portal_proprio,IFTM,Acompanhamento de egressos,https://dadosabertos.iftm.edu.br/dataset/281875be-a03a-4194-84a4-4681932ad411,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
+C097,dados_gov_br,UFV,Teses e dissertações,https://dados.gov.br/dados/conjuntos-dados/teses-e-dissertacoes-ufv,sim,tcc_dissertacoes_teses,,página com dados não abriu - Service Unavailable,,2026-12-09 00:00:00
+C098,dados_gov_br,UFVJM,Plano de contratações anual,https://dados.gov.br/dados/conjuntos-dados/plano-de-contrataes-anual,sim,nao_academica,,Arquivo não abriu,,2026-12-09 00:00:00
+C099,portal_proprio,IFAL,"Ações inclusivas, afirmativas e de diversidade para discentes",https://dadosabertos.ifal.edu.br/dataset/d447ea92-0b84-46da-820d-0454c390c3a7,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
+C100,dados_gov_br,UFOB,Solicitações Serviço de Informação ao Cidadão (e-Sic),https://dados.gov.br/dados/conjuntos-dados/solicitacoes-servico-de-informacao-ao-cidadao-e-sic,sim,outra_academica,so_totais,,,2026-12-09 00:00:00
