@@ -464,6 +464,9 @@ def gravar_divergencias(linhas):
     wb.save(DIVERGENCIAS)
 
 
+REPLICAS = 2000
+
+
 def avaliar():
     gab = pd.read_csv(GABARITO)
     out = []
@@ -494,18 +497,32 @@ def avaliar():
     if len(nao):
         out += [f"Entre os {len(nao)} conjuntos que a regra considerou não acadêmicos, o humano considerou "
                 f"acadêmicos {100 * nao.hum_acad.mean():.1f}% (conjuntos acadêmicos que a regra deixa escapar).", ""]
-    # estimativas ponderadas para o universo
-    for fonte, sub in d.groupby("fonte"):
-        w = sub.peso
-        est_auto = (w * sub.auto_acad).sum() / w.sum()
-        est_hum = (w * sub.hum_acad).sum() / w.sum()
+    # estimativas ponderadas para o universo, com intervalos de 95% por bootstrap estratificado
+    def estimar(sub):
+        tam_ = sub.groupby("estrato").id_amostra.transform("count")
+        w = sub.populacao_estrato / tam_
+        pa = (w * sub.auto_acad).sum() / w.sum()
+        ph = (w * sub.hum_acad).sum() / w.sum()
         po = (w * (sub.auto_acad == sub.hum_acad)).sum() / w.sum()
-        pa, ph = est_auto, est_hum
         pe = pa * ph + (1 - pa) * (1 - ph)
-        kappa = (po - pe) / (1 - pe) if pe < 1 else float("nan")
+        return pa, ph, po, (po - pe) / (1 - pe) if pe < 1 else float("nan")
+
+    rng = random.Random(SEMENTE)
+    for fonte, sub in d.groupby("fonte"):
+        est_auto, est_hum, po, kappa = estimar(sub)
+        grupos = [g_ for _, g_ in sub.groupby("estrato")]
+        reps = []
+        for _ in range(REPLICAS):
+            amostra = pd.concat([g_.iloc[[rng.randrange(len(g_)) for _ in range(len(g_))]] for g_ in grupos])
+            reps.append(estimar(amostra))
+        ic = lambda k: tuple(pd.Series([r[k] for r in reps]).quantile([0.025, 0.975]))
+        (h1, h2), (o1, o2), (k1, k2) = ic(1), ic(2), ic(3)
         out += [f"## {fonte}",
-                f"Escopo acadêmico estimado: regra {100 * est_auto:.1f}%; humano {100 * est_hum:.1f}%.",
-                f"Concordância (ponderada): {100 * po:.1f}%; kappa de Cohen: {kappa:.2f}.", ""]
+                f"Escopo acadêmico estimado: regra {100 * est_auto:.1f}%; humano {100 * est_hum:.1f}% "
+                f"(IC 95%: {100 * h1:.1f}–{100 * h2:.1f}%).",
+                f"Concordância (ponderada): {100 * po:.1f}% (IC 95%: {100 * o1:.1f}–{100 * o2:.1f}%); "
+                f"kappa de Cohen: {kappa:.2f} (IC 95%: {k1:.2f}–{k2:.2f}).", ""]
+    out += [f"Intervalos: bootstrap estratificado por fonte e estrato, {REPLICAS} réplicas, semente {SEMENTE}.", ""]
     d["categoria_ref"] = d.categoria_principal.map(lambda c: CATEGORIAS_PLANILHA.get(c, c))
     gr = pd.crosstab(d[d.hum_acad].categoria_ref, d[d.hum_acad].granularidade, margins=True, margins_name="Total")
     out += ["## O que os conjuntos acadêmicos trazem (lista de registros, só totais ou documento)",
