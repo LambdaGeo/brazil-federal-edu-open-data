@@ -91,7 +91,7 @@ python src/tarefas_validacao.py avaliar      # depois de importar a planilha pre
 | No artigo | Arquivo gerado |
 |---|---|
 | Tabela 1 (presença) e seção 4.1 | `numeros_artigo.md` (com `dados/verificacao_manual.csv`) e `diagnostico.md`, seções 1 e 1b |
-| Tabela 2 (validação humana) e seções 3.5 e 4.2 | `resultados/validacao_tematica.md`, `resultados/validacao_concordancia_parcial.md` e `diagnostico.md`, seção 3b (grupos CKAN) |
+| Tabela 2 (validação humana) e seções 3.5 e 4.2 | `resultados/validacao_tematica.md`, `resultados/validacao_tematica_ref_Suelen.md` e `diagnostico.md`, seção 3b (grupos CKAN) |
 | Tabela 3 (coleções) e seção 4.2 | `numeros_artigo.md` e `diagnostico.md`, seções 2, 3 e 3b |
 | Tabela 4 (formatos) | `numeros_artigo.md` e `diagnostico.md`, seção 4 |
 | Tabela 5 (atualidade) | `diagnostico.md`, seções 1b e 5 |
@@ -130,19 +130,21 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   `docs/verificacao_manual.xlsx`): concluída; resultado em `dados/verificacao_manual.csv`. Portais encontrados
   são copiados para a coluna `portal_url` de `dados/universo.csv`, e a próxima rodada os testa primeiro.
 - **Validação da classificação temática** (`docs/guia_tarefa_validacao.*`, `docs/tarefa_validacao.xlsx`): 100
-  conjuntos sorteados (amostra estratificada, semente fixa), classificados por uma avaliadora, sem acesso à
-  classificação automática (guardada em `dados/validacao_gabarito.csv`); uma segunda avaliadora classificou parte da
-  amostra, para medir a concordância entre elas. Concluída: 87 conjuntos válidos na referência e 30 em dupla
-  codificação; planilhas e o que mudou em `dados/planilhas_validacao/`; resultados em
-  `resultados/validacao_tematica.md` e `resultados/validacao_concordancia_parcial.md`.
+  conjuntos sorteados (amostra estratificada, semente fixa), classificados sem acesso à classificação automática
+  (guardada em `dados/validacao_gabarito.csv`). Dois avaliadores classificaram a amostra inteira, de forma
+  independente; o primeiro (Andre, 94 conjuntos válidos) é a referência, e a segunda (Suelen) e uma terceira, que
+  classificou parte da amostra (JLC), servem para medir a concordância entre avaliadores. Não houve reunião de
+  consenso. Planilhas e o que mudou em `dados/planilhas_validacao/`; resultados em `resultados/validacao_tematica.md`
+  e, com a Suelen como referência (análise de sensibilidade), em `resultados/validacao_tematica_ref_Suelen.md`.
   ```bash
+  python src/tarefas_validacao.py importar --entrada dados/planilhas_validacao/tarefa_validacao_Andre.xlsx --avaliador Andre
   python src/tarefas_validacao.py importar --entrada dados/planilhas_validacao/tarefa_validacao_Suelen_normalizada.xlsx --avaliador Suelen
-  python src/tarefas_validacao.py avaliar
-  python src/concordancia_parcial.py dados/planilhas_validacao/tarefa_validacao_Suelen_normalizada.xlsx \
-      dados/planilhas_validacao/tarefa_validacao_JLC_parcial.xlsx Suelen JLC
+  python src/tarefas_validacao.py importar --entrada dados/planilhas_validacao/tarefa_validacao_JLC_parcial.xlsx --avaliador JLC
+  python src/tarefas_validacao.py avaliar --referencia Andre
+  python src/tarefas_validacao.py avaliar --referencia Suelen --saida resultados/validacao_tematica_ref_Suelen.md
   ```
-  O script aceita mais avaliadores: com dois ou mais nas mesmas linhas, calcula a concordância entre eles e grava as
-  divergências em `dados/validacao_divergencias.xlsx` para a reunião de consenso.
+  Sem `--referencia`, com dois avaliadores nas mesmas linhas, o `avaliar` usa as linhas em comum, grava as
+  divergências em `dados/validacao_divergencias.xlsx` para uma reunião de consenso e passa a usar o consenso.
 - **Revisão da correspondência de colunas** (opcional; não realizada para o artigo): preencha `campo_revisado` em `dados/mapa_colunas.csv` e
   rode de novo `cobertura_canonica.py`; as revisões têm prioridade sobre as regras.
 
@@ -153,9 +155,8 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   `dominio_inexistente` (indisponível).
 - `nao_localizado` significa que os métodos automáticos não encontraram o portal; as instituições nessa situação
   e sem conjuntos no dados.gov.br foram verificadas manualmente.
-- A classificação temática por palavras-chave é uma aproximação, validada por amostragem (uma avaliadora como
-  referência; concordância entre avaliadoras medida só numa subamostra de 30 conjuntos) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no
-  dados.gov.br.
+- A classificação temática por palavras-chave é uma aproximação, validada por amostragem (dois avaliadores com a
+  amostra inteira, sem consenso) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no dados.gov.br.
 - A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
   40 colunas de cada recurso.
 

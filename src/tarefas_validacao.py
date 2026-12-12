@@ -6,6 +6,7 @@ Uso:
     python src/tarefas_validacao.py importar --entrada tarefa_validacao_ABC.xlsx --avaliador ABC
     python src/tarefas_validacao.py importar --entrada tarefa_validacao_XYZ.xlsx --avaliador XYZ
     python src/tarefas_validacao.py avaliar
+    python src/tarefas_validacao.py avaliar --referencia ABC   # ABC é a referência; os demais, só concordância
 
 Uma ou mais pessoas: importe a planilha de cada uma com --avaliador. Se dividiram as linhas, as partes são
 juntadas. Se classificaram as mesmas linhas, avaliar calcula a concordância entre elas (kappa) e grava as
@@ -370,8 +371,33 @@ def normalizar(t):
     return t
 
 
-def referencia_humana(out):
-    """Junta as planilhas importadas. Retorna a classificação de referência e acrescenta a concordância a 'out'."""
+def concordancia_pares(tabs, out):
+    """Concordância entre cada par de avaliadores nas linhas que ambos classificaram (link aberto e categoria)."""
+    nomes = list(tabs)
+    for k, a_ in enumerate(nomes):
+        for b_ in nomes[k + 1:]:
+            m = tabs[a_][COLS_HUM].merge(tabs[b_][COLS_HUM], on="id_amostra", suffixes=("_a", "_b"))
+            if m.empty:
+                continue
+            ca, cb = list(m.categoria_principal_a), list(m.categoria_principal_b)
+            aa, ab = [acad(c) for c in ca], [acad(c) for c in cb]
+            g = m[(m.granularidade_a != "") & (m.granularidade_b != "")]
+            ga, gb = list(g.granularidade_a), list(g.granularidade_b)
+            pct = lambda x, y: 100 * sum(i == j for i, j in zip(x, y)) / len(x)
+            out += [f"## Concordância entre {a_} e {b_} ({len(m)} conjuntos em comum)",
+                    f"Categoria: concordância {pct(ca, cb):.1f}%; kappa de Cohen {kappa_simples(ca, cb):.2f}.",
+                    f"Acadêmico ou não: concordância {pct(aa, ab):.1f}%; kappa de Cohen {kappa_simples(aa, ab):.2f}."]
+            if len(g):
+                out.append(f"O que o conjunto traz ({len(g)} com resposta dos dois): concordância {pct(ga, gb):.1f}%; "
+                           f"kappa de Cohen {kappa_simples(ga, gb):.2f}.")
+            out.append("")
+
+
+def referencia_humana(out, referencia=None):
+    """Junta as planilhas importadas. Retorna a classificação de referência e acrescenta a concordância a 'out'.
+
+    Com 'referencia', a classificação dessa pessoa é a referência (todas as linhas que ela classificou) e as
+    demais servem só para medir a concordância entre avaliadores, sem consenso."""
     arquivos = sorted(SAIDA_C.parent.glob("validacao_tematica_*.csv"))
     if not arquivos:
         return normalizar(pd.read_csv(SAIDA_C, dtype=str).fillna(""))[COLS_HUM]
@@ -379,6 +405,14 @@ def referencia_humana(out):
             for f in arquivos}
     for nome, t in tabs.items():
         t.drop(t[(t.link_abre != "sim") | (t.categoria_principal == "")].index, inplace=True)
+    if referencia:
+        if referencia not in tabs:
+            sys.exit(f"Avaliador {referencia} não importado; disponíveis: {', '.join(tabs)}")
+        tabs = {referencia: tabs[referencia], **{k: v for k, v in tabs.items() if k != referencia}}
+        out += [f"Referência: {referencia}. Outros avaliadores (só concordância): "
+                f"{', '.join(k for k in tabs if k != referencia) or 'nenhum'}.", ""]
+        concordancia_pares(tabs, out)
+        return tabs[referencia][COLS_HUM]
     nomes = list(tabs)
     ids = {n_: set(t.id_amostra) for n_, t in tabs.items()}
     if len(nomes) == 1 or not any(ids[a_] & ids[b_] for k, a_ in enumerate(nomes) for b_ in nomes[k + 1:]):
@@ -467,10 +501,10 @@ def gravar_divergencias(linhas):
 REPLICAS = 2000
 
 
-def avaliar():
+def avaliar(referencia=None, saida="resultados/validacao_tematica.md"):
     gab = pd.read_csv(GABARITO)
     out = []
-    hum = referencia_humana(out)
+    hum = referencia_humana(out, referencia)
     d = gab.merge(hum, on="id_amostra")
     d = d[(d.link_abre == "sim") & (d.categoria_principal != "")].copy()
     d["auto"] = d.categorias_automaticas.fillna("").map(lambda s: set(s.split(";")) - {""})
@@ -528,7 +562,7 @@ def avaliar():
     out += ["## O que os conjuntos acadêmicos trazem (lista de registros, só totais ou documento)",
             "individual = lista de registros; agregado = só totais; nao_se_aplica = documento ou texto.",
             gr.to_markdown(), ""]
-    Path("resultados/validacao_tematica.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    Path(saida).write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 
 
@@ -541,9 +575,11 @@ def main():
     i.add_argument("--entrada", required=True)
     i.add_argument("--avaliador", help="iniciais de quem preencheu (uma planilha por pessoa)")
     sub.add_parser("planilha")
-    sub.add_parser("avaliar")
+    v = sub.add_parser("avaliar")
+    v.add_argument("--referencia", help="avaliador cuja classificação é a referência; os demais só medem a concordância")
+    v.add_argument("--saida", default="resultados/validacao_tematica.md")
     a = ap.parse_args()
-    {"gerar": lambda: gerar(a.rodada), "planilha": planilha, "importar": lambda: importar(a.entrada, a.avaliador), "avaliar": avaliar}[a.cmd]()
+    {"gerar": lambda: gerar(a.rodada), "planilha": planilha, "importar": lambda: importar(a.entrada, a.avaliador), "avaliar": lambda: avaliar(a.referencia, a.saida)}[a.cmd]()
 
 
 if __name__ == "__main__":
