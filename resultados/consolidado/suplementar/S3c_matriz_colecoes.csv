@@ -1,0 +1,9 @@
+estrato,cursos,discentes,docentes,grupos_pesquisa,monografias,nao_academica,outra_academica,projetos_pesquisa,unidades
+cursos,5,3,0,0,0,0,2,0,0
+discentes,0,8,0,0,0,0,1,1,0
+docentes,0,0,2,0,0,4,3,0,0
+grupos_pesquisa,0,0,0,9,0,0,0,0,0
+monografias,0,0,0,0,9,0,0,0,0
+nao_academico,0,0,0,0,0,17,6,4,0
+projetos_pesquisa,0,0,0,0,0,0,2,8,0
+unidades,0,0,0,0,0,3,0,0,7

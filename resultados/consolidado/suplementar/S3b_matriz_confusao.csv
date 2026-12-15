@@ -1,0 +1,5 @@
+fonte_regra,humano_academico,humano_nao_academico
+dados_gov_br / regra: acadêmico,31,4
+dados_gov_br / regra: não acadêmico,7,8
+portal_proprio / regra: acadêmico,29,3
+portal_proprio / regra: não acadêmico,3,9

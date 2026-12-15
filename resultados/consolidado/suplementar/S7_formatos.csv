@@ -1,0 +1,37 @@
+grafia,formato_normalizado,categoria,recursos
+csv,csv,aberto e estruturado,11820
+.csv,csv,aberto e estruturado,415
+csv.,csv,aberto e estruturado,79
+.cvs,csv,aberto e estruturado,7
+csv_,csv,aberto e estruturado,7
+*csv,csv,aberto e estruturado,3
+cvs,csv,aberto e estruturado,2
+cvc,csv,aberto e estruturado,1
+json,json,aberto e estruturado,1704
+ods,ods,aberto e estruturado,199
+osd,ods,aberto e estruturado,4
+parquet,parquet,aberto e estruturado,5
+rdf,rdf,aberto e estruturado,1
+xml,xml,aberto e estruturado,30
+zip+csv,zip+csv,aberto e estruturado,9
+asp,asp,não estruturado,1
+doc,doc,não estruturado,1
+docx,docx,não estruturado,7
+html,html,não estruturado,81
+jsf,jsf,não estruturado,1
+odc,odc,não estruturado,1
+odt,odt,não estruturado,57
+open documento,odt,não estruturado,9
+pdf,pdf,não estruturado,1486
+.pdf,pdf,não estruturado,7
+php,php,não estruturado,3
+png,png,não estruturado,2
+txt,txt,não estruturado,422
+zip,zip,não estruturado,20
+(vazio),,não informado,87
+xls,xls,planilha proprietária,575
+xlsm,xlsm,planilha proprietária,3
+xlsx,xlsx,planilha proprietária,444
+´xlsx,xlsx,planilha proprietária,3
+slsx,xlsx,planilha proprietária,1
+xlxx,xlsx,planilha proprietária,1

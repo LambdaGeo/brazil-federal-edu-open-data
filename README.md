@@ -24,6 +24,7 @@ src/
   cobertura_canonica.py      cobertura do conjunto mínimo de atributos das coleções acadêmicas
   consolidar.py              junta rodadas de dias diferentes e mede a instabilidade entre elas
   numeros_artigo.py          números do artigo que combinam as duas fontes e a verificação manual
+  material_suplementar.py    tabelas suplementares pedidas na avaliação (universo, manifesto, estratos, formatos...)
   figura_distribuicao.py     Figura 1 (distribuição por instituição de licença e atualidade)
   conferir_universo.py       confere o universo com o cadastro oficial do MEC (e-MEC)
   tarefas_validacao.py       amostra e avaliação da validação humana da classificação temática
@@ -81,6 +82,7 @@ ou recurso só é indisponível se falhar em todas as rodadas. `instabilidade.md
 ```bash
 python src/cobertura_canonica.py --rodada resultados/consolidado
 python src/numeros_artigo.py --rodada resultados/consolidado --referencia 2026-12-03
+python src/material_suplementar.py --rodada resultados/consolidado --referencia 2026-12-03
 python src/figura_distribuicao.py --rodada resultados/consolidado --referencia 2026-12-03
 python src/conferir_universo.py --arquivo resultados/conferencia_universo/PDA_Lista_Instituicoes_Ensino_Superior_do_Brasil_EMEC.csv
 python src/tarefas_validacao.py avaliar      # depois de importar a planilha preenchida (ver abaixo)
@@ -100,6 +102,7 @@ python src/tarefas_validacao.py avaliar      # depois de importar a planilha pre
 | Tabela 7 (coleções auditadas) e seção 4.6 | `diagnostico.md`, seção 7, e `cobertura_canonica.md` |
 | Seção 4.7 (estabilidade) | `tabelas_artigo.md` e `instabilidade.md` |
 | Universo | `resultados/conferencia_universo/conferencia.md` |
+| Material suplementar (S1–S9) | `suplementar/material_suplementar.md` e um CSV por tabela |
 
 Todos os resultados derivados são regenerados pelos scripts a partir dos arquivos brutos de cada rodada
 (`descoberta/`, `dados_gov_br/`, `auditoria_*.csv`).

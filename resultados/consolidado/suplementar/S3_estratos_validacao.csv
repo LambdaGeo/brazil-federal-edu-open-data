@@ -1,0 +1,17 @@
+fonte_estrato,populacao,sorteados,validos,peso
+dados_gov_br / cursos,296,5,5,59.2
+dados_gov_br / discentes,236,5,5,47.2
+dados_gov_br / docentes,262,5,5,52.4
+dados_gov_br / grupos_pesquisa,28,5,5,5.6
+dados_gov_br / monografias,8,5,5,1.6
+dados_gov_br / nao_academico,1649,15,15,109.9
+dados_gov_br / projetos_pesquisa,164,5,5,32.8
+dados_gov_br / unidades,58,5,5,11.6
+portal_proprio / cursos,251,5,5,50.2
+portal_proprio / discentes,151,5,5,30.2
+portal_proprio / docentes,206,5,4,51.5
+portal_proprio / grupos_pesquisa,11,5,4,2.8
+portal_proprio / monografias,6,5,4,1.5
+portal_proprio / nao_academico,1225,15,12,102.1
+portal_proprio / projetos_pesquisa,119,5,5,23.8
+portal_proprio / unidades,33,5,5,6.6
