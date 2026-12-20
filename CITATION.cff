@@ -3,7 +3,7 @@ message: "Se usar este código ou estes dados, cite o artigo e este repositório
 title: "Dados abertos nas instituições federais de ensino: diagnóstico dez anos após o Decreto 8.777/2016"
 type: software
 version: "1.0.1"
-doi: "10.5281/zenodo.23240318"
+doi: "10.5281/zenodo.25453092"
 date-released: "2026-12-20"
 repository-code: "https://github.com/LambdaGeo/brazil-federal-edu-open-data"
 authors:
