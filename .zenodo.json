@@ -1,0 +1,56 @@
+{
+  "title": "Dados abertos nas instituições federais de ensino: código, dados e material suplementar do diagnóstico dez anos após o Decreto 8.777/2016",
+  "upload_type": "software",
+  "description": "<p>Código, dados brutos e material suplementar do artigo <em>Dez anos do Decreto 8.777/2016: um diagnóstico dos dados abertos das instituições federais de ensino</em> (REMUNOM, v. 13, n. 26, 2026, DOI 10.66104/n1rrqz66).</p><p>Instrumento automatizado e reprodutível que localiza e cataloga os portais próprios (CKAN) de 110 universidades e institutos federais e o Portal Brasileiro de Dados Abertos (dados.gov.br), e audita o conteúdo das coleções acadêmicas. Inclui os programas em Python, os arquivos brutos de quatro rodadas de coleta (1 a 3 de dezembro de 2026), a lista do universo conferida com o e-MEC, os dados da validação humana e o material suplementar S1 a S9.</p><p>Código sob licença MIT; dados e resultados sob CC BY 4.0. Dados de terceiros seguem os termos de quem os publicou.</p>",
+  "creators": [
+    {
+      "name": "Sousa, Suelen Melo de",
+      "affiliation": "Universidade Estadual do Maranhão (UEMA), Brasil",
+      "orcid": "0009-0003-3563-0416"
+    },
+    {
+      "name": "Costa, Jessica Leocadio",
+      "affiliation": "Universidade Federal do Maranhão (UFMA), Brasil",
+      "orcid": "0009-0002-2403-1277"
+    },
+    {
+      "name": "Moraes, Bruno Dias",
+      "affiliation": "Faculdade do Maranhão (FACAM), Brasil",
+      "orcid": "0009-0003-4269-5103"
+    },
+    {
+      "name": "Sales, Paulo Tarcísio Lira de",
+      "affiliation": "Instituto Politécnico de Coimbra (IPC), Portugal",
+      "orcid": "0009-0004-4744-4693"
+    },
+    {
+      "name": "Lima, André Moura",
+      "affiliation": "Universidade Federal do Maranhão (UFMA), Brasil",
+      "orcid": "0009-0001-7423-3021"
+    },
+    {
+      "name": "Costa, Sérgio Souza",
+      "affiliation": "Universidade Federal do Maranhão (UFMA), Brasil",
+      "orcid": "0000-0002-0232-4549"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "por",
+  "keywords": [
+    "dados abertos",
+    "governo aberto",
+    "instituições federais de ensino",
+    "Decreto 8.777/2016",
+    "CKAN",
+    "dados.gov.br"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.66104/n1rrqz66",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "access_right": "open"
+}
