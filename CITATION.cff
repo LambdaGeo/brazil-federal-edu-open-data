@@ -30,9 +30,8 @@ authors:
     family-names: Costa
     affiliation: Universidade Federal do Maranhão (UFMA)
     orcid: "https://orcid.org/0000-0002-0232-4549"
-license:
-  - MIT
-  - CC-BY-4.0
+# Código: MIT (arquivo LICENSE). Dados e resultados: CC-BY-4.0. O Zenodo aceita uma única licença por registro.
+license: CC-BY-4.0
 keywords:
   - dados abertos
   - governo aberto
