@@ -160,13 +160,15 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
   e sem conjuntos no dados.gov.br foram verificadas manualmente.
 - A classificação temática por palavras-chave é uma aproximação, validada por amostragem (dois avaliadores com a
   amostra inteira, sem consenso) e pelos grupos CKAN; ela subestima o conteúdo acadêmico, sobretudo no dados.gov.br.
-- A cobertura do conjunto mínimo de atributos depende das regras de correspondência e considera só as primeiras
-  40 colunas de cada recurso.
+- A cobertura do conjunto mínimo de atributos depende das regras de correspondência e reconhece os atributos em todas as colunas
+  (só a lista de colunas guardada se limita às 40 primeiras).
 
 ## Autores
 
-- Suelen Melo de Sousa — UFMA — [0009-0003-3563-0416](https://orcid.org/0009-0003-3563-0416)
+- Suelen Melo de Sousa — UEMA — [0009-0003-3563-0416](https://orcid.org/0009-0003-3563-0416)
 - Jessica Leocadio Costa — UFMA — [0009-0002-2403-1277](https://orcid.org/0009-0002-2403-1277)
+- Bruno Dias Moraes — FACAM — [0009-0003-4269-5103](https://orcid.org/0009-0003-4269-5103)
+- Paulo Tarcísio Lira de Sales — IPC — [0009-0004-4744-4693](https://orcid.org/0009-0004-4744-4693)
 - André Moura Lima — UFMA — [0009-0001-7423-3021](https://orcid.org/0009-0001-7423-3021)
 - Sérgio Souza Costa — UFMA — [0000-0002-0232-4549](https://orcid.org/0000-0002-0232-4549)
 
