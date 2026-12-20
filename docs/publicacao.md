@@ -3,7 +3,7 @@
 Passos para tornar o repositório público e gerar o DOI quando o artigo for aceito.
 
 Situação em 20/12/2026: os passos 1 a 4 estão concluídos; o artigo foi publicado em 18/12/2026 (DOI 10.66104/n1rrqz66) e o
-release v1.0.1 foi criado (a v1.0.0 falhou no Zenodo por causa do campo de licença do CITATION.cff e foi substituída). Falta ligar o Zenodo (passo 5, feito na conta do GitHub) e registrar o DOI da versão (passo 7).
+release v1.0.1 foi criado (a v1.0.0 falhou no Zenodo por causa do campo de licença do CITATION.cff e foi substituída). O Zenodo foi ligado e arquivou a v1.0.1 (DOI 10.5281/zenodo.23240318), já registrado no README e no `CITATION.cff`.
 
 1. **Validação temática concluída**: planilhas importadas, `avaliar` executado e os arquivos de `dados/` e
    `resultados/` da validação versionados.

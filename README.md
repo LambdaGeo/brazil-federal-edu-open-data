@@ -1,6 +1,8 @@
 # Dados abertos nas instituições federais de ensino: diagnóstico dez anos após o Decreto 8.777/2016
 
-Código, dados e resultados que reproduzem o artigo (em avaliação) que diagnostica os dados abertos das
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23240318.svg)](https://doi.org/10.5281/zenodo.23240318)
+
+Código, dados e resultados que reproduzem o artigo (publicado na REMUNOM, [DOI 10.66104/n1rrqz66](https://doi.org/10.66104/n1rrqz66)) que diagnostica os dados abertos das
 universidades e dos institutos federais brasileiros dez anos após o Decreto 8.777/2016.
 
 **Pergunta:** qual é o estado dos dados abertos das instituições federais de ensino quanto a presença, volume,
@@ -180,9 +182,9 @@ Artigo publicado:
 > Costa, Sérgio Souza. Dez anos do Decreto 8.777/2016: um diagnóstico dos dados abertos das instituições federais de
 > ensino. *REMUNOM*, v. 13, n. 26, 2026. DOI: [10.66104/n1rrqz66](https://doi.org/10.66104/n1rrqz66).
 
-Este repositório corresponde à versão **v1.0.1** (20/12/2026). O DOI da versão arquivada no Zenodo será acrescentado
-aqui e no `CITATION.cff` quando o Zenodo o gerar. Os metadados de citação estão em [`CITATION.cff`](CITATION.cff) (o
-GitHub mostra o botão "Cite this repository").
+Este repositório corresponde à versão **v1.0.1** (20/12/2026), arquivada no Zenodo:
+[10.5281/zenodo.23240318](https://doi.org/10.5281/zenodo.23240318). Os metadados de citação estão em
+[`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão "Cite this repository").
 
 ## Licença
 
