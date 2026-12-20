@@ -172,9 +172,15 @@ exceto o Colégio Pedro II, deixado de fora por ter a educação básica como at
 
 ## Como citar
 
-O artigo está em avaliação; a referência completa e o DOI deste repositório serão acrescentados após a
-publicação. Os metadados de citação estão em [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão "Cite this
-repository").
+Artigo publicado:
+
+> Sousa, Suelen Melo de; Costa, Jessica Leocadio; Moraes, Bruno Dias; Sales, Paulo Tarcísio Lira de; Lima, André Moura;
+> Costa, Sérgio Souza. Dez anos do Decreto 8.777/2016: um diagnóstico dos dados abertos das instituições federais de
+> ensino. *REMUNOM*, v. 13, n. 26, 2026. DOI: [10.66104/n1rrqz66](https://doi.org/10.66104/n1rrqz66).
+
+Este repositório corresponde à versão **v1.0.0** (20/12/2026). O DOI da versão arquivada no Zenodo será acrescentado
+aqui e no `CITATION.cff` quando o Zenodo o gerar. Os metadados de citação estão em [`CITATION.cff`](CITATION.cff) (o
+GitHub mostra o botão "Cite this repository").
 
 ## Licença
 

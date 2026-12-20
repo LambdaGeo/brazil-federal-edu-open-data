@@ -2,6 +2,9 @@
 
 Passos para tornar o repositório público e gerar o DOI quando o artigo for aceito.
 
+Situação em 20/12/2026: os passos 1 a 4 estão concluídos; o artigo foi publicado em 18/12/2026 (DOI 10.66104/n1rrqz66) e o
+release v1.0.0 foi criado. Falta ligar o Zenodo (passo 5, feito na conta do GitHub) e registrar o DOI da versão (passo 7).
+
 1. **Validação temática concluída**: planilhas importadas, `avaliar` executado e os arquivos de `dados/` e
    `resultados/` da validação versionados.
 2. **Renomear o repositório** para `brazil-federal-edu-open-data`, na organização LambdaGeo, em Settings → General. O GitHub
